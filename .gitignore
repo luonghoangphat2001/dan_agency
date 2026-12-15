@@ -1,0 +1,30 @@
+# OS & editor
+.DS_Store
+._*
+.vscode/
+
+# Logs & local runtime artifacts
+.log
+*.log
+.playwright-mcp/
+.github/modernize/.runtime/
+
+# Local docs & database dumps
+CSKH.pdf
+database_backups/
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

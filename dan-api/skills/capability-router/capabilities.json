@@ -1,0 +1,31 @@
+{
+  "schedule_manage": {
+    "tools": ["schedule_manage"],
+    "mutating": true
+  },
+  "company_erp": {
+    "tools": [
+      "company_dashboard_metrics",
+      "company_products",
+      "company_inventory",
+      "company_orders",
+      "company_hrm",
+      "company_finance",
+      "company_logistics",
+      "company_operations"
+    ],
+    "mutating": true
+  },
+  "web_search": {
+    "tools": ["web_search", "web_crawl", "http_fetch", "browser_automate"],
+    "mutating": false
+  },
+  "memory": {
+    "tools": ["save_memory", "recall_memory"],
+    "mutating": false
+  },
+  "none": {
+    "tools": [],
+    "mutating": false
+  }
+}

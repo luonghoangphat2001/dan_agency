@@ -1,0 +1,13 @@
+services:
+  ollama:
+    image: alpine/ollama:latest
+    restart: unless-stopped
+    mem_limit: 800m
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_KEEP_ALIVE: '2m'
+    volumes:
+      - ollama_data:/root/.ollama
+volumes:
+  ollama_data:

@@ -1,0 +1,222 @@
+name: dan_ai
+
+services:
+  # 1. MySQL Database (Unified dan_ai)
+  db:
+    image: mysql:8.0
+    container_name: dan_ai_mysql
+    restart: unless-stopped
+    command: --log-bin-trust-function-creators=1
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-dan_ai}
+      MYSQL_USER: ${MYSQL_USER:-dan_ai_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dan_ai_password}
+
+    ports:
+      - "${MYSQL_PORT:-3308}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - dan_network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  # 2. Backend Core API (ExpressJS OOP/SOLID)
+  dan-api:
+    build:
+      context: ./dan-api
+      dockerfile: Dockerfile
+    container_name: dan_ai_api
+    restart: unless-stopped
+    ports:
+      - "${DAN_API_PORT:-3000}:3000"
+    env_file:
+      - ./dan-api/.env
+    environment:
+      PORT: ${PORT:-3000}
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-dan_ai}
+      DB_USER: ${DB_USER:-dan_ai_user}
+      DB_PASSWORD: ${DB_PASSWORD:-dan_ai_password}
+      SESSION_SECRET: ${SESSION_SECRET:-dan-ai-local-secret-32-chars-long}
+      OPENCLAW_API_URL: ${OPENCLAW_API_URL:-http://openclaw:4000}
+    volumes:
+      - ./dan-api:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dan_network
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # 3a. OpenClaw MySQL Database
+  openclaw-db:
+    image: mysql:8.0
+    container_name: dan_openclaw_mysql
+    restart: unless-stopped
+    command: --log-bin-trust-function-creators=1
+    env_file:
+      - ./openclaw/.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DB_NAME:-dan_openclaw}
+      MYSQL_USER: ${DB_USER:-dan_ai_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-dan_ai_password}
+    ports:
+      - "${DB_PORT:-3311}:3306"
+    volumes:
+      - openclaw_mysql_data:/var/lib/mysql
+    networks:
+      - dan_network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${DB_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  # 3. OpenClaw Scraper / Worker
+  openclaw:
+    build:
+      context: ./openclaw
+      dockerfile: Dockerfile
+    container_name: dan_ai_openclaw
+    restart: unless-stopped
+    ports:
+      - "${OPENCLAW_PORT:-4000}:4000"
+    env_file:
+      - ./openclaw/.env
+    environment:
+      PORT: ${PORT:-4000}
+      API_SECRET: ${API_SECRET:-2f339703-70bd-4db7-9381-c8942a2eb935}
+      SCHEMA_BASE_URL: ${SCHEMA_BASE_URL:-https://openclaw.hpdev.name.vn/schemas/v1}
+      DB_HOST: ${DB_HOST:-openclaw-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-dan_openclaw}
+      DB_USER: ${DB_USER:-dan_ai_user}
+      DB_PASSWORD: ${DB_PASSWORD:-dan_ai_password}
+      DAN_AI_API_URL: ${DAN_AI_API_URL:-http://dan-api:3000}
+    volumes:
+      - ./openclaw:/app
+      - /app/node_modules
+    depends_on:
+      openclaw-db:
+        condition: service_healthy
+    networks:
+      - dan_network
+
+  # 4. Dan Manager (Admin UI - Nginx Alpine)
+  dan-manager:
+    image: ${DOCKERHUB_USERNAME:-local}/dan-manager:latest
+    build:
+      context: ./dan-manager
+      dockerfile: Dockerfile
+    container_name: dan_ai_manager
+    restart: unless-stopped
+    ports:
+      - "${DAN_MANAGER_PORT:-8003}:80"
+    env_file:
+      - ./dan-manager/.env
+    environment:
+      API_URL: ${API_URL:-http://dan-api:3000}
+      PROXY_HTTP_VERSION: ${PROXY_HTTP_VERSION:-1.1}
+      NGINX_ENVSUBST_FILTER: "API_URL|PROXY_HTTP_VERSION"
+    depends_on:
+      dan-api:
+        condition: service_healthy
+    networks:
+      - dan_network
+
+  # 5. Dan Learning (independent Student UI)
+  dan-learning:
+    image: ${DOCKERHUB_USERNAME:-local}/dan-learning:latest
+    build:
+      context: ./dan-learning
+      dockerfile: Dockerfile
+    container_name: dan_ai_learning
+    restart: unless-stopped
+    ports:
+      - "${DAN_LEARNING_PORT:-8004}:80"
+    env_file:
+      - ./dan-learning/.env
+    environment:
+      API_URL: ${API_URL:-http://dan-api:3000}
+      PROXY_HTTP_VERSION: ${PROXY_HTTP_VERSION:-1.1}
+      NGINX_ENVSUBST_FILTER: "API_URL|PROXY_HTTP_VERSION"
+    depends_on:
+      dan-api:
+        condition: service_healthy
+    networks:
+      - dan_network
+
+  # 6. Dan AI Engine (Python FastAPI Microservice)
+  dan-ai-engine:
+    build:
+      context: ./dan-ai-engine
+      dockerfile: Dockerfile
+    container_name: dan_ai_engine
+    restart: unless-stopped
+    ports:
+      - "${DAN_AI_ENGINE_PORT:-8000}:8000"
+    environment:
+      QDRANT_URL: ${QDRANT_URL:-http://dan-qdrant:6333}
+      OLLAMA_URL: ${OLLAMA_URL:-http://dan-ollama:11434}
+      OPENCLAW_URL: ${OPENCLAW_URL:-http://openclaw:4000}
+    volumes:
+      - ./dan-ai-engine:/app
+    depends_on:
+      - dan-qdrant
+    networks:
+      - dan_network
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # 7. Qdrant Vector DB
+  dan-qdrant:
+    image: qdrant/qdrant:latest
+    container_name: dan_ai_qdrant
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - dan_network
+
+  # 8. Ollama Local LLM Inference Engine
+  dan-ollama:
+    image: ollama/ollama:latest
+    container_name: dan_ai_ollama
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - dan_network
+
+networks:
+  dan_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  openclaw_mysql_data:
+  qdrant_data:
+  ollama_data:

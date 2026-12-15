@@ -1,0 +1,75 @@
+name: playerhub
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    env_file: ./secrets/db.env
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./secrets/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  api:
+    build: ./api
+    image: playerhub-api:active
+    restart: unless-stopped
+    env_file: ./secrets/api.env
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    volumes:
+      - api_uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+  engine:
+    build:
+      context: ./api/engine
+      dockerfile: Dockerfile.runtime
+    image: playerhub-engine:runtime
+    restart: unless-stopped
+    mem_limit: 192m
+    environment:
+      OPENCLAW_URL: http://openclaw:4000
+      OLLAMA_URL: http://ollama:11434
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+  bot:
+    image: playerhub-api:active
+    command: [node, bot.js]
+    restart: unless-stopped
+    env_file:
+      - ./secrets/api.env
+      - ./secrets/bot.env
+    depends_on:
+      db:
+        condition: service_healthy
+  openclaw:
+    build: ./openclaw
+    image: playerhub-openclaw:active
+    restart: unless-stopped
+    env_file: ./secrets/openclaw.env
+    ports: ["127.0.0.1:4000:4000"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db_data:
+  api_uploads:

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Workspace Router"
+  short_description: "Route workspace tasks to the right project reference."
+  default_prompt: "Use this skill to map workspace requests to the smallest relevant reference across DAN, OpenClaw, and HP Dev Web and implement with minimal context."
+
+policy:
+  allow_implicit_invocation: true

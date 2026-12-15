@@ -1,0 +1,334 @@
+'use strict';
+
+const defaultDailyBriefService = require('@services/agent/DailyBriefService');
+const defaultAiEngineClient = require('@services/ai/AIEngineClient');
+const ApiResponse = require('@utils/ApiResponse');
+const UserRole = require('@enums/user-role.enum');
+
+const DOMAIN_CONFIG_KEYS = Object.freeze({
+  ecommerceApiUrl: { key: 'domain_ecommerce_api', fallback: () => process.env.ECOMMERCE_API_URL || 'https://ecm.playerhub.io.vn' },
+  ecommerceDashboardUrl: { key: 'domain_ecommerce_dashboard', fallback: () => process.env.COMPANY_DASHBOARD_BASE_URL || 'https://ecm.playerhub.io.vn/dashboard' },
+  openClawUrl: { key: 'domain_openclaw', fallback: () => process.env.OPENCLAW_PUBLIC_URL || 'https://openclaw.playerhub.io.vn' },
+  managerUrl: { key: 'domain_manager', fallback: () => process.env.MANAGER_PUBLIC_URL || 'https://aichat.playerhub.io.vn' },
+  apiUrl: { key: 'domain_api', fallback: () => process.env.API_PUBLIC_URL || 'https://api.playerhub.io.vn' },
+  learningUrl: { key: 'domain_learning', fallback: () => process.env.LEARNING_PUBLIC_URL || 'https://aichat.playerhub.io.vn' },
+});
+
+function isValidHttpUrl(value) {
+  if (!value || typeof value !== 'string') return false;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+class CeoController {
+  #dailyBriefService;
+  #aiEngineClient;
+  #openClawService;
+  #configRepo;
+  #userRepo;
+
+  /**
+   * @param {{ dailyBriefService?: any, aiEngineClient?: any, openClawService?: any, configRepo?: any, userRepo?: any }} [deps]
+   */
+  constructor({
+    dailyBriefService = defaultDailyBriefService,
+    aiEngineClient = defaultAiEngineClient,
+    openClawService = null,
+    configRepo = null,
+    userRepo = null,
+  } = {}) {
+    this.#dailyBriefService = dailyBriefService;
+    this.#aiEngineClient = aiEngineClient;
+    this.#openClawService = openClawService;
+    this.#configRepo = configRepo;
+    this.#userRepo = userRepo;
+
+    this.getDailyBrief = this.getDailyBrief.bind(this);
+    this.orchestrate = this.orchestrate.bind(this);
+    this.getExceptionInbox = this.getExceptionInbox.bind(this);
+    this.processApproval = this.processApproval.bind(this);
+    this.getGovernance = this.getGovernance.bind(this);
+    this.updateDomains = this.updateDomains.bind(this);
+    this.updateUserRole = this.updateUserRole.bind(this);
+    this.updateActors = this.updateActors.bind(this);
+  }
+
+  /**
+   * Triggers CEO 08:00 AM Daily Briefing generation.
+   */
+  async getDailyBrief(request, response, nextFunction) {
+    try {
+      const result = await this.#dailyBriefService.generateDailyBrief({
+        userId: request.user?.id || 'ceo',
+        sendNotification: request.query.notify === 'true',
+      });
+      return ApiResponse.success(response, result, 'Daily briefing generated successfully.');
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * Triggers 5 Sub-Agent ESR Multi-Agent Orchestration.
+   */
+  async orchestrate(request, response, nextFunction) {
+    try {
+      const { prompt, executiveRole } = request.body;
+      const result = await this.#aiEngineClient.orchestrateAgent({
+        prompt: prompt || 'Executive operational status audit',
+        userId: request.user?.id || 'ceo',
+        executiveRole: executiveRole || 'ceo',
+      });
+      return ApiResponse.success(response, result, 'Multi-agent orchestration executed successfully.');
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * Fetches Exception Inbox items for CEO approval.
+   */
+  async getExceptionInbox(request, response, nextFunction) {
+    try {
+      if (this.#openClawService && typeof this.#openClawService.listApprovals === 'function') {
+        const liveApprovals = await this.#openClawService.listApprovals({ status: 'pending', limit: 20 });
+        if (liveApprovals?.items?.length) {
+          return ApiResponse.success(response, {
+            exceptions: liveApprovals.items,
+            count: liveApprovals.items.length,
+          });
+        }
+      }
+
+      const exceptions = [
+        {
+          id: 'exp_101',
+          source: 'OpenClaw Scraper',
+          severity: 'HIGH',
+          title: 'Competitor Pricing Anomaly Detected',
+          description: 'Detected 15% discount on target course. Recommend automated price match.',
+          status: 'PENDING_APPROVAL',
+          createdAt: new Date().toISOString(),
+        },
+        {
+          id: 'exp_102',
+          source: 'Agent Dan CFO',
+          severity: 'MEDIUM',
+          title: 'API Cost Threshold Warning',
+          description: 'Local Ollama routing saved $450 today. Switch remainder 10% batch jobs to Ollama?',
+          status: 'PENDING_APPROVAL',
+          createdAt: new Date().toISOString(),
+        },
+      ];
+      return ApiResponse.success(response, { exceptions, count: exceptions.length });
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * Handles 1-Click Approval/Rejection for CEO.
+   */
+  async processApproval(request, response, nextFunction) {
+    try {
+      const { approvalId, decision, reason } = request.body;
+      if (!approvalId || !decision) {
+        return ApiResponse.badRequest(response, 'approvalId and decision are required.', 'INVALID_PAYLOAD');
+      }
+
+      let clawResult = null;
+      if (this.#openClawService && typeof this.#openClawService.decideApproval === 'function') {
+        try {
+          clawResult = await this.#openClawService.decideApproval(approvalId, {
+            decision,
+            actorId: request.user?.id || 'ceo',
+            reason: reason || null,
+          });
+        } catch (clawErr) {
+          console.warn('[CeoController] OpenClaw decideApproval non-fatal fallback:', clawErr.message);
+        }
+      }
+
+      return ApiResponse.success(response, {
+        approvalId,
+        decision,
+        reason: reason || null,
+        processedAt: new Date().toISOString(),
+        status: 'PROCESSED',
+        openClaw: clawResult,
+        message: `Approval '${approvalId}' set to '${decision}' by CEO.`,
+      });
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  #readDomains() {
+    const domains = {};
+    for (const [field, spec] of Object.entries(DOMAIN_CONFIG_KEYS)) {
+      const saved = this.#configRepo?.get(spec.key);
+      domains[field] = saved || spec.fallback();
+    }
+    return domains;
+  }
+
+  #readActors() {
+    return {
+      ceoDiscordUserIds: this.#configRepo?.get('ceo_discord_user_ids') || process.env.CEO_DISCORD_USER_IDS || '',
+      ceoTelegramUserIds: this.#configRepo?.get('ceo_telegram_user_ids') || process.env.CEO_TELEGRAM_USER_IDS || '',
+      ceoDashboardActorIds: this.#configRepo?.get('ceo_dashboard_actor_ids') || process.env.CEO_DASHBOARD_ACTOR_IDS || 'ceo-dashboard',
+    };
+  }
+
+  /**
+   * GET /api/ceo/governance
+   */
+  async getGovernance(_request, response, nextFunction) {
+    try {
+      const domains = this.#readDomains();
+      const actors = this.#readActors();
+      const users = this.#userRepo ? await this.#userRepo.findAll() : [];
+
+      let integration = null;
+      if (this.#openClawService && typeof this.#openClawService.getDashboardOverview === 'function') {
+        try {
+          const { overview } = await this.#openClawService.getDashboardOverview();
+          integration = {
+            openclawStatus: overview?.status || 'OFFLINE',
+            productionEnabled: Boolean(overview?.productionEnabled),
+            companyDashboard: overview?.companyDashboard || null,
+          };
+        } catch (err) {
+          integration = { openclawStatus: 'OFFLINE', error: err.message };
+        }
+      }
+
+      return ApiResponse.success(response, { domains, actors, users, integration });
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * PUT /api/ceo/governance/domains
+   */
+  async updateDomains(request, response, nextFunction) {
+    try {
+      const body = request.body || {};
+      const updated = {};
+
+      for (const [field, spec] of Object.entries(DOMAIN_CONFIG_KEYS)) {
+        if (body[field] === undefined) continue;
+        const val = String(body[field]).trim().replace(/\/+$/, '');
+        if (!isValidHttpUrl(val)) {
+          return ApiResponse.badRequest(response, `Invalid URL for ${field}: ${val}`, 'INVALID_DOMAIN_URL');
+        }
+        if (this.#configRepo) {
+          await this.#configRepo.set(spec.key, val);
+        }
+        updated[field] = val;
+      }
+
+      let openClawSync = null;
+      if (
+        (updated.ecommerceApiUrl || updated.ecommerceDashboardUrl) &&
+        this.#openClawService &&
+        typeof this.#openClawService.updateRuntimeConfig === 'function'
+      ) {
+        try {
+          openClawSync = await this.#openClawService.updateRuntimeConfig({
+            ecommerceApiUrl: updated.ecommerceApiUrl,
+            companyDashboardUrl: updated.ecommerceDashboardUrl,
+          });
+        } catch (err) {
+          openClawSync = { updated: false, error: err.message };
+        }
+      }
+
+      return ApiResponse.success(response, {
+        domains: this.#readDomains(),
+        openClawSync,
+      }, 'Domain settings updated successfully.');
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * PUT /api/ceo/governance/users/:username/role
+   */
+  async updateUserRole(request, response, nextFunction) {
+    try {
+      const { username } = request.params;
+      const { role } = request.body || {};
+      const allowedRoles = Object.values(UserRole);
+
+      if (!allowedRoles.includes(role)) {
+        return ApiResponse.badRequest(response, `Role must be one of: ${allowedRoles.join(', ')}`, 'INVALID_ROLE');
+      }
+      if (!this.#userRepo) {
+        return ApiResponse.badRequest(response, 'User repository unavailable.', 'UNAVAILABLE');
+      }
+
+      const target = await this.#userRepo.findByUsername(username);
+      if (!target) {
+        return ApiResponse.notFound(response, `User '${username}' not found.`, 'USER_NOT_FOUND');
+      }
+
+      const currentUsername = request.user?.username || request.session?.username;
+      if (username === currentUsername && role !== UserRole.CEO && role !== UserRole.ADMIN) {
+        return ApiResponse.badRequest(response, 'Không thể tự hạ quyền quản trị của chính mình.', 'SELF_DEMOTION_FORBIDDEN');
+      }
+
+      if (target.role === UserRole.CEO && role !== UserRole.CEO) {
+        const ceoCount = await this.#userRepo.countByRole(UserRole.CEO);
+        if (ceoCount <= 1) {
+          return ApiResponse.badRequest(response, 'Hệ thống cần ít nhất 1 tài khoản giữ quyền CEO.', 'LAST_CEO_FORBIDDEN');
+        }
+      }
+
+      await this.#userRepo.updateRole(username, role);
+      const users = await this.#userRepo.findAll();
+
+      return ApiResponse.success(response, { username, role, users }, `Đã cập nhật quyền '${role}' cho '${username}'.`);
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * PUT /api/ceo/governance/actors
+   */
+  async updateActors(request, response, nextFunction) {
+    try {
+      const body = request.body || {};
+      const normalizeList = (val) => String(val || '')
+        .split(/[\s,]+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .join(',');
+
+      if (this.#configRepo) {
+        if (body.ceoDiscordUserIds !== undefined) {
+          await this.#configRepo.set('ceo_discord_user_ids', normalizeList(body.ceoDiscordUserIds));
+        }
+        if (body.ceoTelegramUserIds !== undefined) {
+          await this.#configRepo.set('ceo_telegram_user_ids', normalizeList(body.ceoTelegramUserIds));
+        }
+        if (body.ceoDashboardActorIds !== undefined) {
+          await this.#configRepo.set('ceo_dashboard_actor_ids', normalizeList(body.ceoDashboardActorIds));
+        }
+      }
+
+      return ApiResponse.success(response, { actors: this.#readActors() }, 'CEO actor permissions updated.');
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+}
+
+module.exports = CeoController;
