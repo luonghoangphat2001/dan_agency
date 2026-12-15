@@ -46,11 +46,10 @@ The `dan_ai` workspace is a single-branch (`main`) monorepo containing five auto
 ## 5. Verified Architecture
 
 ### Single-Branch Monorepo Git Structure
-All five services live in a single `main` branch on `dan_agency.git` with path-filtered GitHub Actions workflows in `.github/workflows/`:
-- `deploy-api.yml` deploys `dan-api/` when changes touch `dan-api/**`.
-- `deploy-aichat.yml` builds and deploys `dan-manager/` when changes touch `dan-manager/**`.
-- `deploy-openclaw.yml` deploys `openclaw/` when changes touch `openclaw/**`.
-- `deploy-learning.yml` builds and deploys `dan-learning/` when changes touch `dan-learning/**`.
+All five services live in a single `main` branch on `dan_agency.git` with one unified GitHub Actions workflow at `.github/workflows/deploy.yml`:
+- Every push to `main` creates at most **1 workflow run** that detects which service folder(s) changed (`dan-api/`, `dan-manager/`, `openclaw/`, `dan-learning/`).
+- Only the deploy job(s) matching changed folders execute; unchanged services are skipped.
+- Manual `workflow_dispatch` supports deploying `all` or a single service (`api`, `aichat`, `openclaw`, `learning`).
 - **Rule**: Keep service implementations decoupled even inside the monorepo.
 
 ### Docker Runtime Topology
