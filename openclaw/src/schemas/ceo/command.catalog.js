@@ -4,7 +4,7 @@
 "use strict";
 
 const BaseSchema = require("@schemas/BaseSchema");
-const { RiskLevel, GoalHorizon, GoalOwnerType } = require("@enums");
+const { RiskLevel, GoalHorizon, GoalOwnerType, DomainAgent } = require("@enums");
 
 const COMMAND_CATALOG_VERSION = "1.0.0";
 
@@ -104,6 +104,19 @@ const CEO_COMMANDS = Object.freeze([
     properties: {
       question: { type: "string", minLength: 3, maxLength: 4000 },
       scope: { type: "string", maxLength: 128 },
+    },
+  }),
+  command("agent.task.assign", {
+    description: "Assign a domain task directly to one of the 5 Dan domain agents",
+    permission: "agent.task.assign",
+    risk: RiskLevel.MEDIUM,
+    handler: "agent.task.assign",
+    required: ["targetAgentId", "title", "instructions"],
+    properties: {
+      targetAgentId: { type: "string", enum: Object.values(DomainAgent) },
+      title: { type: "string", minLength: 2, maxLength: 300 },
+      instructions: { type: "string", minLength: 3, maxLength: 4000 },
+      priority: { type: "integer", minimum: 0, maximum: 100 },
     },
   }),
 ]);

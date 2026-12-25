@@ -349,9 +349,45 @@ class DiscordBot extends BaseBot {
     }
   }
 
+  /**
+   * Determines whether an incoming Discord message is allowed to trigger Dan AI.
+   * Blocks self-messages unconditionally (anti-loop) and only accepts bot messages
+   * when DISCORD_ALLOW_TEST_BOT=true, author is in DISCORD_TEST_BOT_IDS, and the
+   * message is in DISCORD_TEST_CHANNEL_ID or one of its child threads (parentId).
+   *
+   * @param {object} msg
+   * @param {string|null} botUserId
+   * @param {Record<string, string|undefined>} [env]
+   * @returns {boolean}
+   */
+  static isAllowedMessage(msg, botUserId = null, env = process.env) {
+    if (!msg?.author) return false;
+    if (botUserId && String(msg.author.id) === String(botUserId)) return false;
+    if (!msg.author.bot) return true;
+
+    if (String(env.DISCORD_ALLOW_TEST_BOT || 'false').toLowerCase() !== 'true') {
+      return false;
+    }
+
+    const allowedBotIds = String(env.DISCORD_TEST_BOT_IDS || '')
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean);
+    if (!allowedBotIds.includes(String(msg.author.id))) {
+      return false;
+    }
+
+    const testChannelId = String(env.DISCORD_TEST_CHANNEL_ID || '').trim();
+    if (!testChannelId) return false;
+
+    const channelId = String(msg.channelId || '');
+    const parentId = String(msg.channel?.parentId || '');
+    return channelId === testChannelId || parentId === testChannelId;
+  }
+
   /** Handle plain messages that mention "đần" */
   async #handleMessage(msg) {
-    if (msg.author.bot) return;
+    if (!DiscordBot.isAllowedMessage(msg, this.#client.user?.id)) return;
     if (!/đần/i.test(msg.content)) return;
 
     console.log(`[Discord] Message | user=${msg.author.username}(${msg.author.id}) channel=${msg.channelId} text="${msg.content.slice(0, 100)}"`);
@@ -407,6 +443,8 @@ class DiscordBot extends BaseBot {
         const t0 = Date.now();
         const text = await this._aiService.agentChat({
           channelId: msg.channelId,
+          parentChannelId: msg.channel?.parentId || null,
+          messageId: msg.id || null,
           userId: msg.author.id,
           username: msg.author.username,
           prompt,

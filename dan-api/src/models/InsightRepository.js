@@ -1,6 +1,7 @@
 'use strict';
 
 const BaseRepository = require('@models/BaseRepository');
+const MemorySanitizer = require('@utils/MemorySanitizer');
 
 class InsightRepository extends BaseRepository {
   constructor(db) {
@@ -8,6 +9,11 @@ class InsightRepository extends BaseRepository {
   }
 
   async upsert(userId, platform, channelId, key, value, source = null) {
+    const sanitized = MemorySanitizer.sanitize({ key, value });
+    if (!sanitized.allowed) {
+      throw new Error(`Memory write rejected: ${sanitized.reason}`);
+    }
+
     await this._db.query(
       `INSERT INTO ai_memories (user_id, platform, channel_id, mem_key, mem_value, source)
        VALUES (?, ?, ?, ?, ?, ?)
@@ -15,7 +21,7 @@ class InsightRepository extends BaseRepository {
          mem_value  = VALUES(mem_value),
          source     = VALUES(source),
          updated_at = NOW()`,
-      [userId, platform, channelId, key, value, source]
+      [userId, platform, channelId, sanitized.key, sanitized.value, source]
     );
   }
 

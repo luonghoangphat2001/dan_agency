@@ -1,24 +1,32 @@
 'use strict';
 
+const crypto       = require('crypto');
 const fs           = require('fs');
 const path         = require('path');
 const localization = require('@lang');
 const AiResponseFormat = require('@enums/ai-response-format.enum');
 const WebFallback = require('@enums/agent-web-fallback.enum');
+const PiiRedactor = require('@utils/PiiRedactor');
+const PendingConfirmationService = require('@services/ai/PendingConfirmationService');
+const AgentStateRepository = require('@models/AgentStateRepository');
 
 /** Maximum number of tool-call iterations before forcing a final text response. */
 // Keep multi-topic Telegram requests within Gemini's quota window while still
 // allowing one search round and one refinement round before final synthesis.
 const MAX_ITERATIONS = 2;
 
+const CONFIRM_COMMAND_REGEX = /^(?:xác\s*nhận|xac\s*nhan|confirm)\s+(ACT-[A-Z0-9]{4,12})\b/i;
+const CANCEL_COMMAND_REGEX = /^(?:hủy|huy|cancel)\s+(ACT-[A-Z0-9]{4,12})\b/i;
+
 /** Default capability routing prompt used when the capability-router skill is not loaded. */
 const DEFAULT_ROUTING_PROMPT =
   'Classify this request as JSON only. Choose exactly one capability: '
   + 'schedule_manage for reminders/calendar/meetings/events/tasks; '
   + 'company_erp for internal company Dashboard/business data/orders/revenue/products/SKU/inventory/stock/HRM/payroll/contracts/finance/proposals/logistics/purchase orders/CSKH/incidents/reviews; '
+  + 'agent_control for checking status/pausing/resuming/assigning tasks/creating goals/controlling workflows of the 5 Dan agents (dan_rnd, dan_logistics, dan_cfo, dan_ops, dan_cskh); '
   + 'web_search for current public web research, search, weather, real-time facts, news, price, public information; '
   + 'memory for explicit save/recall requests; none for ordinary conversation. '
-  + 'Schema: {"capability":"schedule_manage|company_erp|web_search|memory|none"}.';
+  + 'Schema: {"capability":"schedule_manage|company_erp|agent_control|web_search|memory|none"}.';
 
 /** Default capability→tool map used when capabilities.json is not loaded. */
 const DEFAULT_CAPABILITIES = {
@@ -33,6 +41,17 @@ const DEFAULT_CAPABILITIES = {
       'company_finance',
       'company_logistics',
       'company_operations',
+    ],
+    mutating: true,
+  },
+  agent_control: {
+    tools: [
+      'agent_status',
+      'agent_lifecycle_control',
+      'agent_task_assign',
+      'agent_goal_create',
+      'agent_workflow_control',
+      'agent_analysis_request',
     ],
     mutating: true,
   },
@@ -68,6 +87,14 @@ class AgentLoop {
   #routingPrompt;
   /** @type {Record<string, {tools: string[]|null, mutating: boolean}>} */
   #capabilityMap;
+  /** @type {PendingConfirmationService} */
+  #confirmationService;
+  /** @type {AgentStateRepository|null} */
+  #stateRepo = null;
+  /** @type {string|null} */
+  #runId = null;
+  /** @type {number} */
+  #stepCounter = 0;
 
   /**
    * @param {import('./ai/AIProvider')} provider
@@ -75,14 +102,24 @@ class AgentLoop {
    * @param {import('../models/InsightRepository')|null} insightRepo
    * @param {import('./SchedulerService')|null} schedulerService
    * @param {import('@services/agent/skills/SkillService')|null} skillService
+   * @param {{ confirmationService?: PendingConfirmationService, stateRepo?: AgentStateRepository|null }} [options]
    */
-  constructor(provider, openClawService, insightRepo = null, schedulerService = null, skillService = null) {
+  constructor(
+    provider,
+    openClawService,
+    insightRepo = null,
+    schedulerService = null,
+    skillService = null,
+    { confirmationService = PendingConfirmationService.defaultInstance, stateRepo = null } = {}
+  ) {
     this.#provider    = provider;
     this.#openClaw    = openClawService;
     this.#insightRepo = insightRepo;
     this.#scheduler   = schedulerService;
     this.#routingPrompt = AgentLoop.#loadRoutingPrompt(skillService);
     this.#capabilityMap = AgentLoop.#loadCapabilityMap(skillService);
+    this.#confirmationService = confirmationService;
+    this.#stateRepo = stateRepo || (insightRepo?._db ? new AgentStateRepository(insightRepo._db) : null);
   }
 
   /**
@@ -95,6 +132,19 @@ class AgentLoop {
    */
   async run(messages, systemPrompt, context = null) {
     this.#context = context;
+    this.#runId = `run_${crypto.randomUUID()}`;
+    this.#stepCounter = 0;
+
+    const latestPrompt = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
+    await this.#safeCreateRun(latestPrompt);
+
+    // Server-side 2-step confirmation / cancellation intercept (deterministic, zero LLM reliance)
+    const confirmReply = await this.#handleConfirmationCommand(latestPrompt);
+    if (confirmReply !== null) {
+      await this.#safeCompleteRun('success', confirmReply, 0, 0);
+      return { text: confirmReply, tokensIn: 0, tokensOut: 0, runId: this.#runId };
+    }
+
     let current  = [...messages];
     let totalIn  = 0;
     let totalOut = 0;
@@ -144,7 +194,15 @@ class AgentLoop {
         // Execute all requested tools
         const toolResults = await Promise.all(
           round.toolCalls.map(async (call) => {
+            const tStep = Date.now();
             const content = await this.#executeTool(call.name, call.args);
+            const durationMs = Date.now() - tStep;
+            await this.#safeRecordStep({
+              toolName: call.name,
+              toolInput: call.args,
+              toolOutput: PiiRedactor.redactObject(content),
+              durationMs,
+            });
             return { id: call.id, name: call.name, content };
           })
         );
@@ -153,19 +211,28 @@ class AgentLoop {
         if (searchOnly && searchResults.length && searchResults.every(({ content }) =>
           !Array.isArray(content?.results) || content.results.length === 0
         )) {
-          return this.#answerFromSearch(messages, systemPrompt, searchResults, true, totalIn, totalOut);
+          const searchFallback = await this.#answerFromSearch(messages, systemPrompt, searchResults, true, totalIn, totalOut);
+          await this.#safeCompleteRun('success', searchFallback.text, searchFallback.tokensIn, searchFallback.tokensOut);
+          return searchFallback;
         }
 
         const actionText = this.#formatCompletedAction(toolResults);
         if (actionText) {
-          return { text: actionText, tokensIn: totalIn, tokensOut: totalOut };
+          await this.#safeCompleteRun('success', actionText, totalIn, totalOut);
+          return { text: actionText, tokensIn: totalIn, tokensOut: totalOut, runId: this.#runId };
         }
 
-        // Append assistant tool-call turn + tool results turn
+        // Redact PII before sending tool results back to external LLM providers
+        const safeToolResults = toolResults.map((item) => ({
+          ...item,
+          content: PiiRedactor.redactObject(item.content),
+        }));
+
+        // Append assistant tool-call turn + redacted tool results turn
         current = [
           ...current,
           { role: 'assistant_tool_call', toolCalls: round.toolCalls },
-          { role: 'tool_result',         results: toolResults },
+          { role: 'tool_result',         results: safeToolResults },
         ];
       }
     }
@@ -351,6 +418,24 @@ class AgentLoop {
       return parts.join('\n\n');
     }
 
+    if (action.name === 'agent_status') {
+      const agents = data.agents || [];
+      if (!agents.length) return '🤖 Không tìm thấy agent nào trong OpenClaw.';
+      const lines = agents.map((a) =>
+        `• \`${a.agentId}\` (${a.department}) — Trạng thái: **${a.lifecycleStatus}** (v${a.stateVersion}) | Hoạt động: ${a.activityStatus} | Workflows: ${a.workflowCount ?? 0}`
+      );
+      return `🤖 **Trạng thái 5 Agent OpenClaw (${agents.length})**\n\n${lines.join('\n')}`;
+    }
+
+    if (action.name === 'agent_analysis_request') {
+      const receipt = data.receipt || data;
+      return `📊 **Đã gửi yêu cầu phân tích chiến lược**\n• Request ID: \`${receipt.requestId || 'N/A'}\`\n• Trạng thái: **${receipt.status || 'completed'}**`;
+    }
+
+    if (data.pendingConfirmation && data.actionId) {
+      return `⚠️ **Yêu cầu xác nhận lệnh ghi từ CEO**\n• Hành động: ${data.summary}\n• Mã xác nhận: \`${data.actionId}\` (hiệu lực 120 giây, dùng 1 lần)\n\nNhắn **tin nhắn mới**: \`đần xác nhận ${data.actionId}\` để thực thi, hoặc \`đần hủy ${data.actionId}\` để hủy.`;
+    }
+
     const schedule = data.schedule;
     switch (data.operation) {
       case 'create':
@@ -510,6 +595,65 @@ class AgentLoop {
         const resource = name === 'company_dashboard_metrics' ? 'metrics' : name.replace(/^company_/, '');
         return this.#openClaw.getCompanyResource(resource, args);
       }
+      case 'agent_status': {
+        if (!this.#context?.authorizedOperator) {
+          return JSON.stringify({
+            ok: false,
+            code: 'permission_denied',
+            message: 'Agent control is restricted to authorized CEO operators.',
+          });
+        }
+        const res = await this.#openClaw.getDashboardAgents();
+        const agents = Array.isArray(res?.agents) ? res.agents : [];
+        const filtered = args?.agentId ? agents.filter((a) => a.agentId === args.agentId) : agents;
+        return { ok: true, count: filtered.length, agents: filtered };
+      }
+      case 'agent_analysis_request': {
+        if (!this.#context?.authorizedOperator) {
+          return JSON.stringify({
+            ok: false,
+            code: 'permission_denied',
+            message: 'Agent control is restricted to authorized CEO operators.',
+          });
+        }
+        const idempotencyKey = `dan-chat:${this.#context.messageId || crypto.randomUUID()}`;
+        return this.#openClaw.executeCeoCommand('analysis.request', {
+          actorId: String(this.#context.userId),
+          idempotencyKey,
+          payload: {
+            question: String(args.question || '').trim(),
+            ...(args.scope ? { scope: String(args.scope).trim() } : {}),
+          },
+        });
+      }
+      case 'agent_lifecycle_control':
+      case 'agent_task_assign':
+      case 'agent_goal_create':
+      case 'agent_workflow_control': {
+        if (!this.#context?.authorizedOperator) {
+          return JSON.stringify({
+            ok: false,
+            code: 'permission_denied',
+            message: 'Mutating agent commands are restricted to authorized CEO operators.',
+          });
+        }
+        const summary = this.#summarizePendingAction(name, args);
+        const { actionId, expiresAt } = this.#confirmationService.createPending({
+          userId: this.#context.userId,
+          channelId: this.#context.channelId,
+          triggerMessageId: this.#context.messageId || null,
+          toolName: name,
+          args,
+          summary,
+        });
+        return {
+          ok: true,
+          pendingConfirmation: true,
+          actionId,
+          expiresAt,
+          summary,
+        };
+      }
       case 'schedule_manage':
         if (!this.#scheduler) {
           return JSON.stringify({ ok: false, code: 'scheduler_unavailable' });
@@ -557,6 +701,199 @@ class AgentLoop {
       }
     } catch (_) {}
     return { results: [], message: localization.t('tools.web_search.no_results', { query }) };
+  }
+
+  #summarizePendingAction(toolName, args = {}) {
+    switch (toolName) {
+      case 'agent_lifecycle_control':
+        return `Đổi trạng thái agent \`${args.agentId}\` sang **${args.toState}** (Lý do: ${args.reason})`;
+      case 'agent_task_assign':
+        return `Giao việc "${args.title}" cho agent \`${args.targetAgentId}\` (Ưu tiên: ${args.priority ?? 50})`;
+      case 'agent_goal_create':
+        return `Tạo mục tiêu "${args.title}" cho agent \`${args.agentId}\` (${args.horizon}, KPI: ${args.metric}=${args.targetValue})`;
+      case 'agent_workflow_control':
+        return `${args.action === 'pause' ? 'Tạm dừng' : 'Tiếp tục'} workflow \`${args.workflowId}\` (Lý do: ${args.reason})`;
+      default:
+        return `${toolName}(${JSON.stringify(args)})`;
+    }
+  }
+
+  async #handleConfirmationCommand(latestPrompt) {
+    const trimmed = String(latestPrompt || '').trim();
+    const cancelMatch = CANCEL_COMMAND_REGEX.exec(trimmed);
+    if (cancelMatch) {
+      if (!this.#context?.authorizedOperator) {
+        return '❌ Chỉ CEO mới có quyền hủy lệnh điều khiển agent.';
+      }
+      const res = this.#confirmationService.cancel({
+        actionId: cancelMatch[1],
+        userId: this.#context.userId,
+        channelId: this.#context.channelId,
+      });
+      return res.ok
+        ? `🛑 Đã hủy lệnh chờ xác nhận \`${cancelMatch[1].toUpperCase()}\`.`
+        : `❌ Không thể hủy \`${cancelMatch[1].toUpperCase()}\` (${res.code}).`;
+    }
+
+    const confirmMatch = CONFIRM_COMMAND_REGEX.exec(trimmed);
+    if (!confirmMatch) return null;
+
+    if (!this.#context?.authorizedOperator) {
+      return '❌ Chỉ CEO mới có quyền xác nhận lệnh điều khiển agent.';
+    }
+
+    const check = this.#confirmationService.consume({
+      actionId: confirmMatch[1],
+      userId: this.#context.userId,
+      channelId: this.#context.channelId,
+      messageId: this.#context.messageId || null,
+    });
+    if (!check.ok) {
+      return `❌ Xác nhận thất bại cho \`${confirmMatch[1].toUpperCase()}\`: \`${check.code}\`.`;
+    }
+
+    const { entry } = check;
+    const tStep = Date.now();
+    const result = await this.#executeConfirmedAgentAction(entry);
+    await this.#safeRecordStep({
+      toolName: `${entry.toolName}:confirmed`,
+      toolInput: entry.args,
+      toolOutput: PiiRedactor.redactObject(result),
+      durationMs: Date.now() - tStep,
+    });
+    return result.replyText;
+  }
+
+  async #executeConfirmedAgentAction(entry) {
+    const { toolName, args, actionId } = entry;
+    const actorId = String(this.#context.userId);
+    const idempotencyKey = `dan-confirm:${actionId}`;
+
+    if (toolName === 'agent_lifecycle_control') {
+      const agentsRes = await this.#openClaw.getDashboardAgents();
+      const target = (agentsRes?.agents || []).find((a) => a.agentId === args.agentId);
+      if (!target) {
+        return { ok: false, replyText: `❌ Không tìm thấy agent \`${args.agentId}\` trên OpenClaw.` };
+      }
+      const res = await this.#openClaw.controlDashboardAgent(args.agentId, {
+        toState: args.toState,
+        expectedVersion: target.stateVersion,
+        actorId,
+        reason: args.reason,
+      });
+      return {
+        ok: true,
+        data: res,
+        replyText: `✅ Đã chuyển agent \`${args.agentId}\` sang **${args.toState}** (version mới: ${res?.stateVersion ?? target.stateVersion + 1}).`,
+      };
+    }
+
+    if (toolName === 'agent_task_assign') {
+      const res = await this.#openClaw.executeCeoCommand('agent.task.assign', {
+        actorId,
+        idempotencyKey,
+        payload: {
+          targetAgentId: args.targetAgentId,
+          title: args.title,
+          instructions: args.instructions,
+          ...(args.priority !== undefined ? { priority: Number(args.priority) } : {}),
+        },
+      });
+      const receipt = res?.receipt || {};
+      const wfId = receipt?.result?.workflowId || 'N/A';
+      return {
+        ok: true,
+        data: res,
+        replyText: `✅ Đã giao việc **"${args.title}"** cho \`${args.targetAgentId}\`.\n• Request: \`${receipt.requestId || 'N/A'}\`\n• Workflow: \`${wfId}\``,
+      };
+    }
+
+    if (toolName === 'agent_goal_create') {
+      const nowIso = new Date().toISOString();
+      const deadlineIso = new Date(Date.now() + 30 * 86400 * 1000).toISOString();
+      const res = await this.#openClaw.executeCeoCommand('goal.create', {
+        actorId,
+        idempotencyKey,
+        payload: {
+          horizon: args.horizon,
+          title: args.title,
+          ownerType: 'agent',
+          ownerId: args.agentId,
+          target: { metric: args.metric, value: args.targetValue },
+          startsAt: nowIso,
+          deadlineAt: deadlineIso,
+        },
+      });
+      const receipt = res?.receipt || {};
+      return {
+        ok: true,
+        data: res,
+        replyText: `✅ Đã tạo mục tiêu **"${args.title}"** cho \`${args.agentId}\`.\n• Request: \`${receipt.requestId || 'N/A'}\``,
+      };
+    }
+
+    if (toolName === 'agent_workflow_control') {
+      const detail = await this.#openClaw.getDashboardWorkflowDetail(args.workflowId);
+      const expectedVersion = detail?.workflow?.state_version || detail?.state_version || 1;
+      const commandName = args.action === 'pause' ? 'workflow.pause' : 'workflow.resume';
+      const res = await this.#openClaw.executeCeoCommand(commandName, {
+        actorId,
+        idempotencyKey,
+        payload: {
+          workflowId: args.workflowId,
+          expectedVersion,
+          reason: args.reason,
+        },
+      });
+      const receipt = res?.receipt || {};
+      return {
+        ok: true,
+        data: res,
+        replyText: `✅ Đã thực thi \`${commandName}\` cho workflow \`${args.workflowId}\`.\n• Request: \`${receipt.requestId || 'N/A'}\``,
+      };
+    }
+
+    return { ok: false, replyText: `❌ Không hỗ trợ thực thi công cụ \`${toolName}\`.` };
+  }
+
+  async #safeCreateRun(prompt) {
+    if (!this.#stateRepo || !this.#runId) return;
+    try {
+      await this.#stateRepo.createRun({
+        id: this.#runId,
+        userId: String(this.#context?.userId || 'unknown'),
+        platform: String(this.#context?.platform || 'unknown'),
+        channelId: this.#context?.channelId ? String(this.#context.channelId) : null,
+        prompt: PiiRedactor.redactText(String(prompt || '').slice(0, 2000)),
+      });
+    } catch (_) { /* non-blocking trace */ }
+  }
+
+  async #safeRecordStep({ toolName, toolInput, toolOutput, durationMs }) {
+    if (!this.#stateRepo || !this.#runId) return;
+    try {
+      this.#stepCounter += 1;
+      await this.#stateRepo.recordStep(this.#runId, {
+        stepIndex: this.#stepCounter,
+        toolName,
+        toolInput,
+        toolOutput,
+        durationMs,
+      });
+    } catch (_) { /* non-blocking trace */ }
+  }
+
+  async #safeCompleteRun(status, finalAnswer, totalTokensIn, totalTokensOut) {
+    if (!this.#stateRepo || !this.#runId) return;
+    try {
+      await this.#stateRepo.completeRun(this.#runId, {
+        status,
+        finalAnswer: finalAnswer ? PiiRedactor.redactText(String(finalAnswer).slice(0, 4000)) : null,
+        totalSteps: this.#stepCounter,
+        totalTokensIn: totalTokensIn || 0,
+        totalTokensOut: totalTokensOut || 0,
+      });
+    } catch (_) { /* non-blocking trace */ }
   }
 }
 

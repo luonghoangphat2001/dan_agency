@@ -141,8 +141,43 @@ function createControllers({
       },
       'approval.decide': async (payload) => approvalDecisionService.decide(payload),
       'analysis.request': async (payload) => ({ question: payload.question, status: 'completed' }),
+      'agent.task.assign': async (payload) => {
+        const crypto = require('crypto');
+        const workflowId = `wf_${crypto.randomUUID()}`;
+        const correlationId = `corr_${crypto.randomUUID()}`;
+        const created = await workflowRepository.createWorkflow({
+          workflowId,
+          eventId: null,
+          correlationId,
+          workflowType: 'ceo_assigned_task',
+          state: 'queued',
+          assignedAgentId: payload.targetAgentId,
+          riskLevel: 'medium',
+          priority: payload.priority ?? 50,
+          policyVersion: '1.0.0',
+          inputContext: {
+            title: payload.title,
+            instructions: payload.instructions,
+            actorId: payload.actorId,
+          },
+        });
+        return {
+          workflowId: created?.workflow_id || workflowId,
+          correlationId: created?.correlation_id || correlationId,
+          assignedAgentId: payload.targetAgentId,
+          title: payload.title,
+          status: 'queued',
+        };
+      },
     },
-    allowedActorIds: ['ceo', 'admin', 'system'],
+    allowedActorIds: [
+      'ceo',
+      'admin',
+      'system',
+      ...String(process.env.CEO_DISCORD_USER_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
+      ...String(process.env.CEO_DASHBOARD_ACTOR_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
+      ...String(process.env.DISCORD_TEST_CEO_BOT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
+    ],
     requestRepository: ceoRepository,
     goalRepository: workflowRepository,
     operatorControlRepository: operatorRepository,

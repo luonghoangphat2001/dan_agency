@@ -146,7 +146,17 @@ class AIService {
    * @param {{ channelId: string, userId: string, username: string, prompt: string, platform?: string, openClawService: import('../services/OpenClawService'), schedulerService?: import('../services/SchedulerService') }} opts
    * @returns {Promise<string>}
    */
-  async agentChat({ channelId, userId, username, prompt, platform = null, openClawService, schedulerService = null }) {
+  async agentChat({
+    channelId,
+    parentChannelId = null,
+    messageId = null,
+    userId,
+    username,
+    prompt,
+    platform = null,
+    openClawService,
+    schedulerService = null,
+  }) {
     await this.#configRepo.refreshIfNeeded();
 
     const configKey   = platform ? `${platform}_active_model` : 'active_model';
@@ -185,8 +195,10 @@ class AIService {
       userId,
       platform: platform || 'unknown',
       channelId,
+      parentChannelId,
+      messageId,
       username,
-      authorizedOperator: this.#isAuthorizedOperator(userId, platform),
+      authorizedOperator: this.#isAuthorizedOperator(userId, platform, { channelId, parentChannelId }),
     };
     let usedProvider = activeModel;
     let result;
@@ -274,7 +286,7 @@ class AIService {
     return getFallbackVersion(providerKey, this.#configRepo);
   }
 
-  #isAuthorizedOperator(userId, platform) {
+  #isAuthorizedOperator(userId, platform, { channelId = null, parentChannelId = null } = {}) {
     if (!['discord', 'telegram'].includes(platform)) return false;
 
     const raw = this.#configRepo?.get(`ceo_${platform}_user_ids`) || '';
@@ -282,7 +294,27 @@ class AIService {
       .split(',')
       .map((value) => value.trim())
       .filter(Boolean);
-    return configuredIds.includes(String(userId));
+    if (configuredIds.includes(String(userId))) {
+      return true;
+    }
+
+    if (
+      platform === 'discord'
+      && String(process.env.DISCORD_ALLOW_TEST_BOT || 'false').toLowerCase() === 'true'
+    ) {
+      const testChannelId = String(process.env.DISCORD_TEST_CHANNEL_ID || '').trim();
+      const inTestScope = testChannelId
+        && (String(channelId || '') === testChannelId || String(parentChannelId || '') === testChannelId);
+      const testCeoIds = String(process.env.DISCORD_TEST_CEO_BOT_IDS || '')
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean);
+      if (inTestScope && testCeoIds.includes(String(userId))) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   /**

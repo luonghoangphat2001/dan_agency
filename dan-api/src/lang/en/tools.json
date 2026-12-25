@@ -97,6 +97,42 @@
     "empty": "📅 No matching schedule found.",
     "list_header": "📅 There are :count schedules:"
   },
+  "agent_status": {
+    "description": "Inspect runtime status of the 5 OpenClaw domain agents (dan_rnd, dan_logistics, dan_cfo, dan_ops, dan_cskh).",
+    "agentId": "Optional specific agent ID: dan_rnd, dan_logistics, dan_cfo, dan_ops, or dan_cskh."
+  },
+  "agent_lifecycle_control": {
+    "description": "Pause (PAUSED) or resume (ACTIVE) one of the 5 OpenClaw domain agents. Mutating action requiring 2-step CEO confirmation.",
+    "agentId": "Target agent ID: dan_rnd, dan_logistics, dan_cfo, dan_ops, or dan_cskh.",
+    "toState": "Target lifecycle state: PAUSED or ACTIVE.",
+    "reason": "Reason for state change."
+  },
+  "agent_task_assign": {
+    "description": "Assign a domain task directly to one of the 5 OpenClaw domain agents. Mutating action requiring 2-step CEO confirmation.",
+    "targetAgentId": "Target agent ID: dan_rnd, dan_logistics, dan_cfo, dan_ops, or dan_cskh.",
+    "title": "Short task title.",
+    "instructions": "Detailed task instructions.",
+    "priority": "Task priority 0-100 (default 50)."
+  },
+  "agent_goal_create": {
+    "description": "Create a new CEO goal/OKR for a domain agent on OpenClaw. Mutating action requiring 2-step CEO confirmation.",
+    "agentId": "Owner agent ID: dan_rnd, dan_logistics, dan_cfo, dan_ops, or dan_cskh.",
+    "title": "Goal title.",
+    "horizon": "Goal horizon: daily, weekly, monthly, quarterly, yearly.",
+    "metric": "Target KPI metric name.",
+    "targetValue": "Target KPI value."
+  },
+  "agent_workflow_control": {
+    "description": "Pause or resume a running OpenClaw workflow. Mutating action requiring 2-step CEO confirmation.",
+    "workflowId": "Workflow ID to control.",
+    "action": "Control action: pause or resume.",
+    "reason": "Reason for workflow control."
+  },
+  "agent_analysis_request": {
+    "description": "Submit a read-only strategic analysis request to OpenClaw.",
+    "question": "Strategic analysis question.",
+    "scope": "Optional analysis scope."
+  },
   "agent_loop": {
     "final_synthesis_instruction": "Synthesize what you have discovered and provide the final answer.",
     "web_unavailable_instruction": "Web lookup is unavailable for this turn. Answer the general question from your existing knowledge in the user language. Do not invent current statistics, quotes, citations or URLs, or claim that browsing or another action succeeded. Explain uncertainty for time-sensitive facts. Return a normal text answer, not a tool call.",

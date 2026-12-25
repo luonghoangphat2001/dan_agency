@@ -2,7 +2,29 @@
 
 const ToolRegistry = require('@services/ai/ToolRegistry');
 
-const EXPECTED_NAMES = ['web_search', 'web_crawl', 'http_fetch', 'browser_automate', 'save_memory', 'recall_memory', 'company_dashboard_metrics', 'schedule_manage'];
+const EXPECTED_NAMES = [
+  'web_search',
+  'web_crawl',
+  'http_fetch',
+  'browser_automate',
+  'save_memory',
+  'recall_memory',
+  'company_dashboard_metrics',
+  'company_products',
+  'company_inventory',
+  'company_orders',
+  'company_hrm',
+  'company_finance',
+  'company_logistics',
+  'company_operations',
+  'schedule_manage',
+  'agent_status',
+  'agent_lifecycle_control',
+  'agent_task_assign',
+  'agent_goal_create',
+  'agent_workflow_control',
+  'agent_analysis_request',
+];
 
 describe('ToolRegistry.forGemini()', () => {
   let tools;

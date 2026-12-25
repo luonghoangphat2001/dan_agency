@@ -16,6 +16,17 @@
     ],
     "mutating": true
   },
+  "agent_control": {
+    "tools": [
+      "agent_status",
+      "agent_lifecycle_control",
+      "agent_task_assign",
+      "agent_goal_create",
+      "agent_workflow_control",
+      "agent_analysis_request"
+    ],
+    "mutating": true
+  },
   "web_search": {
     "tools": ["web_search", "web_crawl", "http_fetch", "browser_automate"],
     "mutating": false

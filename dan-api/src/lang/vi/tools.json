@@ -97,6 +97,42 @@
     "empty": "📅 Hiện không có lịch phù hợp.",
     "list_header": "📅 Có :count lịch:"
   },
+  "agent_status": {
+    "description": "Xem trạng thái hoạt động của 5 agent OpenClaw (dan_rnd, dan_logistics, dan_cfo, dan_ops, dan_cskh).",
+    "agentId": "ID agent cụ thể (tuỳ chọn: dan_rnd, dan_logistics, dan_cfo, dan_ops, dan_cskh)."
+  },
+  "agent_lifecycle_control": {
+    "description": "Tạm dừng (PAUSED) hoặc kích hoạt lại (ACTIVE) một trong 5 agent OpenClaw. Lệnh ghi bắt buộc CEO xác nhận 2 bước.",
+    "agentId": "ID agent cần điều khiển: dan_rnd, dan_logistics, dan_cfo, dan_ops, hoặc dan_cskh.",
+    "toState": "Trạng thái đích: PAUSED hoặc ACTIVE.",
+    "reason": "Lý do tạm dừng hoặc kích hoạt lại agent."
+  },
+  "agent_task_assign": {
+    "description": "Giao nhiệm vụ trực tiếp cho một trong 5 agent OpenClaw (dan_rnd, dan_logistics, dan_cfo, dan_ops, dan_cskh). Lệnh ghi bắt buộc CEO xác nhận 2 bước.",
+    "targetAgentId": "ID agent nhận việc: dan_rnd, dan_logistics, dan_cfo, dan_ops, hoặc dan_cskh.",
+    "title": "Tiêu đề ngắn gọn của nhiệm vụ.",
+    "instructions": "Nội dung hướng dẫn chi tiết cho agent thực hiện.",
+    "priority": "Độ ưu tiên từ 0 đến 100 (mặc định 50)."
+  },
+  "agent_goal_create": {
+    "description": "Tạo mục tiêu (Goal/OKR) mới cho một agent hoặc toàn công ty trên OpenClaw. Lệnh ghi bắt buộc CEO xác nhận 2 bước.",
+    "agentId": "ID agent phụ trách mục tiêu: dan_rnd, dan_logistics, dan_cfo, dan_ops, hoặc dan_cskh.",
+    "title": "Tên mục tiêu.",
+    "horizon": "Kỳ hạn mục tiêu: daily, weekly, monthly, quarterly, yearly.",
+    "metric": "Tên chỉ số KPI cần đạt.",
+    "targetValue": "Giá trị mục tiêu cần đạt."
+  },
+  "agent_workflow_control": {
+    "description": "Tạm dừng (pause) hoặc tiếp tục (resume) một workflow đang chạy trong OpenClaw. Lệnh ghi bắt buộc CEO xác nhận 2 bước.",
+    "workflowId": "Mã workflow cần điều khiển.",
+    "action": "Thao tác: pause hoặc resume.",
+    "reason": "Lý do thực hiện."
+  },
+  "agent_analysis_request": {
+    "description": "Gửi yêu cầu phân tích chiến lược chỉ đọc tới OpenClaw.",
+    "question": "Câu hỏi phân tích chiến lược.",
+    "scope": "Phạm vi phân tích (tuỳ chọn)."
+  },
   "agent_loop": {
     "final_synthesis_instruction": "Hãy tổng hợp lại những gì bạn đã tìm được và đưa ra câu trả lời cuối cùng.",
     "web_unavailable_instruction": "Web lookup is unavailable for this turn. Answer the general question from your existing knowledge in the user language. Do not invent current statistics, quotes, citations or URLs, or claim that browsing or another action succeeded. Explain uncertainty for time-sensitive facts. Return a normal text answer, not a tool call.",

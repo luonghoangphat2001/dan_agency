@@ -178,6 +178,88 @@ class ToolRegistry {
         },
         required: ['operation'],
       },
+      agent_status: {
+        description: localization.t('tools.agent_status.description'),
+        properties: {
+          agentId: {
+            type: 'string',
+            description: localization.t('tools.agent_status.agentId'),
+            enum: ['dan_rnd', 'dan_logistics', 'dan_cfo', 'dan_ops', 'dan_cskh'],
+          },
+        },
+        required: [],
+      },
+      agent_lifecycle_control: {
+        description: localization.t('tools.agent_lifecycle_control.description'),
+        properties: {
+          agentId: {
+            type: 'string',
+            description: localization.t('tools.agent_lifecycle_control.agentId'),
+            enum: ['dan_rnd', 'dan_logistics', 'dan_cfo', 'dan_ops', 'dan_cskh'],
+          },
+          toState: {
+            type: 'string',
+            description: localization.t('tools.agent_lifecycle_control.toState'),
+            enum: ['PAUSED', 'ACTIVE'],
+          },
+          reason: { type: 'string', description: localization.t('tools.agent_lifecycle_control.reason') },
+        },
+        required: ['agentId', 'toState', 'reason'],
+      },
+      agent_task_assign: {
+        description: localization.t('tools.agent_task_assign.description'),
+        properties: {
+          targetAgentId: {
+            type: 'string',
+            description: localization.t('tools.agent_task_assign.targetAgentId'),
+            enum: ['dan_rnd', 'dan_logistics', 'dan_cfo', 'dan_ops', 'dan_cskh'],
+          },
+          title: { type: 'string', description: localization.t('tools.agent_task_assign.title') },
+          instructions: { type: 'string', description: localization.t('tools.agent_task_assign.instructions') },
+          priority: { type: 'number', description: localization.t('tools.agent_task_assign.priority') },
+        },
+        required: ['targetAgentId', 'title', 'instructions'],
+      },
+      agent_goal_create: {
+        description: localization.t('tools.agent_goal_create.description'),
+        properties: {
+          agentId: {
+            type: 'string',
+            description: localization.t('tools.agent_goal_create.agentId'),
+            enum: ['dan_rnd', 'dan_logistics', 'dan_cfo', 'dan_ops', 'dan_cskh'],
+          },
+          title: { type: 'string', description: localization.t('tools.agent_goal_create.title') },
+          horizon: {
+            type: 'string',
+            description: localization.t('tools.agent_goal_create.horizon'),
+            enum: ['daily', 'weekly', 'monthly', 'quarterly', 'yearly'],
+          },
+          metric: { type: 'string', description: localization.t('tools.agent_goal_create.metric') },
+          targetValue: { type: 'string', description: localization.t('tools.agent_goal_create.targetValue') },
+        },
+        required: ['agentId', 'title', 'horizon', 'metric', 'targetValue'],
+      },
+      agent_workflow_control: {
+        description: localization.t('tools.agent_workflow_control.description'),
+        properties: {
+          workflowId: { type: 'string', description: localization.t('tools.agent_workflow_control.workflowId') },
+          action: {
+            type: 'string',
+            description: localization.t('tools.agent_workflow_control.action'),
+            enum: ['pause', 'resume'],
+          },
+          reason: { type: 'string', description: localization.t('tools.agent_workflow_control.reason') },
+        },
+        required: ['workflowId', 'action', 'reason'],
+      },
+      agent_analysis_request: {
+        description: localization.t('tools.agent_analysis_request.description'),
+        properties: {
+          question: { type: 'string', description: localization.t('tools.agent_analysis_request.question') },
+          scope: { type: 'string', description: localization.t('tools.agent_analysis_request.scope') },
+        },
+        required: ['question'],
+      },
     };
   }
 
