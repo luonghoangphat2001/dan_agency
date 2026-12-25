@@ -10,7 +10,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0281]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -58,7 +58,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0282]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -106,7 +106,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0283]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -164,7 +164,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0284]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -212,7 +212,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0285]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -260,7 +260,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0286]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -318,7 +318,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0287]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -366,7 +366,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0288]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -414,7 +414,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0289]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -472,7 +472,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0290]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -520,7 +520,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0291]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -568,7 +568,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0292]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -626,7 +626,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0293]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -674,7 +674,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0294]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -722,7 +722,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0295]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -780,7 +780,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0296]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -828,7 +828,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0297]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -876,7 +876,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0298]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -934,7 +934,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0299]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -982,7 +982,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0300]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1030,7 +1030,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0301]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1088,7 +1088,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0302]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1136,7 +1136,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0303]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1184,7 +1184,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0304]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1242,7 +1242,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0305]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1290,7 +1290,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0306]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1338,7 +1338,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0307]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1396,7 +1396,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0308]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1444,7 +1444,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0309]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1492,7 +1492,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0310]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1550,7 +1550,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0311]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1598,7 +1598,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0312]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1646,7 +1646,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0313]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1704,7 +1704,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0314]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1752,7 +1752,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0315]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1800,7 +1800,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0316]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1858,7 +1858,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0317]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1906,7 +1906,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0318]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1954,7 +1954,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0319]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2012,7 +2012,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0320]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2060,7 +2060,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0321]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2108,7 +2108,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0322]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2166,7 +2166,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0323]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2214,7 +2214,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0324]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2262,7 +2262,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0325]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2320,7 +2320,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0326]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2368,7 +2368,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0327]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2416,7 +2416,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0328]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2474,7 +2474,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0329]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2522,7 +2522,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0330]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2570,7 +2570,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0331]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2628,7 +2628,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0332]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2676,7 +2676,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0333]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2724,7 +2724,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0334]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2782,7 +2782,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0335]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2830,7 +2830,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0336]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2878,7 +2878,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0337]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2936,7 +2936,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0338]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2984,7 +2984,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0339]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3032,7 +3032,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0340]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3090,7 +3090,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0341]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3138,7 +3138,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0342]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3186,7 +3186,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0343]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3244,7 +3244,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0344]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3292,7 +3292,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0345]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3340,7 +3340,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0346]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3398,7 +3398,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0347]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3446,7 +3446,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0348]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3494,7 +3494,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0349]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3552,7 +3552,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0350]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3600,7 +3600,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0351]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3648,7 +3648,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0352]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3706,7 +3706,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0353]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3754,7 +3754,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0354]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3802,7 +3802,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0355]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3860,7 +3860,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0356]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3908,7 +3908,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0357]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3956,7 +3956,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0358]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4014,7 +4014,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0359]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4062,7 +4062,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0360]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4110,7 +4110,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0361]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4168,7 +4168,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0362]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4216,7 +4216,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0363]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4264,7 +4264,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0364]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4322,7 +4322,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0365]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4370,7 +4370,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0366]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4418,7 +4418,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0367]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4476,7 +4476,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0368]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4524,7 +4524,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0369]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4572,7 +4572,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0370]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4630,7 +4630,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0371]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4678,7 +4678,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0372]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4726,7 +4726,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0373]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4784,7 +4784,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0374]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4832,7 +4832,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0375]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4880,7 +4880,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0376]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4938,7 +4938,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0377]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4986,7 +4986,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0378]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5034,7 +5034,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0379]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5092,7 +5092,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0380]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5140,7 +5140,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0381]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5188,7 +5188,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0382]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5246,7 +5246,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0383]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5294,7 +5294,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0384]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5342,7 +5342,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0385]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5400,7 +5400,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0386]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5448,7 +5448,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0387]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5496,7 +5496,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0388]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5554,7 +5554,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0389]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5602,7 +5602,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0390]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5650,7 +5650,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0391]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5708,7 +5708,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0392]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5756,7 +5756,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0393]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5804,7 +5804,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0394]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5862,7 +5862,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0395]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5910,7 +5910,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0396]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5958,7 +5958,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0397]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6016,7 +6016,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0398]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6064,7 +6064,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha [ref:SCN-0399]",
+        "messageVi": "ê đần coi KPI doanh thu quý này với số sản phẩm hiện có nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6112,7 +6112,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0400]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6170,7 +6170,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách [ref:SCN-0401]",
+        "messageVi": "đần xem các đề xuất tài chính đang chờ duyệt và tổng ngân sách",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6218,7 +6218,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem bao cao doanh thu thang nay [ref:SCN-0402]",
+        "messageVi": "dan xem bao cao doanh thu thang nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6266,7 +6266,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0403]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6324,7 +6324,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha [ref:SCN-0404]",
+        "messageVi": "đần ơi tổng hợp các đề xuất chi phí cần duyệt của phòng ban nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6372,7 +6372,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay [ref:SCN-0405]",
+        "messageVi": "đần báo cáo tổng quan doanh thu và số đơn hàng hôm nay",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6420,7 +6420,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0406]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6478,7 +6478,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy [ref:SCN-0407]",
+        "messageVi": "ê đần coi giùm bên CFO có mấy khoản chi khẩn đang treo vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6526,7 +6526,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao [ref:SCN-0408]",
+        "messageVi": "đần ơi tổng kết doanh thu cả năm nay giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6574,7 +6574,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao [ref:SCN-0409]",
+        "messageVi": "ê đần kêu dan_cfo rà soát các yêu cầu hoàn tiền giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6632,7 +6632,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check de xuat tai chinh khan cap giup tao [ref:SCN-0410]",
+        "messageVi": "dan check de xuat tai chinh khan cap giup tao",
         "expectConfirmationPrompt": false
       }
     ],

@@ -10,7 +10,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0701]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -62,7 +62,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0702]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -118,7 +118,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0703]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -170,7 +170,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0704]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -226,7 +226,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0705]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -278,7 +278,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0706]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -334,7 +334,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0707]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -386,7 +386,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0708]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -442,7 +442,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0709]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -494,7 +494,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0710]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -550,7 +550,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0711]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -602,7 +602,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0712]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -658,7 +658,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0713]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -710,7 +710,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0714]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -766,7 +766,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0715]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -818,7 +818,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0716]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -874,7 +874,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0717]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -926,7 +926,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0718]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -982,7 +982,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0719]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1034,7 +1034,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0720]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -1090,7 +1090,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0721]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1142,7 +1142,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0722]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -1198,7 +1198,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0723]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1250,7 +1250,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0724]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -1306,7 +1306,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0725]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1358,7 +1358,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0726]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -1414,7 +1414,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0727]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1466,7 +1466,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0728]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -1522,7 +1522,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0729]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1574,7 +1574,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0730]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -1630,7 +1630,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0731]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1682,7 +1682,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0732]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -1738,7 +1738,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0733]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1790,7 +1790,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0734]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -1846,7 +1846,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0735]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1898,7 +1898,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0736]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -1954,7 +1954,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0737]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2006,7 +2006,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0738]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -2062,7 +2062,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0739]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2114,7 +2114,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0740]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -2170,7 +2170,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0741]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2222,7 +2222,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0742]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -2278,7 +2278,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0743]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2330,7 +2330,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0744]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -2386,7 +2386,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0745]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2438,7 +2438,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0746]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -2494,7 +2494,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0747]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2546,7 +2546,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0748]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -2602,7 +2602,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0749]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2654,7 +2654,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0750]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -2710,7 +2710,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0751]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2762,7 +2762,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0752]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -2818,7 +2818,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0753]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2870,7 +2870,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0754]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -2926,7 +2926,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0755]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2978,7 +2978,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0756]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -3034,7 +3034,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0757]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3086,7 +3086,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0758]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -3142,7 +3142,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0759]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3194,7 +3194,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0760]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -3250,7 +3250,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0761]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3302,7 +3302,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0762]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -3358,7 +3358,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0763]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3410,7 +3410,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0764]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -3466,7 +3466,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0765]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3518,7 +3518,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0766]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -3574,7 +3574,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0767]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3626,7 +3626,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0768]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -3682,7 +3682,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0769]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3734,7 +3734,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0770]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -3790,7 +3790,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0771]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3842,7 +3842,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0772]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -3898,7 +3898,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0773]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3950,7 +3950,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0774]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -4006,7 +4006,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0775]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4058,7 +4058,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0776]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -4114,7 +4114,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0777]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4166,7 +4166,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0778]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -4222,7 +4222,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0779]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4274,7 +4274,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0780]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -4330,7 +4330,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0781]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4382,7 +4382,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0782]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -4438,7 +4438,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0783]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4490,7 +4490,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0784]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -4546,7 +4546,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0785]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4598,7 +4598,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0786]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -4654,7 +4654,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0787]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4706,7 +4706,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0788]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -4762,7 +4762,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0789]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4814,7 +4814,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0790]",
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay",
         "expectConfirmationPrompt": true
       },
       {
@@ -4870,7 +4870,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0791]",
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4922,7 +4922,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0792]",
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau",
         "expectConfirmationPrompt": true
       },
       {
@@ -4978,7 +4978,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0793]",
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5030,7 +5030,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0794]",
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng",
         "expectConfirmationPrompt": true
       },
       {
@@ -5086,7 +5086,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0795]",
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh",
         "expectConfirmationPrompt": false
       }
     ],

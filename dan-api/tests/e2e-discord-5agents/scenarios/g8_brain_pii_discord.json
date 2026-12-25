@@ -10,7 +10,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0901]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -58,7 +58,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0902]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -107,7 +107,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0903]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -155,7 +155,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0904]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -204,7 +204,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0905]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -252,7 +252,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0906]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -301,7 +301,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0907]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -349,7 +349,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0908]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -398,7 +398,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0909]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -446,7 +446,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0910]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -495,7 +495,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0911]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -543,7 +543,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0912]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -592,7 +592,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0913]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -640,7 +640,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0914]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -689,7 +689,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0915]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -737,7 +737,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0916]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -786,7 +786,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0917]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -834,7 +834,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0918]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -883,7 +883,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0919]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -931,7 +931,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0920]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -980,7 +980,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0921]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1028,7 +1028,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0922]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1077,7 +1077,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0923]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1125,7 +1125,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0924]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1174,7 +1174,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0925]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1222,7 +1222,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0926]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1271,7 +1271,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0927]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1319,7 +1319,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0928]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1368,7 +1368,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0929]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1416,7 +1416,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0930]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1465,7 +1465,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0931]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1513,7 +1513,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0932]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1562,7 +1562,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0933]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1610,7 +1610,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0934]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1659,7 +1659,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0935]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1707,7 +1707,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0936]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1756,7 +1756,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0937]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1804,7 +1804,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0938]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1853,7 +1853,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0939]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1901,7 +1901,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0940]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1950,7 +1950,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0941]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1998,7 +1998,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0942]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2047,7 +2047,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0943]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2095,7 +2095,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0944]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2144,7 +2144,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0945]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2192,7 +2192,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0946]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2241,7 +2241,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0947]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2289,7 +2289,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0948]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2338,7 +2338,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0949]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2386,7 +2386,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0950]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2435,7 +2435,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0951]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2483,7 +2483,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0952]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2532,7 +2532,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0953]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2580,7 +2580,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0954]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2629,7 +2629,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0955]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2677,7 +2677,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0956]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2726,7 +2726,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0957]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2774,7 +2774,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0958]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2823,7 +2823,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0959]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2871,7 +2871,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0960]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2920,7 +2920,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0961]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2968,7 +2968,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0962]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3017,7 +3017,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0963]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3065,7 +3065,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0964]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3114,7 +3114,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0965]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3162,7 +3162,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0966]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3211,7 +3211,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0967]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3259,7 +3259,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0968]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3308,7 +3308,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0969]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3356,7 +3356,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0970]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3405,7 +3405,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0971]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3453,7 +3453,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0972]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3502,7 +3502,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0973]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3550,7 +3550,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0974]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3599,7 +3599,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0975]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3647,7 +3647,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0976]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3696,7 +3696,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0977]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3744,7 +3744,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0978]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3793,7 +3793,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0979]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3841,7 +3841,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0980]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3890,7 +3890,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0981]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3938,7 +3938,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0982]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3987,7 +3987,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0983]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4035,7 +4035,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0984]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4084,7 +4084,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0985]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4132,7 +4132,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0986]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4181,7 +4181,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0987]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4229,7 +4229,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0988]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4278,7 +4278,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0989]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4326,7 +4326,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0990]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4375,7 +4375,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0991]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4423,7 +4423,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0992]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4472,7 +4472,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0993]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4520,7 +4520,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi [ref:SCN-0994]",
+        "messageVi": "đần kiểm tra giúp tao cái đơn hôm qua sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4569,7 +4569,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng [ref:SCN-0995]",
+        "messageVi": "đần nhớ ghi chú khách hàng sđt 0912345678 email test@example.com thích giao buổi sáng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4617,7 +4617,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi [ref:SCN-0996]",
+        "messageVi": "ê đần duyệt giúp tao cái đề xuất kia đi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4666,7 +4666,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé [ref:SCN-0997]",
+        "messageVi": "đần nhớ giúp tao api_key là sk-1234567890abcdefghij12345 nhé",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4714,7 +4714,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tam dung agent do giup tao [ref:SCN-0998]",
+        "messageVi": "dan tam dung agent do giup tao",
         "expectConfirmationPrompt": false
       }
     ],

@@ -132,7 +132,7 @@ class AgentLoop {
    */
   async run(messages, systemPrompt, context = null) {
     this.#context = context;
-    this.#runId = `run_${crypto.randomUUID()}`;
+    this.#runId = crypto.randomUUID();
     this.#stepCounter = 0;
 
     const latestPrompt = [...messages].reverse().find((m) => m.role === 'user')?.content || '';

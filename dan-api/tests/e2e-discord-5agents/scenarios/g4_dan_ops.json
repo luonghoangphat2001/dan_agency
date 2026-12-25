@@ -10,7 +10,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0421]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -58,7 +58,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0422]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -108,7 +108,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0423]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -166,7 +166,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0424]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -214,7 +214,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0425]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -264,7 +264,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0426]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -322,7 +322,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0427]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -370,7 +370,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0428]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -420,7 +420,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0429]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -478,7 +478,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0430]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -526,7 +526,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0431]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -576,7 +576,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0432]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -634,7 +634,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0433]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -682,7 +682,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0434]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -732,7 +732,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0435]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -790,7 +790,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0436]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -838,7 +838,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0437]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -888,7 +888,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0438]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -946,7 +946,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0439]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -994,7 +994,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0440]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1044,7 +1044,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0441]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -1102,7 +1102,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0442]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1150,7 +1150,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0443]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1200,7 +1200,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0444]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -1258,7 +1258,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0445]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1306,7 +1306,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0446]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1356,7 +1356,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0447]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -1414,7 +1414,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0448]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1462,7 +1462,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0449]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1512,7 +1512,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0450]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -1570,7 +1570,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0451]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1618,7 +1618,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0452]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1668,7 +1668,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0453]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -1726,7 +1726,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0454]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1774,7 +1774,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0455]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1824,7 +1824,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0456]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -1882,7 +1882,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0457]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1930,7 +1930,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0458]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1980,7 +1980,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0459]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2038,7 +2038,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0460]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2086,7 +2086,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0461]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2136,7 +2136,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0462]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2194,7 +2194,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0463]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2242,7 +2242,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0464]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2292,7 +2292,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0465]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2350,7 +2350,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0466]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2398,7 +2398,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0467]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2448,7 +2448,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0468]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2506,7 +2506,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0469]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2554,7 +2554,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0470]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2604,7 +2604,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0471]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2662,7 +2662,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0472]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2710,7 +2710,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0473]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2760,7 +2760,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0474]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2818,7 +2818,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0475]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2866,7 +2866,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0476]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2916,7 +2916,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0477]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -2974,7 +2974,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0478]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3022,7 +3022,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0479]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3072,7 +3072,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0480]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -3130,7 +3130,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0481]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3178,7 +3178,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0482]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3228,7 +3228,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0483]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -3286,7 +3286,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0484]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3334,7 +3334,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0485]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3384,7 +3384,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0486]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -3442,7 +3442,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0487]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3490,7 +3490,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0488]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3540,7 +3540,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0489]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -3598,7 +3598,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0490]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3646,7 +3646,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0491]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3696,7 +3696,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0492]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -3754,7 +3754,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0493]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3802,7 +3802,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0494]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3852,7 +3852,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0495]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -3910,7 +3910,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0496]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3958,7 +3958,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0497]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4008,7 +4008,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0498]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -4066,7 +4066,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0499]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4114,7 +4114,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0500]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4164,7 +4164,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0501]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -4222,7 +4222,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0502]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4270,7 +4270,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0503]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4320,7 +4320,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0504]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -4378,7 +4378,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0505]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4426,7 +4426,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0506]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4476,7 +4476,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0507]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -4534,7 +4534,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0508]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4582,7 +4582,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0509]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4632,7 +4632,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0510]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -4690,7 +4690,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0511]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4738,7 +4738,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0512]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4788,7 +4788,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0513]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -4846,7 +4846,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0514]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4894,7 +4894,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0515]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4944,7 +4944,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0516]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5002,7 +5002,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0517]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5050,7 +5050,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0518]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5100,7 +5100,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0519]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5158,7 +5158,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0520]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5206,7 +5206,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0521]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5256,7 +5256,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0522]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5314,7 +5314,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0523]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5362,7 +5362,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0524]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5412,7 +5412,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0525]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5470,7 +5470,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0526]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5518,7 +5518,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0527]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5568,7 +5568,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0528]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5626,7 +5626,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0529]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5674,7 +5674,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0530]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5724,7 +5724,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0531]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5782,7 +5782,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0532]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5830,7 +5830,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0533]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5880,7 +5880,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0534]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -5938,7 +5938,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0535]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5986,7 +5986,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0536]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6036,7 +6036,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0537]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -6094,7 +6094,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0538]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6142,7 +6142,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0539]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6192,7 +6192,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0540]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -6250,7 +6250,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn [ref:SCN-0541]",
+        "messageVi": "đần kiểm tra danh sách đơn hàng hiện tại và tổng doanh thu đơn",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6298,7 +6298,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0542]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6348,7 +6348,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0543]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -6406,7 +6406,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao [ref:SCN-0544]",
+        "messageVi": "đần ơi liệt kê các đơn hàng cần xử lý gấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6454,7 +6454,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0545]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6504,7 +6504,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0546]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -6562,7 +6562,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi [ref:SCN-0547]",
+        "messageVi": "ê đần coi giùm mấy đơn hàng gần đây trạng thái sao rồi",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6610,7 +6610,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check su co van hanh ops hien tai [ref:SCN-0548]",
+        "messageVi": "dan check su co van hanh ops hien tai",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6660,7 +6660,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha [ref:SCN-0549]",
+        "messageVi": "ê đần bật lại agent dan_ops hoạt động bình thường nha",
         "expectConfirmationPrompt": true
       },
       {
@@ -6718,7 +6718,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem cac don hang dang xu ly processing [ref:SCN-0550]",
+        "messageVi": "dan xem cac don hang dang xu ly processing",
         "expectConfirmationPrompt": false
       }
     ],

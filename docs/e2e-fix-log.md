@@ -30,3 +30,25 @@
   - `dan-api/src/services/ai/AgentLoop.js`
   - `dan-api/skills/capability-router/SKILL.md`
   - `dan-api/tests/e2e-discord-5agents/harness/LiveE2ERunner.js`
+
+## FIX-004 — `agent_runs.id` VARCHAR(36) truncation & `[ref:SCN-XXXX]` polluting `company_products` search
+- **Date**: 2026-12-25
+- **Symptoms**:
+  1. `dan_ai.agent_runs` and `dan_ai.agent_steps` had `0` rows during live run even though tools executed cleanly (`SCN-0002` created real OpenClaw workflow `wf_404155ef-847f-49a5-be51-936e2d3fdd0d` and command `cmd_82f9d131-2edb-42e6-8fe0-df6a4dd6b71a`).
+  2. `SCN-0001` passed `search="SCN-0001"` to `company_products`, returning 0 products.
+- **Root Causes**:
+  1. `agent_runs.id` is `VARCHAR(36)` in MySQL, whereas `AgentLoop.js` generated `run_${crypto.randomUUID()}` (40 chars), causing silent insert failure.
+  2. `generator.js` appended `[ref:SCN-XXXX]` to natural Vietnamese prompts, which the LLM mistook for a product SKU/search keyword.
+- **Files Changed**:
+  - `dan-api/src/services/ai/AgentLoop.js` (`this.#runId = crypto.randomUUID()`)
+  - `dan-api/tests/e2e-discord-5agents/scenarios/generator.js` (removed `[ref:SCN-XXXX]` suffix and regenerated 8 JSON files)
+
+## FIX-005 — OpenClaw `goal.create` 30s timeout (`undefined` bind params + Express 4 unhandled rejection)
+- **Date**: 2026-12-25
+- **Symptom**: `SCN-0003` (`agent_goal_create` → `POST /orchestrator/v1/commands/goal.create`) timed out after `30000ms`.
+- **Root Cause**:
+  1. `openclaw/src/controllers/container.js:129` passed raw `payload` directly to `workflowRepository.createGoal(payload)` without generating `goalId` or defaulting `parentGoalId`, `description`, `progress`, `status`, `version`, causing `mysql2` to throw `Bind parameters must not contain undefined`.
+  2. `openclaw/src/controllers/CeoController.js:61` lacked `try/catch` forwarding errors to Express `next(error)`, so the async rejection hung the HTTP connection until the 30s timeout.
+- **Files Changed**:
+  - `openclaw/src/controllers/container.js`
+  - `openclaw/src/controllers/CeoController.js`

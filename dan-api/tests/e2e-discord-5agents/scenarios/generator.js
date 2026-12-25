@@ -402,7 +402,7 @@ function buildAllScenarios() {
 
       const messageVi = isManual
         ? `[MANUAL_SLASH] ${basePrompt} (#${i + 1})`
-        : `${basePrompt} [ref:${id}]`;
+        : basePrompt;
 
       items.push({
         id,

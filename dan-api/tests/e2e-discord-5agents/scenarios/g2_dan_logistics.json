@@ -10,7 +10,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0141]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -59,7 +59,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0142]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -107,7 +107,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0143]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -165,7 +165,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0144]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -214,7 +214,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0145]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -262,7 +262,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0146]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -320,7 +320,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0147]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -369,7 +369,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0148]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -417,7 +417,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0149]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -475,7 +475,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0150]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -524,7 +524,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0151]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -572,7 +572,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0152]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -630,7 +630,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0153]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -679,7 +679,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0154]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -727,7 +727,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0155]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -785,7 +785,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0156]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -834,7 +834,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0157]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -882,7 +882,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0158]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -940,7 +940,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0159]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -989,7 +989,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0160]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1037,7 +1037,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0161]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1095,7 +1095,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0162]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1144,7 +1144,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0163]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1192,7 +1192,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0164]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1250,7 +1250,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0165]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1299,7 +1299,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0166]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1347,7 +1347,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0167]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1405,7 +1405,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0168]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1454,7 +1454,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0169]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1502,7 +1502,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0170]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1560,7 +1560,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0171]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1609,7 +1609,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0172]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1657,7 +1657,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0173]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1715,7 +1715,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0174]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1764,7 +1764,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0175]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1812,7 +1812,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0176]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1870,7 +1870,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0177]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1919,7 +1919,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0178]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1967,7 +1967,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0179]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2025,7 +2025,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0180]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2074,7 +2074,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0181]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2122,7 +2122,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0182]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2180,7 +2180,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0183]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2229,7 +2229,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0184]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2277,7 +2277,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0185]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2335,7 +2335,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0186]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2384,7 +2384,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0187]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2432,7 +2432,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0188]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2490,7 +2490,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0189]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2539,7 +2539,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0190]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2587,7 +2587,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0191]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2645,7 +2645,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0192]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2694,7 +2694,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0193]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2742,7 +2742,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0194]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2800,7 +2800,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0195]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2849,7 +2849,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0196]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2897,7 +2897,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0197]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2955,7 +2955,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0198]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3004,7 +3004,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0199]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3052,7 +3052,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0200]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3110,7 +3110,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0201]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3159,7 +3159,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0202]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3207,7 +3207,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0203]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3265,7 +3265,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0204]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3314,7 +3314,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0205]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3362,7 +3362,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0206]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3420,7 +3420,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0207]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3469,7 +3469,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0208]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3517,7 +3517,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0209]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3575,7 +3575,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0210]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3624,7 +3624,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0211]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3672,7 +3672,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0212]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3730,7 +3730,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0213]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3779,7 +3779,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0214]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3827,7 +3827,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0215]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3885,7 +3885,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0216]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3934,7 +3934,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0217]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3982,7 +3982,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0218]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4040,7 +4040,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0219]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4089,7 +4089,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0220]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4137,7 +4137,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0221]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4195,7 +4195,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0222]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4244,7 +4244,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0223]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4292,7 +4292,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0224]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4350,7 +4350,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0225]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4399,7 +4399,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0226]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4447,7 +4447,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0227]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4505,7 +4505,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0228]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4554,7 +4554,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0229]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4602,7 +4602,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0230]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4660,7 +4660,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0231]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4709,7 +4709,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0232]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4757,7 +4757,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0233]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4815,7 +4815,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0234]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4864,7 +4864,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0235]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4912,7 +4912,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0236]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4970,7 +4970,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0237]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5019,7 +5019,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0238]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5067,7 +5067,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0239]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5125,7 +5125,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0240]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5174,7 +5174,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0241]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5222,7 +5222,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0242]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5280,7 +5280,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0243]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5329,7 +5329,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0244]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5377,7 +5377,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0245]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5435,7 +5435,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0246]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5484,7 +5484,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0247]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5532,7 +5532,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0248]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5590,7 +5590,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0249]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5639,7 +5639,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0250]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5687,7 +5687,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0251]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5745,7 +5745,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0252]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5794,7 +5794,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0253]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5842,7 +5842,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0254]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5900,7 +5900,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0255]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5949,7 +5949,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0256]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5997,7 +5997,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0257]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6055,7 +6055,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0258]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6104,7 +6104,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0259]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6152,7 +6152,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0260]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6210,7 +6210,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không [ref:SCN-0261]",
+        "messageVi": "đần kiểm tra tồn kho hôm nay giúp tao xem có sản phẩm nào sắp hết không",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6259,7 +6259,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0262]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6307,7 +6307,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0263]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6365,7 +6365,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng [ref:SCN-0264]",
+        "messageVi": "đần ơi xem mấy mặt hàng tồn kho dưới 10 cái hoặc hết hàng",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6414,7 +6414,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị [ref:SCN-0265]",
+        "messageVi": "đần kiểm tra danh sách đơn nhập hàng PO hiện tại và tổng giá trị",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6462,7 +6462,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0266]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6520,7 +6520,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan check ton kho hom nay xem sp nao sap het [ref:SCN-0267]",
+        "messageVi": "dan check ton kho hom nay xem sp nao sap het",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6569,7 +6569,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao [ref:SCN-0268]",
+        "messageVi": "đần ơi kiểm tra tình trạng các đơn đặt hàng nhà cung cấp giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6617,7 +6617,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0269]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6675,7 +6675,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan kiem tra ton kho hang sap het giup tao [ref:SCN-0270]",
+        "messageVi": "dan kiem tra ton kho hang sap het giup tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6724,7 +6724,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha [ref:SCN-0271]",
+        "messageVi": "ê đần coi mấy đơn PO đang giao hàng với tổng tiền nhập kho nha",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6772,7 +6772,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0272]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6830,7 +6830,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy [ref:SCN-0273]",
+        "messageVi": "ê đần coi giùm tk hiện tại tổng còn bao nhiêu đơn vị hàng vậy",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6879,7 +6879,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan xem ds don nhap hang PO va nha cung cap [ref:SCN-0274]",
+        "messageVi": "dan xem ds don nhap hang PO va nha cung cap",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6927,7 +6927,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao [ref:SCN-0275]",
+        "messageVi": "ê đần kêu dan_logistics lập nháp kế hoạch nhập hàng quý tới giúp tao",
         "expectConfirmationPrompt": true
       },
       {

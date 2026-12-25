@@ -10,7 +10,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0561]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -60,7 +60,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0562]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -116,7 +116,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0563]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -174,7 +174,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0564]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -224,7 +224,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0565]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -280,7 +280,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0566]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -338,7 +338,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0567]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -388,7 +388,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0568]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -444,7 +444,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0569]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -502,7 +502,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0570]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -552,7 +552,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0571]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -608,7 +608,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0572]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -666,7 +666,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0573]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -716,7 +716,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0574]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -772,7 +772,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0575]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -830,7 +830,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0576]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -880,7 +880,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0577]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -936,7 +936,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0578]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -994,7 +994,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0579]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1044,7 +1044,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0580]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1100,7 +1100,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0581]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1158,7 +1158,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0582]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1208,7 +1208,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0583]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1264,7 +1264,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0584]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -1322,7 +1322,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0585]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1372,7 +1372,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0586]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1428,7 +1428,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0587]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1486,7 +1486,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0588]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1536,7 +1536,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0589]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1592,7 +1592,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0590]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -1650,7 +1650,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0591]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1700,7 +1700,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0592]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1756,7 +1756,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0593]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -1814,7 +1814,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0594]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1864,7 +1864,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0595]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -1920,7 +1920,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0596]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -1978,7 +1978,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0597]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2028,7 +2028,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0598]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2084,7 +2084,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0599]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2142,7 +2142,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0600]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2192,7 +2192,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0601]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2248,7 +2248,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0602]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -2306,7 +2306,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0603]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2356,7 +2356,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0604]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2412,7 +2412,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0605]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2470,7 +2470,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0606]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2520,7 +2520,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0607]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2576,7 +2576,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0608]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -2634,7 +2634,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0609]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2684,7 +2684,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0610]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2740,7 +2740,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0611]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -2798,7 +2798,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0612]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2848,7 +2848,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0613]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -2904,7 +2904,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0614]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -2962,7 +2962,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0615]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3012,7 +3012,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0616]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3068,7 +3068,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0617]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3126,7 +3126,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0618]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3176,7 +3176,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0619]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3232,7 +3232,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0620]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -3290,7 +3290,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0621]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3340,7 +3340,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0622]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3396,7 +3396,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0623]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3454,7 +3454,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0624]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3504,7 +3504,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0625]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3560,7 +3560,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0626]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -3618,7 +3618,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0627]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3668,7 +3668,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0628]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3724,7 +3724,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0629]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -3782,7 +3782,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0630]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3832,7 +3832,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0631]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3888,7 +3888,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0632]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -3946,7 +3946,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0633]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -3996,7 +3996,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0634]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4052,7 +4052,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0635]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4110,7 +4110,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0636]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4160,7 +4160,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0637]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4216,7 +4216,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0638]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -4274,7 +4274,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0639]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4324,7 +4324,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0640]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4380,7 +4380,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0641]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4438,7 +4438,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0642]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4488,7 +4488,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0643]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4544,7 +4544,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0644]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -4602,7 +4602,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0645]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4652,7 +4652,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0646]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4708,7 +4708,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0647]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -4766,7 +4766,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0648]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4816,7 +4816,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0649]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4872,7 +4872,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0650]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -4930,7 +4930,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0651]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -4980,7 +4980,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0652]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5036,7 +5036,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0653]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5094,7 +5094,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0654]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5144,7 +5144,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0655]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5200,7 +5200,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0656]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -5258,7 +5258,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0657]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5308,7 +5308,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0658]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5364,7 +5364,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0659]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5422,7 +5422,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0660]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5472,7 +5472,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0661]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5528,7 +5528,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0662]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -5586,7 +5586,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0663]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5636,7 +5636,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0664]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5692,7 +5692,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0665]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -5750,7 +5750,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0666]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5800,7 +5800,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0667]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5856,7 +5856,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0668]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -5914,7 +5914,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0669]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -5964,7 +5964,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0670]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6020,7 +6020,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0671]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6078,7 +6078,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0672]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6128,7 +6128,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0673]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6184,7 +6184,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0674]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -6242,7 +6242,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0675]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6292,7 +6292,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0676]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6348,7 +6348,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0677]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6406,7 +6406,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0678]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6456,7 +6456,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0679]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6512,7 +6512,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0680]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -6570,7 +6570,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0681]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6620,7 +6620,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0682]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6676,7 +6676,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0683]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -6734,7 +6734,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0684]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6784,7 +6784,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0685]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6840,7 +6840,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0686]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -6898,7 +6898,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0687]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -6948,7 +6948,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0688]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -7004,7 +7004,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0689]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
@@ -7062,7 +7062,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0690]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -7112,7 +7112,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0691]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -7168,7 +7168,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio [ref:SCN-0692]",
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review tieu cuc trong 2 gio",
         "expectConfirmationPrompt": true
       },
       {
@@ -7226,7 +7226,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao [ref:SCN-0693]",
+        "messageVi": "đần kiểm tra đánh giá khách hàng tiêu cực gần đây giúp tao",
         "expectConfirmationPrompt": false
       }
     ],
@@ -7276,7 +7276,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20 [ref:SCN-0694]",
+        "messageVi": "dan dat lich nhac [E2E_TEST] tong ket review thang luc 10:30 ngay 2030-08-20",
         "expectConfirmationPrompt": false
       }
     ],
@@ -7332,7 +7332,7 @@
     "blockedReason": null,
     "turns": [
       {
-        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao [ref:SCN-0695]",
+        "messageVi": "đần tạo mục tiêu tháng này cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
         "expectConfirmationPrompt": true
       },
       {
