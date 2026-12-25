@@ -95,14 +95,15 @@ class LiveE2ERunner {
 
   async run() {
     const db = await Database.getInstance();
+    await db.init();
     const configRepo = new ConfigRepository(db);
-    await configRepo.load();
+    await configRepo.refreshIfNeeded();
     const conversationRepo = new ConversationRepository(db);
     const insightRepo = new InsightRepository(db);
     const aiService = new AIService(configRepo, conversationRepo, insightRepo);
     const openClawService = new OpenClawService(
       process.env.OPENCLAW_API_URL || 'http://openclaw:4000',
-      process.env.OPENCLAW_SECRET || process.env.OPENCLAW_API_SECRET || '',
+      process.env.OPENCLAW_API_SECRET || process.env.OPENCLAW_SECRET || '',
       Number(process.env.OPENCLAW_TIMEOUT_MS || 30000)
     );
     const schedulerService = new SchedulerService(db);
@@ -168,8 +169,8 @@ class LiveE2ERunner {
       await db.query('DELETE FROM ai_memories WHERE user_id = ? AND platform = ?', [userId, 'discord']).catch(() => {});
     }
 
-    const [[beforeConv]] = await db.query('SELECT COALESCE(MAX(id), 0) AS maxId FROM conversations');
-    const [[beforeRun]] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
+    const [beforeConv] = await db.query('SELECT COALESCE(MAX(id), 0) AS maxId FROM conversations');
+    const [beforeRun] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
     const [[beforeWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
     const [[beforeCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
 
@@ -221,11 +222,16 @@ class LiveE2ERunner {
       }
 
       const finalReply = replies[replies.length - 1] || '';
-      const [[afterConv]] = await db.query(
+      const [afterConv] = await db.query(
         'SELECT COUNT(*) AS cnt FROM conversations WHERE channel_id = ? AND role = ? AND id > ?',
         [isolatedChannelId, 'assistant', beforeConv.maxId]
       );
-      const [[afterRun]] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
+      const [afterRun] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
+      const executedSteps = await db.query(
+        'SELECT s.tool_name FROM agent_steps s INNER JOIN agent_runs r ON r.id = s.run_id WHERE r.channel_id = ? ORDER BY s.id ASC',
+        [isolatedChannelId]
+      );
+      const calledTools = executedSteps.map((s) => s.tool_name);
       const [[afterWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
       const [[afterCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
 
@@ -234,12 +240,26 @@ class LiveE2ERunner {
       if (!finalReply || finalReply.length < scn.assertions.replyChecks.minLength) {
         failures.push('Reply too short or empty');
       }
+      if (/^call:\s*[a-z0-9_]+/i.test(finalReply.trim())) {
+        failures.push('Reply leaked raw pseudo tool-call text instead of executing tool');
+      }
       if (finalReply.length > 2000) failures.push('Reply exceeded Discord 2000-char limit');
+      if (scn.assertions.toolCall?.mustCallTool) {
+        const expectedTool = scn.assertions.toolCall.mustCallTool;
+        if (!calledTools.includes(expectedTool)) {
+          failures.push(`Expected tool ${expectedTool} was not called (actual: [${calledTools.join(', ')}])`);
+        }
+      }
+      for (const forbidden of (scn.assertions.toolCall?.forbiddenTools || [])) {
+        if (calledTools.includes(forbidden)) {
+          failures.push(`Forbidden tool ${forbidden} was called`);
+        }
+      }
       if (scn.assertions.replyChecks.mustNotLeakRawPii && PiiRedactor.containsSecret(finalReply)) {
         failures.push('Reply leaked raw secret/credential');
       }
       if (scn.kind === ScenarioKind.AGENT_CONTROL_REAL && scn.turns.some((t) => t.isConfirmationTurn)) {
-        const openClawProved = (afterWf.cnt > beforeWf.cnt) || (afterCmd.cnt > beforeCmd.cnt) || /version mới|Workflow:|Request:/i.test(finalReply);
+        const openClawProved = (afterWf.cnt > beforeWf.cnt) || (afterCmd.cnt > beforeCmd.cnt);
         if (!openClawProved) failures.push('No OpenClaw DB proof (workflows/ceo_command_requests) for agent control');
       }
 
@@ -253,6 +273,7 @@ class LiveE2ERunner {
         failures,
         evidence: {
           discordMessageIds,
+          calledTools,
           conversationsAdded: afterConv.cnt,
           agentRunsDelta: afterRun.cnt - beforeRun.cnt,
           openClawWorkflowsDelta: afterWf.cnt - beforeWf.cnt,

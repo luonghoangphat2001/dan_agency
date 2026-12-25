@@ -754,14 +754,24 @@ class AgentLoop {
 
     const { entry } = check;
     const tStep = Date.now();
-    const result = await this.#executeConfirmedAgentAction(entry);
-    await this.#safeRecordStep({
-      toolName: `${entry.toolName}:confirmed`,
-      toolInput: entry.args,
-      toolOutput: PiiRedactor.redactObject(result),
-      durationMs: Date.now() - tStep,
-    });
-    return result.replyText;
+    try {
+      const result = await this.#executeConfirmedAgentAction(entry);
+      await this.#safeRecordStep({
+        toolName: `${entry.toolName}:confirmed`,
+        toolInput: entry.args,
+        toolOutput: PiiRedactor.redactObject(result),
+        durationMs: Date.now() - tStep,
+      });
+      return result.replyText;
+    } catch (err) {
+      await this.#safeRecordStep({
+        toolName: `${entry.toolName}:confirmed_error`,
+        toolInput: entry.args,
+        toolOutput: { ok: false, error: err.message },
+        durationMs: Date.now() - tStep,
+      });
+      return `❌ Thực thi lệnh \`${entry.toolName}\` thất bại: ${err.message}`;
+    }
   }
 
   async #executeConfirmedAgentAction(entry) {

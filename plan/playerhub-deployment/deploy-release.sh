@@ -43,9 +43,12 @@ if missing:
 print('Required runtime environment validated.')
 PY
   image="playerhub-$service:$revision"
-  docker build -t "$image" "$release"
-  cd "$base"
   active="playerhub-$service:active"
+  # Reclaim stopped containers & dangling images without wiping active layer cache (keeps Playwright cached)
+  docker container prune -f >/dev/null 2>&1 || true
+  docker image prune -f >/dev/null 2>&1 || true
+  docker build --cache-from "$active" -t "$image" "$release"
+  cd "$base"
   previous=$(docker image inspect "$active" --format '{{.Id}}')
   docker tag "$image" "$active"
   targets=("$service")
@@ -58,5 +61,10 @@ PY
     exit 1
   fi
   ln -sfn "$release" "$base/releases/current-$service"
+  # Post-deploy cleanup: remove old unused images, archive, and keep last 2 releases (preserve active cache layers)
+  rm -f "$archive" || true
+  ls -1dt "$base/releases/$service"/* 2>/dev/null | tail -n +3 | xargs -r rm -rf || true
+  docker image prune -f >/dev/null 2>&1 || true
+  docker builder prune --filter "until=24h" -f >/dev/null 2>&1 || true
 fi
 printf 'Deployed %s at %s\n' "$service" "$revision"

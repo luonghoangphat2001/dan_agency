@@ -117,13 +117,46 @@ class OpenAICompatibleProvider extends AIProvider {
       };
     }
 
+    const text = this.#responseText(message);
+    const inlineCall = this.#parseInlineToolCall(text, openaiTools);
+    if (inlineCall) {
+      return {
+        type: 'tool_calls',
+        text: null,
+        toolCalls: [inlineCall],
+        tokensIn,
+        tokensOut,
+      };
+    }
+
     return {
       type: 'text',
-      text: this.#responseText(message),
+      text,
       toolCalls: null,
       tokensIn,
       tokensOut,
     };
+  }
+
+  /**
+   * Handles OpenAI-compatible models (e.g. NVIDIA Nemotron) that occasionally emit
+   * `call: tool_name {"arg":"val"}` in text instead of structured `message.tool_calls`.
+   * @param {string} text
+   * @param {Array<object>} openaiTools
+   * @returns {{ id: string, name: string, args: object }|null}
+   */
+  #parseInlineToolCall(text, openaiTools) {
+    if (!openaiTools?.length || typeof text !== 'string') return null;
+    const match = /^call:\s*([a-z0-9_]+)\s*(\{[\s\S]*\})?$/i.exec(text.trim());
+    if (!match) return null;
+    const toolName = match[1];
+    const allowed = openaiTools.some((t) => t?.function?.name === toolName);
+    if (!allowed) return null;
+    let args = {};
+    if (match[2]) {
+      try { args = JSON.parse(match[2]); } catch (_) {}
+    }
+    return { id: `inline_${Date.now()}`, name: toolName, args };
   }
 
   #responseText(message, options = {}) {
