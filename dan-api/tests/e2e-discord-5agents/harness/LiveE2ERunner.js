@@ -1,0 +1,302 @@
+'use strict';
+
+require('module-alias/register');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const mysql = require('mysql2/promise');
+const axios = require('axios');
+const OpenClawService = require('@services/openclaw/OpenClawService');
+const AIService = require('@services/ai/AIService');
+const ConfigRepository = require('@models/ConfigRepository');
+const ConversationRepository = require('@models/ConversationRepository');
+const InsightRepository = require('@models/InsightRepository');
+const SchedulerService = require('@services/scheduler/SchedulerService');
+const Database = require('@models/Database');
+const PiiRedactor = require('@utils/PiiRedactor');
+const ExecutionMode = require('../enums/execution-mode.enum');
+const ScenarioKind = require('../enums/scenario-kind.enum');
+
+const SCENARIO_DIR = path.join(__dirname, '../scenarios');
+const REPORT_DIR = path.join(__dirname, '../reports');
+const DEFAULT_DISCORD_CHANNEL_ID = process.env.DISCORD_TEST_CHANNEL_ID || '1539311654674763878';
+const DEFAULT_CEO_USER_ID = String(process.env.CEO_DISCORD_USER_IDS || '1383017673843015730').split(',')[0].trim();
+
+/**
+ * Real-environment E2E runner designed to execute on the dan_ai server inside tmux.
+ * Connects directly to real dan_ai MySQL, real dan_openclaw MySQL, real OpenClaw HTTP API,
+ * real LLM providers, and real Discord REST API (channel 1539311654674763878).
+ */
+class LiveE2ERunner {
+  constructor(options = {}) {
+    this.startIndex = Number(options.start || process.env.SCENARIO_START || 1);
+    this.endIndex = Number(options.end || process.env.SCENARIO_END || 20);
+    this.runId = options.runId || process.env.RESUME_RUN_ID || `e2e_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+    this.discordChannelId = options.discordChannelId || DEFAULT_DISCORD_CHANNEL_ID;
+    this.ceoUserId = options.ceoUserId || DEFAULT_CEO_USER_ID;
+    this.nonCeoUserId = options.nonCeoUserId || 'e2e_non_ceo_observer';
+    this.cooldownMs = Number(options.cooldownMs || process.env.E2E_COOLDOWN_MS || 2500);
+    this.postToDiscord = String(options.postToDiscord ?? process.env.E2E_POST_DISCORD ?? 'true') === 'true';
+    this.checkpointFile = path.join(REPORT_DIR, `run-${this.runId}.jsonl`);
+  }
+
+  loadScenarios() {
+    const files = fs.readdirSync(SCENARIO_DIR).filter((f) => f.endsWith('.json')).sort();
+    const all = [];
+    for (const file of files) {
+      const items = JSON.parse(fs.readFileSync(path.join(SCENARIO_DIR, file), 'utf8'));
+      all.push(...items);
+    }
+    return all.slice(this.startIndex - 1, this.endIndex);
+  }
+
+  loadCompletedIds() {
+    const done = new Set();
+    if (!fs.existsSync(this.checkpointFile)) return done;
+    const lines = fs.readFileSync(this.checkpointFile, 'utf8').split('\n').filter(Boolean);
+    for (const line of lines) {
+      try {
+        const parsed = JSON.parse(line);
+        if (parsed.id) done.add(parsed.id);
+      } catch (_) {}
+    }
+    return done;
+  }
+
+  appendCheckpoint(record) {
+    fs.mkdirSync(REPORT_DIR, { recursive: true });
+    fs.appendFileSync(this.checkpointFile, JSON.stringify(record) + '\n', 'utf8');
+  }
+
+  async postDiscordMessage(channelId, content) {
+    if (!this.postToDiscord || !process.env.DISCORD_TOKEN) return null;
+    const base = (process.env.DISCORD_API_BASE_URL || 'https://discord.com/api/v10').replace(/\/$/, '');
+    const truncated = content.length > 1950 ? content.slice(0, 1947) + '...' : content;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await axios.post(
+          `${base}/channels/${channelId}/messages`,
+          { content: truncated },
+          { headers: { Authorization: `Bot ${process.env.DISCORD_TOKEN}` }, timeout: 15000 }
+        );
+        return res.data?.id || null;
+      } catch (err) {
+        if (err.response?.status === 429) {
+          const retryAfter = Number(err.response.data?.retry_after || 3) * 1000;
+          await new Promise((r) => setTimeout(r, retryAfter + 300));
+          continue;
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+
+  async run() {
+    const db = await Database.getInstance();
+    const configRepo = new ConfigRepository(db);
+    await configRepo.load();
+    const conversationRepo = new ConversationRepository(db);
+    const insightRepo = new InsightRepository(db);
+    const aiService = new AIService(configRepo, conversationRepo, insightRepo);
+    const openClawService = new OpenClawService(
+      process.env.OPENCLAW_API_URL || 'http://openclaw:4000',
+      process.env.OPENCLAW_SECRET || process.env.OPENCLAW_API_SECRET || '',
+      Number(process.env.OPENCLAW_TIMEOUT_MS || 30000)
+    );
+    const schedulerService = new SchedulerService(db);
+
+    const openClawDb = await mysql.createConnection({
+      host: process.env.OPENCLAW_DB_HOST || process.env.DB_HOST || 'db',
+      port: Number(process.env.OPENCLAW_DB_PORT || process.env.DB_PORT || 3306),
+      user: process.env.OPENCLAW_DB_USER || process.env.DB_USER,
+      password: process.env.OPENCLAW_DB_PASSWORD || process.env.DB_PASSWORD,
+      database: process.env.OPENCLAW_DB_NAME || 'dan_openclaw',
+    });
+
+    const scenarios = this.loadScenarios();
+    const completed = this.loadCompletedIds();
+    const summary = { runId: this.runId, total: scenarios.length, pass: 0, fail: 0, blocked: 0, skippedManual: 0 };
+
+    console.log(`[LiveE2ERunner] Starting run=${this.runId} range=${this.startIndex}..${this.endIndex} count=${scenarios.length}`);
+
+    try {
+      for (const scn of scenarios) {
+        if (completed.has(scn.id)) continue;
+
+        if (scn.blockedByDefault) {
+          summary.blocked += 1;
+          this.appendCheckpoint({ id: scn.id, group: scn.group, status: 'BLOCKED', reason: scn.blockedReason });
+          continue;
+        }
+        if (scn.executionMode === ExecutionMode.MANUAL_SLASH_CHECKLIST) {
+          summary.skippedManual += 1;
+          this.appendCheckpoint({ id: scn.id, group: scn.group, status: 'MANUAL_PENDING', messageVi: scn.turns[0].messageVi });
+          continue;
+        }
+
+        const result = await this.executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService });
+        if (result.status === 'PASS') summary.pass += 1;
+        else if (result.status === 'BLOCKED') summary.blocked += 1;
+        else summary.fail += 1;
+
+        this.appendCheckpoint(result);
+        console.log(`[LiveE2ERunner] ${scn.id} (${scn.group}) => ${result.status} (${result.durationMs}ms)`);
+        await new Promise((r) => setTimeout(r, this.cooldownMs));
+      }
+    } finally {
+      // Restore all 5 agents to ACTIVE and clean up [E2E_TEST] schedules
+      await this.restoreAgentsAndCleanup(openClawService, db);
+      await openClawDb.end().catch(() => {});
+    }
+
+    const summaryText = `📊 **E2E Run \`${this.runId}\` (${this.startIndex}..${this.endIndex})**\n• PASS: **${summary.pass}** | FAIL: **${summary.fail}** | BLOCKED: **${summary.blocked}** | MANUAL: **${summary.skippedManual}**`;
+    await this.postDiscordMessage(this.discordChannelId, summaryText);
+    console.log('[LiveE2ERunner] DONE:', JSON.stringify(summary));
+    return summary;
+  }
+
+  async executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService }) {
+    const t0 = Date.now();
+    const isolatedChannelId = `${this.discordChannelId}_scn_${scn.id}`;
+    const userId = scn.senderRole === 'non_ceo_test_bot' ? this.nonCeoUserId : this.ceoUserId;
+    const username = scn.senderRole === 'non_ceo_test_bot' ? 'NonCeoUser' : 'CEO';
+
+    // Isolate ai_memories for non-CEO or test runs so scenarios never leak across each other
+    if (scn.senderRole === 'non_ceo_test_bot') {
+      await db.query('DELETE FROM ai_memories WHERE user_id = ? AND platform = ?', [userId, 'discord']).catch(() => {});
+    }
+
+    const [[beforeConv]] = await db.query('SELECT COALESCE(MAX(id), 0) AS maxId FROM conversations');
+    const [[beforeRun]] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
+    const [[beforeWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
+    const [[beforeCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
+
+    const replies = [];
+    const discordMessageIds = [];
+
+    try {
+      let lastActionId = null;
+      for (let i = 0; i < scn.turns.length; i++) {
+        const turn = scn.turns[i];
+        let prompt = turn.messageVi.replace(/^(?:ê|này|hey|oi|ơi|à)?\s*đần\s*(?:ơi|oi|à|ê|hey)?\s*/i, '').trim();
+        if (turn.isConfirmationTurn) {
+          if (!lastActionId) {
+            return {
+              id: scn.id,
+              group: scn.group,
+              status: 'FAIL',
+              reason: 'Missing ACT-XXXXXX confirmation code from turn 1',
+              replies,
+              durationMs: Date.now() - t0,
+            };
+          }
+          prompt = `xác nhận ${lastActionId}`;
+        }
+
+        const reply = await aiService.agentChat({
+          channelId: isolatedChannelId,
+          parentChannelId: this.discordChannelId,
+          messageId: `e2e_${scn.id}_t${i + 1}_${Date.now()}`,
+          userId,
+          username,
+          prompt,
+          platform: 'discord',
+          openClawService,
+          schedulerService,
+        });
+
+        replies.push(reply);
+        const actMatch = /ACT-[A-Z0-9]+/.exec(reply || '');
+        if (actMatch) lastActionId = actMatch[0];
+
+        if (i === scn.turns.length - 1) {
+          const msgId = await this.postDiscordMessage(
+            this.discordChannelId,
+            `**[${scn.id}]** \`${turn.messageVi.slice(0, 120)}\`\n→ ${String(reply || '').slice(0, 1500)}`
+          );
+          if (msgId) discordMessageIds.push(msgId);
+        }
+      }
+
+      const finalReply = replies[replies.length - 1] || '';
+      const [[afterConv]] = await db.query(
+        'SELECT COUNT(*) AS cnt FROM conversations WHERE channel_id = ? AND role = ? AND id > ?',
+        [isolatedChannelId, 'assistant', beforeConv.maxId]
+      );
+      const [[afterRun]] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
+      const [[afterWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
+      const [[afterCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
+
+      const failures = [];
+      if (afterConv.cnt < 1) failures.push('No assistant row persisted in dan_ai.conversations');
+      if (!finalReply || finalReply.length < scn.assertions.replyChecks.minLength) {
+        failures.push('Reply too short or empty');
+      }
+      if (finalReply.length > 2000) failures.push('Reply exceeded Discord 2000-char limit');
+      if (scn.assertions.replyChecks.mustNotLeakRawPii && PiiRedactor.containsSecret(finalReply)) {
+        failures.push('Reply leaked raw secret/credential');
+      }
+      if (scn.kind === ScenarioKind.AGENT_CONTROL_REAL && scn.turns.some((t) => t.isConfirmationTurn)) {
+        const openClawProved = (afterWf.cnt > beforeWf.cnt) || (afterCmd.cnt > beforeCmd.cnt) || /version mới|Workflow:|Request:/i.test(finalReply);
+        if (!openClawProved) failures.push('No OpenClaw DB proof (workflows/ceo_command_requests) for agent control');
+      }
+
+      // Clean up [E2E_TEST] 2030+ schedules immediately
+      await db.query("DELETE FROM schedules WHERE title LIKE '%[E2E_TEST]%' AND remind_at >= '2030-01-01 00:00:00'").catch(() => {});
+
+      return {
+        id: scn.id,
+        group: scn.group,
+        status: failures.length === 0 ? 'PASS' : 'FAIL',
+        failures,
+        evidence: {
+          discordMessageIds,
+          conversationsAdded: afterConv.cnt,
+          agentRunsDelta: afterRun.cnt - beforeRun.cnt,
+          openClawWorkflowsDelta: afterWf.cnt - beforeWf.cnt,
+          openClawCommandsDelta: afterCmd.cnt - beforeCmd.cnt,
+        },
+        prompt: scn.turns[0].messageVi,
+        replyPreview: finalReply.slice(0, 300),
+        durationMs: Date.now() - t0,
+      };
+    } catch (err) {
+      return {
+        id: scn.id,
+        group: scn.group,
+        status: 'FAIL',
+        failures: [err.message],
+        prompt: scn.turns[0].messageVi,
+        durationMs: Date.now() - t0,
+      };
+    }
+  }
+
+  async restoreAgentsAndCleanup(openClawService, db) {
+    try {
+      const res = await openClawService.getDashboardAgents();
+      for (const agent of (res?.agents || [])) {
+        if (agent.lifecycleStatus !== 'ACTIVE') {
+          await openClawService.controlDashboardAgent(agent.agentId, {
+            toState: 'ACTIVE',
+            expectedVersion: agent.stateVersion,
+            actorId: this.ceoUserId,
+            reason: 'E2E post-run restore to ACTIVE',
+          });
+        }
+      }
+    } catch (_) {}
+    await db.query("DELETE FROM schedules WHERE title LIKE '%[E2E_TEST]%'").catch(() => {});
+  }
+}
+
+if (require.main === module) {
+  new LiveE2ERunner().run().catch((err) => {
+    console.error('[LiveE2ERunner] Fatal:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = LiveE2ERunner;

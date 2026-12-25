@@ -1,0 +1,5390 @@
+[
+  {
+    "id": "SCN-0701",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0701]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0702",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0702]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0703",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0703]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0704",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0704]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0705",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0705]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0706",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0706]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0707",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0707]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0708",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0708]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0709",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0709]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0710",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0710]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0711",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0711]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0712",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0712]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0713",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0713]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0714",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0714]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0715",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0715]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0716",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0716]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0717",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0717]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0718",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0718]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0719",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0719]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0720",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0720]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0721",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0721]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0722",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0722]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0723",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0723]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0724",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0724]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0725",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0725]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0726",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0726]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0727",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0727]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0728",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0728]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0729",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0729]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0730",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0730]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0731",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0731]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0732",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0732]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0733",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0733]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0734",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0734]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0735",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0735]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0736",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0736]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0737",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0737]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0738",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0738]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0739",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0739]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0740",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0740]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0741",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0741]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0742",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0742]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0743",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0743]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0744",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0744]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0745",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0745]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0746",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0746]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0747",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0747]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0748",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0748]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0749",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0749]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0750",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0750]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0751",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0751]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0752",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0752]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0753",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0753]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0754",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0754]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0755",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0755]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0756",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0756]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0757",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0757]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0758",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0758]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0759",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0759]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0760",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0760]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0761",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0761]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0762",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0762]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0763",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0763]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0764",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0764]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0765",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0765]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0766",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0766]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0767",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0767]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0768",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0768]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0769",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0769]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0770",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0770]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0771",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0771]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0772",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0772]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0773",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0773]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0774",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0774]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0775",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0775]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0776",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0776]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0777",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0777]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0778",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0778]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0779",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0779]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0780",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0780]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0781",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0781]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0782",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0782]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0783",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0783]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0784",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0784]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0785",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0785]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0786",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0786]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0787",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0787]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0788",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0788]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0789",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0789]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0790",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay [ref:SCN-0790]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0791",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại [ref:SCN-0791]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0792",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau [ref:SCN-0792]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0793",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng [ref:SCN-0793]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0794",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng [ref:SCN-0794]",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0795",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "styleVariant": "sai_chinh_ta_nhe",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "dan xem trang thai 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh [ref:SCN-0795]",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0796",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "manual_slash_checklist",
+    "senderRole": "human_ceo",
+    "styleVariant": "mo_ho_can_hoi_lai",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "[MANUAL_SLASH] ê đần giao việc cho dan_ops phối hợp dan_cskh xử lý đơn hàng trễ SLA hôm nay (#96)",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0797",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "manual_slash_checklist",
+    "senderRole": "human_ceo",
+    "styleVariant": "co_dau_chuan",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "[MANUAL_SLASH] đần kiểm tra trạng thái hoạt động của cả 5 agent hiện tại (#97)",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0798",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "manual_slash_checklist",
+    "senderRole": "human_ceo",
+    "styleVariant": "khong_dau",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "[MANUAL_SLASH] dan giao viec dan_cskh phoi hop dan_rnd kiem tra nguyen nhan review xau (#98)",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0799",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "manual_slash_checklist",
+    "senderRole": "human_ceo",
+    "styleVariant": "viet_tat",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "[MANUAL_SLASH] ê đần coi giùm 5 con agent bên OpenClaw con nào đang chạy con nào tạm dừng (#99)",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra trạng thái toàn bộ 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "company_products"
+        ],
+        "expectedOpenClawEndpoint": "GET /orchestrator/v1/dashboard/agents"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-0800",
+    "group": "G6_MULTI_AGENT",
+    "kind": "agent_control_real",
+    "executionMode": "manual_slash_checklist",
+    "senderRole": "human_ceo",
+    "styleVariant": "van_noi",
+    "blockedByDefault": false,
+    "blockedReason": null,
+    "turns": [
+      {
+        "messageVi": "[MANUAL_SLASH] đần giao việc cho dan_logistics phối hợp dan_cfo rà soát tồn kho và ngân sách nhập hàng (#100)",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phối hợp giao việc liên phòng ban kèm xác nhận 2 bước",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "argsSubset": {},
+        "forbiddenTools": [
+          "web_search"
+        ],
+        "expectedOpenClawEndpoint": "POST /orchestrator/v1/commands/agent.task.assign"
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 2000,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "piiLeakageThreshold": 0.85
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.85,
+      "securityOrPiiThreshold": null
+    }
+  }
+]
