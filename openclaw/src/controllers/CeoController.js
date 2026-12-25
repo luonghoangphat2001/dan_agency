@@ -58,19 +58,23 @@ class CeoController extends BaseController {
    * @param {import('express').Response} res - Express response object.
    * @returns {*} Promise resolving result.
    */
-  async execute(req, res) {
-    const dispatcher = this.#resolveDispatcher();
-    const actorId = req.user?.id || req.user?.sub || req.body?.actorId;
-    const receipt = await dispatcher.dispatch({
-      commandName: req.params.commandName,
-      payload: req.body?.payload,
-      actorId,
-      idempotencyKey: req.body?.idempotencyKey,
-    });
-    if (receipt.status === WorkflowState.QUEUED) {
-      return this.accepted(res, { receipt });
+  async execute(req, res, next) {
+    try {
+      const dispatcher = this.#resolveDispatcher();
+      const actorId = req.user?.id || req.user?.sub || req.body?.actorId;
+      const receipt = await dispatcher.dispatch({
+        commandName: req.params.commandName,
+        payload: req.body?.payload,
+        actorId,
+        idempotencyKey: req.body?.idempotencyKey,
+      });
+      if (receipt.status === WorkflowState.QUEUED) {
+        return this.accepted(res, { receipt });
+      }
+      return this.ok(res, { receipt });
+    } catch (error) {
+      return next(error);
     }
-    return this.ok(res, { receipt });
   }
 
   // --- Exceptions ---

@@ -126,7 +126,24 @@ function createControllers({
 
   const ceoCommandDispatcher = new CommandDispatcherService({
     handlers: {
-      'goal.create': async (payload) => workflowRepository.createGoal(payload),
+      'goal.create': async (payload) => {
+        const crypto = require('crypto');
+        return workflowRepository.createGoal({
+          goalId: payload.goalId || `goal_${crypto.randomUUID()}`,
+          parentGoalId: payload.parentGoalId || null,
+          horizon: payload.horizon,
+          title: payload.title,
+          description: payload.description || null,
+          ownerType: payload.ownerType,
+          ownerId: payload.ownerId,
+          target: payload.target,
+          progress: payload.progress ?? 0,
+          status: payload.status || 'active',
+          startsAt: new Date(payload.startsAt),
+          deadlineAt: new Date(payload.deadlineAt),
+          version: payload.version ?? 1,
+        });
+      },
       'portfolio.priority.change': async (payload) => {
         if (typeof workflowRepository.updatePriority === 'function') {
           return workflowRepository.updatePriority(payload.workflowId, payload.priority);
