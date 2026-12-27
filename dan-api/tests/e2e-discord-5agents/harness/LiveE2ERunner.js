@@ -12,6 +12,7 @@ const ConfigRepository = require('@models/ConfigRepository');
 const ConversationRepository = require('@models/ConversationRepository');
 const InsightRepository = require('@models/InsightRepository');
 const SchedulerService = require('@services/scheduler/SchedulerService');
+const AgentChannelRouter = require('@services/agent/routing/AgentChannelRouter');
 const Database = require('@models/Database');
 const PiiRedactor = require('@utils/PiiRedactor');
 const ExecutionMode = require('../enums/execution-mode.enum');
@@ -114,6 +115,7 @@ class LiveE2ERunner {
       Number(process.env.OPENCLAW_TIMEOUT_MS || 30000)
     );
     const schedulerService = new SchedulerService(db);
+    const agentChannelRouter = new AgentChannelRouter(configRepo);
 
     const openClawDb = await mysql.createConnection({
       host: process.env.OPENCLAW_DB_HOST || process.env.DB_HOST || 'db',
@@ -144,7 +146,7 @@ class LiveE2ERunner {
           continue;
         }
 
-        const result = await this.executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService });
+        const result = await this.executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService, agentChannelRouter });
         if (result.status === 'PASS') summary.pass += 1;
         else if (result.status === 'BLOCKED') summary.blocked += 1;
         else summary.fail += 1;
@@ -165,9 +167,11 @@ class LiveE2ERunner {
     return summary;
   }
 
-  async executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService }) {
+  async executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService, agentChannelRouter }) {
     const t0 = Date.now();
-    const isolatedChannelId = `${this.discordChannelId}_scn_${scn.id}`;
+    const targetChannelId = scn.targetChannelId || this.discordChannelId;
+    const boundAgent = agentChannelRouter ? agentChannelRouter.resolveAgent(targetChannelId, null) : null;
+    const isolatedChannelId = `${targetChannelId}_scn_${scn.id}`;
     const userId = scn.senderRole === 'non_ceo_test_bot' ? this.nonCeoUserId : this.ceoUserId;
     const username = scn.senderRole === 'non_ceo_test_bot' ? 'NonCeoUser' : 'CEO';
 
@@ -207,7 +211,7 @@ class LiveE2ERunner {
 
         const reply = await aiService.agentChat({
           channelId: isolatedChannelId,
-          parentChannelId: this.discordChannelId,
+          parentChannelId: targetChannelId,
           messageId: `e2e_${scn.id}_t${i + 1}_${Date.now()}`,
           userId,
           username,
@@ -215,6 +219,7 @@ class LiveE2ERunner {
           platform: 'discord',
           openClawService,
           schedulerService,
+          boundAgent,
         });
 
         replies.push(reply);
@@ -223,9 +228,10 @@ class LiveE2ERunner {
 
         if (i === scn.turns.length - 1) {
           const displayPrompt = turn.isConfirmationTurn ? `đần ${prompt}` : turn.messageVi;
+          const badgePrefix = boundAgent?.badge ? `${boundAgent.badge}\n` : '';
           const msgId = await this.postDiscordMessage(
-            this.discordChannelId,
-            `**[${scn.id}]** \`${displayPrompt.slice(0, 120)}\`\n→ ${String(reply || '').slice(0, 1500)}`
+            targetChannelId,
+            `${badgePrefix}**[${scn.id}]** \`${displayPrompt.slice(0, 120)}\`\n→ ${String(reply || '').slice(0, 1450)}`
           );
           if (msgId) discordMessageIds.push(msgId);
         }
@@ -295,6 +301,8 @@ class LiveE2ERunner {
         status: failures.length === 0 ? 'PASS' : 'FAIL',
         failures,
         evidence: {
+          targetChannelId,
+          boundAgentId: boundAgent?.agentId || null,
           discordMessageIds,
           calledTools,
           conversationsAdded: afterConv.cnt,
