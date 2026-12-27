@@ -2,8 +2,16 @@
 
 const AgentDailyReportService = require('@services/agent/reporting/AgentDailyReportService');
 const AgentChannelRouter = require('@services/agent/routing/AgentChannelRouter');
+const BaseAgentReportBuilder = require('@services/agent/reporting/builders/BaseAgentReportBuilder');
+const AgentReportBuilderRegistry = require('@services/agent/reporting/AgentReportBuilderRegistry');
 
-describe('AgentDailyReportService (5-channel daily reporting + idempotency + PII redaction)', () => {
+describe('AgentDailyReportService (SOLID/OOP Builders + Registry + Repository + Idempotency)', () => {
+  test('enforces abstract BaseAgentReportBuilder and strict Registry type check', () => {
+    expect(() => new BaseAgentReportBuilder('dan_rnd')).toThrow(/abstract/i);
+    const registry = new AgentReportBuilderRegistry();
+    expect(registry.listAgentIds().sort()).toEqual(['dan_cfo', 'dan_cskh', 'dan_logistics', 'dan_ops', 'dan_rnd']);
+    expect(() => registry.register({})).toThrow(/BaseAgentReportBuilder/);
+  });
   const env = {
     DISCORD_CHANNEL_DAN_RND: '1001',
     DISCORD_CHANNEL_DAN_LOGISTICS: '1002',

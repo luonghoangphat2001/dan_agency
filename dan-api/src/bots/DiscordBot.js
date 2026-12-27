@@ -8,7 +8,7 @@ const ApprovalCommandService = require('@services/openclaw/ApprovalCommandServic
 const CeoCommandService = require('@services/openclaw/CeoCommandService');
 const AgentChannelRouter = require('@services/agent/routing/AgentChannelRouter');
 const AgentDailyReportService = require('@services/agent/reporting/AgentDailyReportService');
-const Database = require('@models/Database');
+const AgentDailyReportScheduler = require('@services/agent/reporting/AgentDailyReportScheduler');
 const localization = require('@lang');
 
 /**
@@ -41,7 +41,7 @@ class DiscordBot extends BaseBot {
   #ceoCommandService = null;
   #agentChannelRouter = null;
   #agentDailyReportService = null;
-  #dailyReportTimer = null;
+  #agentDailyReportScheduler = null;
 
   /**
    * @param {import('../services/AIService')} aiService
@@ -86,6 +86,17 @@ class DiscordBot extends BaseBot {
         configRepo,
       })
       : null;
+    this.#agentDailyReportScheduler = this.#agentDailyReportService
+      ? new AgentDailyReportScheduler({
+        reportService: this.#agentDailyReportService,
+        configRepo,
+        sendToChannel: async (channelId, text) => {
+          const ch = await this.#client.channels.fetch(channelId);
+          const sent = await ch.send(this.#truncate(text));
+          return sent?.id || null;
+        },
+      })
+      : null;
 
     this.#client = new Client({
       intents: [
@@ -111,7 +122,7 @@ class DiscordBot extends BaseBot {
   #registerHandlers() {
     this.#client.on('clientReady', () => {
       console.log(`[Discord] Bot online: ${this.#client.user.tag} (${this.#client.user.id})`);
-      this.#startAgentDailyReportLoop();
+      this.#agentDailyReportScheduler?.start();
     });
     this.#client.on('interactionCreate', (i) => this.#handleInteraction(i));
     this.#client.on('messageCreate', (msg) => this.#handleMessage(msg));
@@ -491,42 +502,6 @@ class DiscordBot extends BaseBot {
       reply: (text) => msg.reply(this.#truncate(text)),
       errorReply: () => localization.t('bots.discord.reply_error'),
     });
-  }
-
-  #startAgentDailyReportLoop() {
-    if (!this.#agentDailyReportService || this.#dailyReportTimer) return;
-    this.#dailyReportTimer = setInterval(async () => {
-      try {
-        await this.#configRepo?.refreshIfNeeded();
-        const targetTime = String(this.#configRepo?.get('agent_daily_report_time') || process.env.AGENT_DAILY_REPORT_TIME || '08:30').trim();
-        const tz = String(this.#configRepo?.get('schedule_timezone') || 'Asia/Ho_Chi_Minh');
-        const nowParts = new Intl.DateTimeFormat('en-CA', {
-          timeZone: tz,
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }).formatToParts(new Date());
-        const map = Object.fromEntries(nowParts.map((p) => [p.type, p.value]));
-        const hhmm = `${map.hour}:${map.minute}`;
-        const reportDate = `${map.year}-${map.month}-${map.day}`;
-        if (hhmm !== targetTime) return;
-
-        await this.#agentDailyReportService.dispatchAllConfigured({
-          reportDate,
-          sendToChannel: async (channelId, text) => {
-            const ch = await this.#client.channels.fetch(channelId);
-            const sent = await ch.send(this.#truncate(text));
-            return sent?.id || null;
-          },
-        });
-      } catch (err) {
-        console.error('[Discord] Agent daily report tick error:', err.message);
-      }
-    }, 60_000);
-    if (typeof this.#dailyReportTimer.unref === 'function') this.#dailyReportTimer.unref();
   }
 
   /**
