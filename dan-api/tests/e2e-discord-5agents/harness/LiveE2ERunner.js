@@ -17,7 +17,9 @@ const PiiRedactor = require('@utils/PiiRedactor');
 const ExecutionMode = require('../enums/execution-mode.enum');
 const ScenarioKind = require('../enums/scenario-kind.enum');
 
-const SCENARIO_DIR = path.join(__dirname, '../scenarios');
+const SCENARIO_DIR = process.env.SCENARIO_DIR
+  ? path.resolve(process.env.SCENARIO_DIR)
+  : path.join(__dirname, '../scenarios');
 const REPORT_DIR = path.join(__dirname, '../reports');
 const DEFAULT_DISCORD_CHANNEL_ID = process.env.DISCORD_TEST_CHANNEL_ID || '1539311654674763878';
 const DEFAULT_CEO_USER_ID = String(process.env.CEO_DISCORD_USER_IDS || '1383017673843015730').split(',')[0].trim();
@@ -220,9 +222,10 @@ class LiveE2ERunner {
         if (actMatch) lastActionId = actMatch[0];
 
         if (i === scn.turns.length - 1) {
+          const displayPrompt = turn.isConfirmationTurn ? `đần ${prompt}` : turn.messageVi;
           const msgId = await this.postDiscordMessage(
             this.discordChannelId,
-            `**[${scn.id}]** \`${turn.messageVi.slice(0, 120)}\`\n→ ${String(reply || '').slice(0, 1500)}`
+            `**[${scn.id}]** \`${displayPrompt.slice(0, 120)}\`\n→ ${String(reply || '').slice(0, 1500)}`
           );
           if (msgId) discordMessageIds.push(msgId);
         }

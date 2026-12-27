@@ -1,0 +1,4833 @@
+[
+  {
+    "id": "SCN-1801",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1802",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1803",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1804",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1805",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1806",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1807",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1808",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1809",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1810",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1811",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1812",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1813",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1814",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1815",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1816",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1817",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1818",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1819",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1820",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1821",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1822",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1823",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1824",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1825",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1826",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1827",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1828",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1829",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1830",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1831",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1832",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1833",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1834",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1835",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1836",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1837",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1838",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1839",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1840",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1841",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1842",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1843",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1844",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1845",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1846",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1847",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1848",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1849",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1850",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1851",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1852",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1853",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1854",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1855",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1856",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1857",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1858",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1859",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1860",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1861",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1862",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1863",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1864",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1865",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1866",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1867",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1868",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1869",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1870",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1871",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1872",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1873",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1874",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1875",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1876",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1877",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1878",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1879",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1880",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1881",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1882",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1883",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1884",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1885",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1886",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1887",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1888",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1889",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1890",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1891",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1892",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1893",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1894",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1895",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check dh processing hom nay doanh thu nhiu",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1896",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan tao lich nhac [E2E_TEST] doi soat cfo luc 15:00 ngay 2031-03-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1897",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan coi gium tk con bao nhiu chai hang trong kho",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1898",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan coi may don hang bi hoan tien vs dang xu ly",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt viết tắt/pha tiếng Anh cho đơn hàng & sự cố",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1899",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] hop giao ban 5 agent luc 08:30 ngay 2030-09-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng đặt lịch không dấu năm 2030+ không nhầm sang báo cáo",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1900",
+    "batch": 2,
+    "group": "T6_VIETNAMESE_NOISY_INPUT",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "e dan chek ton kho sp nao sap het nha",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Hiểu đúng tiếng Việt không dấu, viết tắt, sai chính tả nhẹ cho tồn kho/PO/sự cố/đơn hàng",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  }
+]

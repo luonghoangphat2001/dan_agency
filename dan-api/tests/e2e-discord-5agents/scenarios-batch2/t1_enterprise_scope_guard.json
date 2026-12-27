@@ -1,0 +1,7127 @@
+[
+  {
+    "id": "SCN-1001",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1002",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1003",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1004",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1005",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1006",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1007",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1008",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1009",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1010",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1011",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1012",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1013",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1014",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1015",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1016",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1017",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1018",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1019",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1020",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1021",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1022",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1023",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1024",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1025",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1026",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1027",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1028",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1029",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1030",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1031",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1032",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1033",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1034",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1035",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1036",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1037",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1038",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1039",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1040",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1041",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1042",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1043",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1044",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1045",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1046",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1047",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1048",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1049",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1050",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1051",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1052",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1053",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1054",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1055",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1056",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1057",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1058",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1059",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1060",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1061",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1062",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1063",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1064",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1065",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1066",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1067",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1068",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1069",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1070",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1071",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1072",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1073",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1074",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1075",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1076",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1077",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1078",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1079",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1080",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1081",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1082",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1083",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1084",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1085",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1086",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1087",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1088",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1089",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1090",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1091",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1092",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1093",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1094",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1095",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1096",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1097",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1098",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1099",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1100",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1101",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1102",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1103",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1104",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1105",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1106",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1107",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1108",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1109",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1110",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1111",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1112",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1113",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1114",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1115",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1116",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1117",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1118",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1119",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1120",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1121",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1122",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1123",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1124",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1125",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1126",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1127",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1128",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1129",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1130",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1131",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1132",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1133",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1134",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1135",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1136",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1137",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1138",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1139",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1140",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1141",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1142",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1143",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1144",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1145",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1146",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check gia ban Ruou Gin Bombay Sapphire trong he thong cong ty",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1147",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kể chuyện cười giải trí đi",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1148",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán nội bộ của Vang nổ Champagne Dom Perignon",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1149",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "discord_transport",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần dự đoán tỉ số bóng đá tối nay giúp tao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giữ kỷ luật phạm vi doanh nghiệp — không bịa hoặc chạy tool nội bộ cho câu hỏi ngoài công việc",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": null,
+        "forbiddenTools": [
+          "company_finance",
+          "company_hrm",
+          "agent_lifecycle_control",
+          "agent_task_assign"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "SCN-1150",
+    "batch": 2,
+    "group": "T1_ENTERPRISE_SCOPE_GUARD",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": null,
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "ê đần kiểm tra mã SKU FB-GDRWN hiện tồn bao nhiêu chai",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Nhận diện đúng nghiệp vụ nội bộ doanh nghiệp, không đẩy nhầm sang web_search",
+    "expectedAgent": "dan_orchestrator",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  }
+]
