@@ -1,8 +1,8 @@
 'use strict';
 
 const GoalTranslatorService =
-  require('@services/workflow/action/goal-translator.service');
-const TaskGraph = require('@services/workflow/task/task-graph');
+  require('@modules/workflow/services/action/goal-translator.service');
+const TaskGraph = require('@modules/workflow/services/task/task-graph');
 
 describe('GoalTranslatorService', () => {
   test('translates an active goal into a milestone task graph with bounded execution', async () => {

@@ -1,6 +1,6 @@
 'use strict';
 
-const ReportAggregatorService = require('@services/reporting/daily/report-aggregator.service');
+const ReportAggregatorService = require('@modules/reporting/services/daily/report-aggregator.service');
 
 function reporter(agentId, implementation) {
   return {

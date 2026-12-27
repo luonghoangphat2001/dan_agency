@@ -1,6 +1,6 @@
 'use strict';
 
-const OperatorControlService = require('@services/operator/control/operator-control.service');
+const OperatorControlService = require('@modules/operator/services/control/operator-control.service');
 
 function harness(state = 'running', pausedFromState = null) {
   const row = {

@@ -1,8 +1,8 @@
 'use strict';
 
-const stateMachine = require('@services/workflow/state/workflow-state-machine');
-const { InvalidWorkflowTransitionError } = require('@services/workflow/state/workflow-state-machine');
-const WorkflowTransitionService = require('@services/workflow/state/workflow-transition.service');
+const stateMachine = require('@modules/workflow/services/state/workflow-state-machine');
+const { InvalidWorkflowTransitionError } = require('@modules/workflow/services/state/workflow-state-machine');
+const WorkflowTransitionService = require('@modules/workflow/services/state/workflow-transition.service');
 
 describe('WorkflowStateMachine', () => {
   it('allows only declared workflow transitions', () => {

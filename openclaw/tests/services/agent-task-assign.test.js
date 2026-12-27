@@ -1,7 +1,7 @@
 'use strict';
 
 const commandCatalog = require('@schemas/ceo/command.catalog');
-const CommandDispatcherService = require('@services/ceo/command/command-dispatcher.service');
+const CommandDispatcherService = require('@modules/ceo/services/command/command-dispatcher.service');
 
 describe('OpenClaw CEO Command: agent.task.assign', () => {
   test('catalog includes agent.task.assign and validates targetAgentId against DomainAgent enum', () => {

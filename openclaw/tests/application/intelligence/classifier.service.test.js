@@ -1,6 +1,6 @@
 'use strict';
 
-const ClassifierService = require('@services/ai/critics/classifier.service');
+const ClassifierService = require('@modules/agent/services/critics/classifier.service');
 
 describe('T080: Fact/Inference/Recommendation Classifier', () => {
   test('classifies fact, recommendation, and inference', () => {

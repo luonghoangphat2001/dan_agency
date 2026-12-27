@@ -1,6 +1,6 @@
 'use strict';
 
-const WorkspaceService = require('@services/sandbox/WorkspaceService');
+const WorkspaceService = require('@modules/workspace/services/WorkspaceService');
 
 describe('WorkspaceService Security & Hardening', () => {
   let workspaceService;

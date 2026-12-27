@@ -17,8 +17,8 @@ const {
   GoalArbitrationService,
   AutonomyGovernanceService,
   EpisodicLearningService,
-} = require('@services/ceo/planner');
-const CeoPlannerController = require('@controllers/CeoPlannerController');
+} = require('@modules/ceo/services/planner');
+const CeoPlannerController = require('@modules/ceo/controllers/CeoPlannerController');
 
 async function runTestSuite() {
   console.log('\n========================================================================');

@@ -1,6 +1,6 @@
 'use strict';
 
-const CfoAgent = require('@services/ai/agents/cfo.agent');
+const CfoAgent = require('@modules/agent/services/agents/cfo.agent');
 
 describe('dan_cfo', () => {
   function setup() {

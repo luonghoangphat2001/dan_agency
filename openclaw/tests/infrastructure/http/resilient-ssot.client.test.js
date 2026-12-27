@@ -1,8 +1,8 @@
 'use strict';
 
-const ResilientSsotClient = require('@services/notification/adapter/resilient-ssot.client');
-const CircuitBreaker = require('@services/notification/adapter/circuit-breaker');
-const { CircuitOpenError } = require('@services/notification/adapter/circuit-breaker');
+const ResilientSsotClient = require('@modules/platform/notification/adapter/resilient-ssot.client');
+const CircuitBreaker = require('@modules/platform/notification/adapter/circuit-breaker');
+const { CircuitOpenError } = require('@modules/platform/notification/adapter/circuit-breaker');
 
 describe('ResilientSsotClient', () => {
   it('retries transient reads with configured backoff and timeout', async () => {

@@ -1,7 +1,7 @@
 'use strict';
 
 const config = require('@config/config');
-const TokenService = require('@services/auth/token.service');
+const TokenService = require('@modules/platform/auth/token.service');
 const ApiResponse = require('@utils/api-response');
 const localization = require('@lang');
 

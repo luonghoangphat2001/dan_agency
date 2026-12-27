@@ -2,8 +2,8 @@
 
 const eventCatalog = require('@schemas/events/event.catalog');
 const actionCatalog = require('@schemas/workflow/action.catalog');
-const registry = require('@services/ai/agents/agent-registry');
-const { AgentRegistry } = require('@services/ai/agents/agent-registry');
+const registry = require('@modules/agent/services/agents/agent-registry');
+const { AgentRegistry } = require('@modules/agent/services/agents/agent-registry');
 
 describe('AgentRegistry', () => {
   it('registers exactly the five company agents', () => {

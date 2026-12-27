@@ -1,6 +1,6 @@
 'use strict';
 
-const enums = require('@enums');
+const enums = require('@shared/enums');
 const {
   Workflow,
   Agent,
@@ -15,7 +15,7 @@ const {
   WorkflowState,
   GoalStatus,
   RiskLevel,
-} = require('@enums');
+} = require('@shared/enums');
 
 describe('Enums Namespace System', () => {
   describe('Workflow Namespace', () => {

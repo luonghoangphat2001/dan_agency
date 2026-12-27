@@ -1,6 +1,6 @@
 'use strict';
 
-const TokenService = require('@services/auth/token.service');
+const TokenService = require('@modules/platform/auth/token.service');
 
 describe('OpenClaw TokenService', () => {
   beforeAll(() => {

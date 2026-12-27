@@ -1,6 +1,6 @@
 'use strict';
 
-const SsotReadAdapter = require('@services/notification/adapter/ssot-read.adapter');
+const SsotReadAdapter = require('@modules/platform/notification/adapter/ssot-read.adapter');
 
 describe('SsotReadAdapter', () => {
   function setup(options = {}) {

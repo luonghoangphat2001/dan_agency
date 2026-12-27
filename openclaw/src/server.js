@@ -10,8 +10,8 @@ const config = require('@config');
 const logger = require('@utils/logger.service');
 const mysqlPoolFactory = require('@database/mysql-pool');
 const MigrationRunner = require('@database/migration-runner');
-const { buildDailyReportScheduler } = require('@services/reporting/daily/daily-report.builder');
-const { buildCeoDailyBriefScheduler } = require('@services/ceo/daily/daily-brief.builder');
+const { buildDailyReportScheduler } = require('@modules/reporting/services/daily/daily-report.builder');
+const { buildCeoDailyBriefScheduler } = require('@modules/ceo/services/daily/daily-brief.builder');
 
 /**
  * Server

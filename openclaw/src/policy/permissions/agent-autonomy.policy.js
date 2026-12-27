@@ -9,7 +9,7 @@ const {
   PolicyDecision,
   RiskLevel,
   ApprovalStatus,
-} = require('@enums');
+} = require('@shared/enums');
 
 const LEVELS = Object.freeze(AgentAutonomyLevel.values());
 

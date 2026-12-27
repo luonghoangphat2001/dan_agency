@@ -1,8 +1,8 @@
 'use strict';
 
 const TransactionManager = require('@database/transaction-manager');
-const MysqlOperatorRepository = require('@repositories/OperatorRepository');
-const MysqlWorkflowRepository = require('@repositories/WorkflowRepository');
+const MysqlOperatorRepository = require('@modules/operator/repositories/OperatorRepository');
+const MysqlWorkflowRepository = require('@modules/workflow/repositories/WorkflowRepository');
 const OptimisticLockError = require('@utils/errors/optimistic-lock.error');
 
 describe('database repository layer', () => {

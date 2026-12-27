@@ -1,6 +1,6 @@
 'use strict';
 
-const CardsService = require('@services/ai/lifecycle/cards.service');
+const CardsService = require('@modules/agent/services/lifecycle/cards.service');
 
 describe('T125: Five-Agent Management Cards Service', () => {
   test('returns 5 management cards with status and KPI', () => {

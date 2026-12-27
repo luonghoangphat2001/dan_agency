@@ -1,6 +1,6 @@
 'use strict';
 
-const NormalizerService = require('@services/operator/event/normalizer.service');
+const NormalizerService = require('@modules/operator/services/event/normalizer.service');
 
 describe('NormalizerService', () => {
   const normalizer = new NormalizerService();

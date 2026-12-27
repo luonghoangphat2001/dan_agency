@@ -1,6 +1,6 @@
 'use strict';
 
-const GoalService = require('@services/workflow/action/goal.service');
+const GoalService = require('@modules/workflow/services/action/goal.service');
 
 describe('GoalService', () => {
   test('creates a child goal only within its parent horizon and dates', async () => {

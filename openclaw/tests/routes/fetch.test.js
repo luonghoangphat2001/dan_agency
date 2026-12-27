@@ -1,7 +1,7 @@
 'use strict';
 
-const FetchService = require('@services/web/fetch/fetch.service');
-const WebController = require('@controllers/WebController');
+const FetchService = require('@modules/web/services/fetch/fetch.service');
+const WebController = require('@modules/web/controllers/WebController');
 
 describe('POST /fetch — PDF parsing', () => {
   let axios, pdfParse;

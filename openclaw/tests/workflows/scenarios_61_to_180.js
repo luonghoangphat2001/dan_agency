@@ -13,7 +13,7 @@ const {
   DynamicRePlannerService,
   MarketIntelligenceSynthesizerService,
   ExecutiveBriefingService,
-} = require('@services/ceo/planner');
+} = require('@modules/ceo/services/planner');
 
 const scenarios = [
   // =========================================================================

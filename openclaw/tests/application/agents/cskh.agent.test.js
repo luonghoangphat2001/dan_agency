@@ -1,6 +1,6 @@
 'use strict';
 
-const CskhAgent = require('@services/ai/agents/cskh.agent');
+const CskhAgent = require('@modules/agent/services/agents/cskh.agent');
 
 describe('dan_cskh', () => {
   function setup(feedback) {

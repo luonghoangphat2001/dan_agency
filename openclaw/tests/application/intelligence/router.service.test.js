@@ -1,8 +1,8 @@
 'use strict';
 
-const RouterService = require('@services/ai/router/router.service');
+const RouterService = require('@modules/agent/services/router/router.service');
 const JsonSchemaValidator = require('@utils/json-schema.validator');
-const { buildCapabilityRegistry } = require('@services/ai/capabilities/capability-builder');
+const { buildCapabilityRegistry } = require('@modules/agent/services/capabilities/capability-builder');
 
 const outputSchema = Object.freeze({
   $id: 'https://openclaw.local/schemas/model-test-output-v1.json',

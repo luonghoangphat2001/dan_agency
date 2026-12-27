@@ -1,9 +1,9 @@
 'use strict';
 
-const CapabilityRegistry = require('@services/ai/capabilities/capability-registry');
+const CapabilityRegistry = require('@modules/agent/services/capabilities/capability-registry');
 const {
   buildCapabilityRegistry,
-} = require('@services/ai/capabilities/capability-builder');
+} = require('@modules/agent/services/capabilities/capability-builder');
 
 describe('CapabilityRegistry', () => {
   test('queries versioned agents, tools, and model profiles', () => {

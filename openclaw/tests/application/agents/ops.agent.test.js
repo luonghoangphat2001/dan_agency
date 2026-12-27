@@ -1,6 +1,6 @@
 'use strict';
 
-const OpsAgent = require('@services/ai/agents/ops.agent');
+const OpsAgent = require('@modules/agent/services/agents/ops.agent');
 
 describe('dan_ops', () => {
   function setup(order) {

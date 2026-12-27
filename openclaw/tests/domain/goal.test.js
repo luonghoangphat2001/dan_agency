@@ -1,6 +1,6 @@
 'use strict';
 
-const Goal = require('@services/workflow/action/goal');
+const Goal = require('@modules/workflow/services/action/goal');
 
 function input(patch = {}) {
   return {

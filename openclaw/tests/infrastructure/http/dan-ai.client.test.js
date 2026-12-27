@@ -1,9 +1,9 @@
 'use strict';
 
-const DanAiClient = require('@services/notification/adapter/dan-ai.client');
+const DanAiClient = require('@modules/platform/notification/adapter/dan-ai.client');
 const {
   DanAiNotificationClientError,
-} = require('@services/notification/adapter/dan-ai.client');
+} = require('@modules/platform/notification/adapter/dan-ai.client');
 
 describe('DanAiClient', () => {
   const config = {

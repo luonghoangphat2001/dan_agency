@@ -1,7 +1,7 @@
 'use strict';
 
 const ExceptionInboxService =
-  require('@services/ceo/exception/exception-inbox.service');
+  require('@modules/ceo/services/exception/exception-inbox.service');
 
 describe('ExceptionInboxService', () => {
   function build() {

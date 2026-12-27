@@ -1,6 +1,6 @@
 'use strict';
 
-const ForecastingService = require('@services/reporting/kpi/forecasting.service');
+const ForecastingService = require('@modules/reporting/services/kpi/forecasting.service');
 
 describe('T077: Forecasting Service', () => {
   test('generates simple baseline demand forecast', () => {

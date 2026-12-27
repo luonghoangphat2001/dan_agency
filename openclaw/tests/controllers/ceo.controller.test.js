@@ -1,6 +1,6 @@
 'use strict';
 
-const CeoController = require('@controllers/CeoController');
+const CeoController = require('@modules/ceo/controllers/CeoController');
 
 describe('CeoController', () => {
   let mockDispatcher;

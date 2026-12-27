@@ -1,8 +1,8 @@
 'use strict';
 
-const agentRegistry = require('@services/ai/agents/agent-registry');
-const DailyReporterService = require('@services/ai/lifecycle/daily-reporter.service');
-const ReportAggregatorService = require('@services/reporting/daily/report-aggregator.service');
+const agentRegistry = require('@modules/agent/services/agents/agent-registry');
+const DailyReporterService = require('@modules/agent/services/lifecycle/daily-reporter.service');
+const ReportAggregatorService = require('@modules/reporting/services/daily/report-aggregator.service');
 
 class OrchestratorIntegrationHarness {
   constructor() {

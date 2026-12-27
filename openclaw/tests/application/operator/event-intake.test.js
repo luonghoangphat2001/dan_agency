@@ -1,7 +1,7 @@
 'use strict';
 
-const IntakeService = require('@services/operator/event/intake.service');
-const OperatorController = require('@controllers/OperatorController');
+const IntakeService = require('@modules/operator/services/event/intake.service');
+const OperatorController = require('@modules/operator/controllers/OperatorController');
 const EventIntakeValidation = require('@validations/event-intake.validation');
 
 describe('event intake application flow', () => {

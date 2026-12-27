@@ -1,8 +1,8 @@
 'use strict';
 
 const axios = require('axios');
-const SearchService = require('@services/web/search/search.service');
-const WebController = require('@controllers/WebController');
+const SearchService = require('@modules/web/services/search/search.service');
+const WebController = require('@modules/web/controllers/WebController');
 
 jest.mock('axios');
 

@@ -1,9 +1,9 @@
 'use strict';
 
-const registry = require('@services/ai/agents/agent-profile-registry');
+const registry = require('@modules/agent/services/agents/agent-profile-registry');
 const {
   AgentProfileRegistry,
-} = require('@services/ai/agents/agent-profile-registry');
+} = require('@modules/agent/services/agents/agent-profile-registry');
 
 describe('AgentProfileRegistry', () => {
   test('validates complete job descriptions for exactly five company agents', () => {

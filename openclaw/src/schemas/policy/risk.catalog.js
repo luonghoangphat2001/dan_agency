@@ -4,7 +4,7 @@
 'use strict';
 
 const actionCatalog = require('@schemas/workflow/action.catalog');
-const { RiskLevel, ApprovalMode } = require('@enums');
+const { RiskLevel, ApprovalMode } = require('@shared/enums');
 
 const RISK_POLICY_VERSION = '1.0.0';
 const RISK_LEVELS = Object.freeze(RiskLevel.values());

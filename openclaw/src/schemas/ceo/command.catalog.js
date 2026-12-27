@@ -4,7 +4,7 @@
 "use strict";
 
 const BaseSchema = require("@schemas/BaseSchema");
-const { RiskLevel, GoalHorizon, GoalOwnerType, DomainAgent } = require("@enums");
+const { RiskLevel, GoalHorizon, GoalOwnerType, DomainAgent } = require("@shared/enums");
 
 const COMMAND_CATALOG_VERSION = "1.0.0";
 

@@ -1,6 +1,6 @@
 'use strict';
 
-const { createControllers } = require('@controllers/container');
+const { createControllers } = require('@bootstrap/controllers');
 
 describe('Container DI Wiring Integration', () => {
   let dummyPool;

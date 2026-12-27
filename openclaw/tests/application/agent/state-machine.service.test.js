@@ -1,6 +1,6 @@
 'use strict';
 
-const StateMachineService = require('@services/ai/lifecycle/state-machine.service');
+const StateMachineService = require('@modules/agent/services/lifecycle/state-machine.service');
 
 describe('T143: Agent Lifecycle State Machine Service', () => {
   test('transitions agent through valid lifecycle states', () => {

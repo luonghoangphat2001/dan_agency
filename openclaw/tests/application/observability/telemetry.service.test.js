@@ -1,6 +1,6 @@
 'use strict';
 
-const TelemetryService = require('@services/reporting/dashboard/telemetry.service');
+const TelemetryService = require('@modules/reporting/services/dashboard/telemetry.service');
 const { MetricsRegistry } = require('@utils/metrics-registry');
 
 describe('TelemetryService', () => {

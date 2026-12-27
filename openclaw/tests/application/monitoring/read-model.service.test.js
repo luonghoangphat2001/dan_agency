@@ -1,7 +1,7 @@
 'use strict';
 
 const ReadModelService =
-  require('@services/reporting/dashboard/read-model.service');
+  require('@modules/reporting/services/dashboard/read-model.service');
 
 describe('T122 supplemental: Dashboard Read Model Service', () => {
   test('returns database-backed operational counts and live metrics', async () => {

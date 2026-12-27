@@ -1,8 +1,8 @@
 'use strict';
 
-const TaskGraph = require('@services/workflow/task/task-graph');
+const TaskGraph = require('@modules/workflow/services/task/task-graph');
 const ScenarioSimulatorService =
-  require('@services/ai/research/scenario-simulator.service');
+  require('@modules/agent/services/research/scenario-simulator.service');
 
 describe('ScenarioSimulatorService', () => {
   function build() {

@@ -2,7 +2,7 @@
 
 const catalog = require('@schemas/ceo/command.catalog');
 const CommandDispatcherService =
-  require('@services/ceo/command/command-dispatcher.service');
+  require('@modules/ceo/services/command/command-dispatcher.service');
 
 describe('CEO command catalog', () => {
   test('contains every required CEO operation with version, permission and risk', () => {
@@ -14,6 +14,7 @@ describe('CEO command catalog', () => {
       'approval.approve',
       'approval.reject',
       'analysis.request',
+      'agent.task.assign',
     ]);
     catalog.list().forEach((command) => {
       expect(command).toEqual(expect.objectContaining({

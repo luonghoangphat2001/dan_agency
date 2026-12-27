@@ -1,6 +1,6 @@
 'use strict';
 
-const TaskGraphViewService = require('@services/workflow/task/task-graph-view.service');
+const TaskGraphViewService = require('@modules/workflow/services/task/task-graph-view.service');
 
 describe('T129: Planner/Task Graph Visualization Service', () => {
   test('renders nodes and edges for task graph visualization', () => {

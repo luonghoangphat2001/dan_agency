@@ -1,6 +1,6 @@
 'use strict';
 
-const WebController = require('@controllers/WebController');
+const WebController = require('@modules/web/controllers/WebController');
 
 describe('WebController', () => {
   let mockSearchService;

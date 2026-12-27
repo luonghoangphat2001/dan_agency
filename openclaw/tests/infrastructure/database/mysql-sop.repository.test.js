@@ -1,7 +1,7 @@
 'use strict';
 
 const migration = require('@database/migrations/016-create-sop-playbooks');
-const MysqlSopRepository = require('@repositories/SopRepository');
+const MysqlSopRepository = require('@modules/workflow/repositories/SopRepository');
 
 describe('T060: Versioned SOP Store and Migration', () => {
   test('migration exports valid up and down statements', () => {

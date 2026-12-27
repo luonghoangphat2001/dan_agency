@@ -1,11 +1,11 @@
 'use strict';
 
-const Workflow = require('../../src/models/Workflow');
-const Agent = require('../../src/models/Agent');
-const Approval = require('../../src/models/Approval');
-const { CeoCommand, CeoException } = require('../../src/models/Ceo');
-const DeadLetter = require('../../src/models/DeadLetter');
-const Goal = require('../../src/models/Goal');
+const Workflow = require('@modules/workflow/models/Workflow');
+const Agent = require('@modules/agent/models/Agent');
+const Approval = require('@modules/approval/models/Approval');
+const { CeoCommand, CeoException } = require('@modules/ceo/models/Ceo');
+const DeadLetter = require('@modules/operator/models/DeadLetter');
+const Goal = require('@modules/ceo/models/Goal');
 const {
   WorkflowState,
   RiskLevel,
@@ -17,7 +17,7 @@ const {
   GoalStatus,
   GoalHorizon,
   GoalOwnerType,
-} = require('@enums');
+} = require('@shared/enums');
 
 describe('Domain Models with Enum Integration & Rich Helper Methods', () => {
   describe('Workflow Model', () => {

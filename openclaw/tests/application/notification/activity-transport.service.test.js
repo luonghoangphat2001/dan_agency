@@ -1,6 +1,6 @@
 'use strict';
 
-const ActivityTransportService = require('@services/notification/realtime/activity-transport.service');
+const ActivityTransportService = require('@modules/platform/notification/realtime/activity-transport.service');
 
 describe('T123: Realtime Activity Transport Service', () => {
   test('broadcasts activity events to subscribers', () => {

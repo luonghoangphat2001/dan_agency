@@ -1,6 +1,6 @@
 'use strict';
 
-const RndAgent = require('@services/ai/agents/rnd.agent');
+const RndAgent = require('@modules/agent/services/agents/rnd.agent');
 
 describe('dan_rnd', () => {
   it('analyzes menu performance and returns proposal only', async () => {

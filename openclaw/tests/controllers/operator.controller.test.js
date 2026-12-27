@@ -1,6 +1,6 @@
 'use strict';
 
-const OperatorController = require('@controllers/OperatorController');
+const OperatorController = require('@modules/operator/controllers/OperatorController');
 
 describe('OperatorController', () => {
   let mockIntakeService;

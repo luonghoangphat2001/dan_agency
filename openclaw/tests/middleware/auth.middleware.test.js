@@ -1,7 +1,7 @@
 'use strict';
 
 const { AuthMiddleware } = require('@middleware/auth.middleware');
-const TokenService = require('@services/auth/token.service');
+const TokenService = require('@modules/platform/auth/token.service');
 
 describe('OpenClaw AuthMiddleware', () => {
   const config = { apiSecret: 'my-openclaw-secret' };

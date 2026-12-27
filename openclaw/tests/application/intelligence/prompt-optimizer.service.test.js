@@ -1,6 +1,6 @@
 'use strict';
 
-const PromptOptimizerService = require('@services/ai/context/prompt-optimizer.service');
+const PromptOptimizerService = require('@modules/agent/services/context/prompt-optimizer.service');
 
 describe('T092: Prompt/Context Budget Optimizer Service', () => {
   test('truncates text exceeding token ceiling', () => {

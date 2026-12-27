@@ -1,7 +1,7 @@
 'use strict';
 
-const SsotClient = require('@services/notification/adapter/ssot.client');
-const { SsotClientError } = require('@services/notification/adapter/ssot.client');
+const SsotClient = require('@modules/platform/notification/adapter/ssot.client');
+const { SsotClientError } = require('@modules/platform/notification/adapter/ssot.client');
 
 describe('SsotClient', () => {
   const config = {

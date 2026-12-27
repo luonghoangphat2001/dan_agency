@@ -1,6 +1,6 @@
 'use strict';
 
-const LogisticsAgent = require('@services/ai/agents/logistics.agent');
+const LogisticsAgent = require('@modules/agent/services/agents/logistics.agent');
 
 describe('dan_logistics', () => {
   function createAgent(inventory, receipt = { status: 'completed' }) {

@@ -1,6 +1,6 @@
 'use strict';
 
-const FeatureFlagService = require('@services/release/deploy/feature-flag.service');
+const FeatureFlagService = require('@modules/platform/release/deploy/feature-flag.service');
 
 describe('T111: Feature Flag and Config Control Service', () => {
   test('manages scoped flags and respects global kill switch', () => {

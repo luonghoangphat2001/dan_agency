@@ -1,6 +1,6 @@
 'use strict';
 
-const TaskGraph = require('@services/workflow/task/task-graph');
+const TaskGraph = require('@modules/workflow/services/task/task-graph');
 
 describe('TaskGraph', () => {
   test('returns dependency-safe execution order and parallel-ready tasks', () => {

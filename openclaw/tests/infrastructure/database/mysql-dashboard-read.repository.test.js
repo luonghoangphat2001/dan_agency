@@ -1,7 +1,7 @@
 'use strict';
 
 const MysqlDashboardReadRepository =
-  require('@repositories/DashboardReadRepository');
+  require('@modules/reporting/repositories/DashboardReadRepository');
 
 describe('T122 supplemental: MySQL Dashboard Read Repository', () => {
   test('maps aggregate database values to the dashboard contract', async () => {

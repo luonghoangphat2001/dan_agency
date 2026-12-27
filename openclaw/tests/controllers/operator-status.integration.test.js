@@ -1,6 +1,6 @@
 'use strict';
 
-const { createControllers } = require('@controllers/container');
+const { createControllers } = require('@bootstrap/controllers');
 
 describe('Operator status production wiring', () => {
   test('returns database counts through the real controller and service', async () => {

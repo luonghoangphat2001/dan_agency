@@ -150,7 +150,7 @@ function createMcpServer(controllers = {}) {
     );
   }
   // 5. Workspace Sandbox Tools
-  const sandbox = controllers.workspace || new (require('@services/sandbox/WorkspaceService'))();
+  const sandbox = controllers.workspace || new (require('@modules/workspace/services/WorkspaceService'))();
 
   server.tool(
     'openclaw_workspace_read_file',

@@ -1,7 +1,7 @@
 'use strict';
 
-const TaskPlannerService = require('@services/workflow/task/task-planner.service');
-const { buildCapabilityRegistry } = require('@services/ai/capabilities/capability-builder');
+const TaskPlannerService = require('@modules/workflow/services/task/task-planner.service');
+const { buildCapabilityRegistry } = require('@modules/agent/services/capabilities/capability-builder');
 
 describe('TaskPlannerService', () => {
   function build(definitions) {
