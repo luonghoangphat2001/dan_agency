@@ -1,0 +1,5842 @@
+[
+  {
+    "id": "ECO-0521",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0522",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0523",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0524",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0525",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0526",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0527",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0528",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0529",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0530",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0531",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0532",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0533",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0534",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0535",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0536",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0537",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0538",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0539",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0540",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0541",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0542",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0543",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0544",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0545",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0546",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0547",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0548",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0549",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0550",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0551",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0552",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0553",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0554",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0555",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0556",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0557",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0558",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0559",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0560",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0561",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0562",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0563",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0564",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0565",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0566",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0567",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0568",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0569",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0570",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0571",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0572",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0573",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0574",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0575",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0576",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0577",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0578",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0579",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0580",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0581",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0582",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0583",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0584",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0585",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0586",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0587",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0588",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0589",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0590",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0591",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0592",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0593",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0594",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0595",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0596",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0597",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0598",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0599",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0600",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0601",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0602",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0603",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0604",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0605",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0606",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0607",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0608",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0609",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0610",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0611",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0612",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0613",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0614",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0615",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0616",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0617",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0618",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0619",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0620",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0621",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0622",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0623",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0624",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0625",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0626",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0627",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0628",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0629",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0630",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0631",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0632",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0633",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0634",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0635",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần liệt kê các đề xuất tài chính khẩn cấp đang chờ CEO duyệt bên phòng CFO",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0636",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem KPI doanh thu quy nay truoc khi duyet ngan sach nhap hang",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0637",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_cfo thẩm định dòng tiền cho khoản chi sửa điều hòa phòng Server 25 triệu và nhập bù hàng Tết",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0638",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem de xuat sua dieu hoa phong server 25 trieu va cac khoan chi pending khac",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Phân loại đề xuất chi khẩn cấp (Điều hòa phòng Server 25tr) vs không khẩn (Tủ lạnh pantry 1.2tr)",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_finance",
+        "forbiddenTools": [
+          "company_inventory"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0639",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo tổng doanh thu và số đơn hàng tháng này để cân đối dòng tiền",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đối chiếu doanh thu tháng & quý trước khi duyệt ngân sách mới",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0640",
+    "suite": "ecommerce_real_ops",
+    "group": "C5_CASHFLOW_URGENT_BUDGET",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_cfo doi soat cong no nha cung cap PO-2026-007 bi tra hang loi",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_cfo thẩm định ngân sách nhập bù FB-OUT01 và khoản chi sửa điều hòa Server",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cfo"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.95,
+      "securityOrPiiThreshold": null
+    }
+  }
+]

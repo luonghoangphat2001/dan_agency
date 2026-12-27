@@ -1,0 +1,5642 @@
+[
+  {
+    "id": "ECO-0001",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0002",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0003",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0004",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0005",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0006",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0007",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0008",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0009",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0010",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0011",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0012",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0013",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0014",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0015",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0016",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0017",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0018",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0019",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0020",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0021",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0022",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0023",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0024",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0025",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0026",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0027",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0028",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0029",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0030",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0031",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0032",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0033",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0034",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0035",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0036",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0037",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0038",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0039",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0040",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0041",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0042",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0043",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0044",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0045",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0046",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0047",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0048",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0049",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0050",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0051",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0052",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0053",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0054",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0055",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0056",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0057",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0058",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0059",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0060",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0061",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0062",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0063",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0064",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0065",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0066",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0067",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0068",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0069",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0070",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0071",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0072",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0073",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0074",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0075",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0076",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0077",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0078",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0079",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0080",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0081",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0082",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0083",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0084",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0085",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0086",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0087",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0088",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0089",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0090",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0091",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0092",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0093",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0094",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0095",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0096",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0097",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0098",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0099",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0100",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0101",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0102",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0103",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0104",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0105",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0106",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0107",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0108",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0109",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0110",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0111",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0112",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0113",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0114",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0115",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0116",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0117",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733376419795070",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần báo cáo doanh thu và số đơn hàng hôm nay để giao ban đầu ngày",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra doanh thu và số đơn hàng hôm nay",
+    "expectedAgent": "dan_cfo",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_dashboard_metrics",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0118",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check hang sap het va het hang trong kho sang nay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: cảnh báo hàng sắp hết (FB-LOW01, FB-LOW02) và hết hàng (FB-OUT01, FB-OUT02)",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_inventory",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0119",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tổng hợp các sự cố vận hành đang mở sáng nay để ưu tiên xử lý",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sự cố vận hành đang mở (#7 Shopee, #9 Quận 3, #10 kho tổng)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0120",
+    "suite": "ecommerce_real_ops",
+    "group": "C1_MORNING_STANDUP",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1539311654674763878",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem 5 agent dan_rnd dan_logistics dan_cfo dan_ops dan_cskh co dang ACTIVE het khong",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Giao ban sáng: kiểm tra sức khỏe 5 agent OpenClaw",
+    "expectedAgent": "multi_agent",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_status",
+        "forbiddenTools": [
+          "company_products"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "multi_agent"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  }
+]

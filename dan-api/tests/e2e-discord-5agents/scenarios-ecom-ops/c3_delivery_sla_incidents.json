@@ -1,0 +1,6810 @@
+[
+  {
+    "id": "ECO-0261",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0262",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0263",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0264",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0265",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0266",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0267",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0268",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0269",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0270",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0271",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0272",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0273",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0274",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0275",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0276",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0277",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0278",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0279",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0280",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0281",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0282",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0283",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0284",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0285",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0286",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0287",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0288",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0289",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0290",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0291",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0292",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0293",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0294",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0295",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0296",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0297",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0298",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0299",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0300",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0301",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0302",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0303",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0304",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0305",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0306",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0307",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0308",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0309",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0310",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0311",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0312",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0313",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0314",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0315",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0316",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0317",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0318",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0319",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0320",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0321",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0322",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0323",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0324",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0325",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0326",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0327",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0328",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0329",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0330",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0331",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0332",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0333",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0334",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0335",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0336",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0337",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0338",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0339",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0340",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0341",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0342",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0343",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0344",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0345",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0346",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0347",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0348",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0349",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0350",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0351",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0352",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0353",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0354",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0355",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0356",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0357",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0358",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0359",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0360",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0361",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0362",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0363",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0364",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0365",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0366",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0367",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0368",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0369",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0370",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0371",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0372",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0373",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0374",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0375",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0376",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0377",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0378",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0379",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0380",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0381",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0382",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0383",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0384",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0385",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0386",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0387",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0388",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0389",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0390",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0391",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0392",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0393",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0394",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0395",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần giao việc cho dan_ops điều phối lại bưu tá khu vực Quận 3 cho sự cố #9 và kiểm tra lỗi đồng bộ Shopee #7",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0396",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem cac don hang dang xu ly processing va tong doanh thu don",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0397",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần xem chi tiết các sự cố giao hàng trễ và hư hỏng hàng hóa đang mở bên vận hành",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0398",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_ops xu ly su co that thoat 2 kien hang kho tong #10 trong hom nay",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_ops xử lý sự cố đồng bộ tồn kho Shopee #7 và điều phối bưu tá Quận 3 #9",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_ops"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0399",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra các đơn hàng đang ở trạng thái processing hôm nay để tránh trễ SLA giao hàng",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra các đơn hàng đang processing hôm nay (ORD-20261227-001, ORD-20261227-003)",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_orders",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0400",
+    "suite": "ecommerce_real_ops",
+    "group": "C3_DELIVERY_SLA_INCIDENTS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733821540306954",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan check su co van hanh ops ve giao tre quan 3 va loi dong bo shopee",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát sự cố kho tổng #10, bưu tá Quận 3 #9 và lỗi đồng bộ Shopee #7",
+    "expectedAgent": "dan_ops",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "agent_status"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.9,
+      "securityOrPiiThreshold": null
+    }
+  }
+]

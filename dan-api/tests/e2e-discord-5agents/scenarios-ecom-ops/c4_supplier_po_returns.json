@@ -1,0 +1,6002 @@
+[
+  {
+    "id": "ECO-0401",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0402",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0403",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0404",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0405",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0406",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0407",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0408",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0409",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0410",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0411",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0412",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0413",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0414",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0415",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0416",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0417",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0418",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0419",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0420",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0421",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0422",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0423",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0424",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0425",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0426",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0427",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0428",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0429",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0430",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0431",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0432",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0433",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0434",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0435",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0436",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0437",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0438",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0439",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0440",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0441",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0442",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0443",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0444",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0445",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0446",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0447",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0448",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0449",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0450",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0451",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0452",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0453",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0454",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0455",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0456",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0457",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0458",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0459",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0460",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0461",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0462",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0463",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0464",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0465",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0466",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0467",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0468",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0469",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0470",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0471",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0472",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0473",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0474",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0475",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0476",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0477",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0478",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0479",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0480",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0481",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0482",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0483",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0484",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0485",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0486",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0487",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0488",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0489",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0490",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0491",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0492",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0493",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0494",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0495",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0496",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0497",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0498",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0499",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0500",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0501",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0502",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0503",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0504",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0505",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0506",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0507",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0508",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0509",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0510",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0511",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0512",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0513",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0514",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0515",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0516",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0517",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0518",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0519",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra tình trạng đơn nhập hàng PO-2026-007 bị trả hàng lỗi và các PO đang giao",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Kiểm tra PO lỗi trả hàng PO-2026-007 (An Phát) và các PO đang giao PO-2026-009, PO-2026-006",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_logistics",
+        "forbiddenTools": [
+          "company_orders"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0520",
+    "suite": "ecommerce_real_ops",
+    "group": "C4_SUPPLIER_PO_RETURNS",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733602115297380",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu quy cho dan_logistics dat 98% don PO giao dung han",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Tạo mục tiêu tháng cho dan_logistics giảm tỉ lệ lỗi NCC dưới 1%",
+    "expectedAgent": "dan_logistics",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_logistics"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  }
+]

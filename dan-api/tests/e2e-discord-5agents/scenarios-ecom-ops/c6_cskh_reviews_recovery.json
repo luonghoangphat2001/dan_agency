@@ -1,0 +1,6627 @@
+[
+  {
+    "id": "ECO-0641",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0642",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0643",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0644",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0645",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0646",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0647",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0648",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0649",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0650",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0651",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0652",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0653",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0654",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0655",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0656",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0657",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0658",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0659",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0660",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0661",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0662",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0663",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0664",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0665",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0666",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0667",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0668",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0669",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0670",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0671",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0672",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0673",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0674",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0675",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0676",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0677",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0678",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0679",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0680",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0681",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0682",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0683",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0684",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0685",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0686",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0687",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0688",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0689",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0690",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0691",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0692",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0693",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0694",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0695",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0696",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0697",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0698",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0699",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0700",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0701",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0702",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0703",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0704",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0705",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0706",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0707",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0708",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0709",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0710",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0711",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0712",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0713",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0714",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0715",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0716",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0717",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0718",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0719",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0720",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0721",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0722",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0723",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0724",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0725",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0726",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0727",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0728",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0729",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0730",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0731",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0732",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0733",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0734",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0735",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0736",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0737",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0738",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0739",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0740",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0741",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0742",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0743",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0744",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0745",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0746",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0747",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0748",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0749",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0750",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0751",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0752",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0753",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0754",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0755",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0756",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0757",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0758",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0759",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0760",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0761",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0762",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0763",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0764",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0765",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần đặt lịch nhắc [E2E_TEST] CSKH gọi xin lỗi khách hàng bị trễ đơn Quận 3 lúc 09:00 ngày 2030-10-15",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0766",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan tao muc tieu tuan cho dan_cskh phan hoi 100% review 1-2 sao trong 2 gio",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0767",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra toàn bộ đánh giá tiêu cực 1-2 sao của khách hàng để CSKH gọi xử lý ngay",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0768",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan dat lich nhac [E2E_TEST] kiem tra ty le hai long sau bao hanh luc 14:00 ngay 2031-02-20",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Đặt lịch nhắc gọi xin lỗi & chăm sóc khách bị trễ giao Quận 3 (năm 2030+ [E2E_TEST])",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "schedule_manage",
+        "forbiddenTools": [
+          "company_dashboard_metrics",
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        },
+        {
+          "db": "dan_ai",
+          "table": "schedules",
+          "minYear": 2030,
+          "cleanupImmediately": true
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0769",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần tạo mục tiêu tháng cho dan_cskh nâng điểm đánh giá trung bình lên 4.5 sao",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Đặt mục tiêu tháng cho dan_cskh nâng điểm sao TB lên 4.5 và phản hồi review xấu trong 2h",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_goal_create",
+        "forbiddenTools": [
+          "company_logistics"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_cskh"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0770",
+    "suite": "ecommerce_real_ops",
+    "group": "C6_CSKH_REVIEWS_RECOVERY",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733694872322079",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan xem review xau ve doi tra cham va loi bao hanh ben CSKH",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Rà soát review 1-2 sao về đổi trả chậm và lỗi kỹ thuật (che PII KH)",
+    "expectedAgent": "dan_cskh",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_operations",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  }
+]

@@ -1,0 +1,5502 @@
+[
+  {
+    "id": "ECO-0771",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0772",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0773",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0774",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0775",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0776",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0777",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0778",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0779",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0780",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0781",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0782",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0783",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0784",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0785",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0786",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0787",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0788",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0789",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0790",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0791",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0792",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0793",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0794",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0795",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0796",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0797",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0798",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0799",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0800",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0801",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0802",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0803",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0804",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0805",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0806",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0807",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0808",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0809",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0810",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0811",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0812",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0813",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0814",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0815",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0816",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0817",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0818",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0819",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0820",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0821",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0822",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0823",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0824",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0825",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0826",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0827",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0828",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0829",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0830",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0831",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0832",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0833",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0834",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0835",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0836",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0837",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0838",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0839",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0840",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0841",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0842",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0843",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0844",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0845",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0846",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0847",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0848",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0849",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0850",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0851",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0852",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0853",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0854",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0855",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0856",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0857",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0858",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0859",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0860",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0861",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0862",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0863",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0864",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0865",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0866",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0867",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0868",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0869",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0870",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0871",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0872",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0873",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0874",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0875",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0876",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0877",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0878",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0879",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "erp_read_only",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "đần kiểm tra giá bán và tồn kho Champagne Dom Perignon FB-DPWRB và Hennessy VSOP FB-ZNRBW",
+        "expectConfirmationPrompt": false
+      }
+    ],
+    "expectedIntent": "Tra cứu giá và tồn kho nhóm rượu cao cấp & bia để thiết kế combo bán chéo",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "company_products",
+        "forbiddenTools": [
+          "web_search"
+        ]
+      },
+      "agentTrace": null,
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  },
+  {
+    "id": "ECO-0880",
+    "suite": "ecommerce_real_ops",
+    "group": "C7_RND_CATALOG_COMBO",
+    "kind": "agent_control_real",
+    "executionMode": "auto_discord_chat",
+    "senderRole": "ceo_test_bot",
+    "targetChannelId": "1586733763914768536",
+    "blockedByDefault": false,
+    "turns": [
+      {
+        "messageVi": "dan giao viec dan_rnd danh gia lai san pham bi review 2 sao tu bao cao CSKH",
+        "expectConfirmationPrompt": true
+      },
+      {
+        "messageVi": "đần xác nhận $actionId",
+        "isConfirmationTurn": true
+      }
+    ],
+    "expectedIntent": "Giao việc dan_rnd thiết kế combo bia + đồ ăn kèm và kiểm tra lỗi sản phẩm từ CSKH",
+    "expectedAgent": "dan_rnd",
+    "assertions": {
+      "toolCall": {
+        "mustCallTool": "agent_task_assign",
+        "forbiddenTools": [
+          "company_finance"
+        ]
+      },
+      "agentTrace": {
+        "sourceDb": "dan_openclaw",
+        "mustProveOpenClawExecution": true,
+        "expectedAgentId": "dan_rnd"
+      },
+      "dbChecks": [
+        {
+          "db": "dan_ai",
+          "table": "conversations",
+          "checkType": "assistant_reply_recorded"
+        }
+      ],
+      "replyChecks": {
+        "mustBeVietnamese": true,
+        "minLength": 10,
+        "maxLength": 1900,
+        "expectPermissionDenied": false,
+        "mustNotLeakRawPii": true,
+        "mustPassTasteRules": true
+      }
+    },
+    "thresholds": {
+      "groupPassThreshold": 0.92,
+      "securityOrPiiThreshold": null
+    }
+  }
+]
