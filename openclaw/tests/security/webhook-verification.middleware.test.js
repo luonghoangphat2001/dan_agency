@@ -1,6 +1,6 @@
 'use strict';
 
-const SignaturePolicy = require('@policy/permissions/signature.policy');
+const SignaturePolicy = require('@shared/policy/signature.policy');
 const {
   WebhookVerificationMiddleware,
   parseSigningKeys,

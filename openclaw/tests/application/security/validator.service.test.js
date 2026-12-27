@@ -1,6 +1,6 @@
 'use strict';
 
-const EvidenceValidatorPolicy = require('@policy/permissions/evidence-validator.policy');
+const EvidenceValidatorPolicy = require('@modules/approval/policy/evidence-validator.policy');
 
 describe('T081: Source Evidence Validator Service', () => {
   test('validates fresh evidence references', () => {

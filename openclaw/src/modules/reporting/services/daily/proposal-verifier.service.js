@@ -5,8 +5,8 @@
 
 const crypto = require('crypto');
 const ActionValidatorService = require('@modules/workflow/services/action/action-validator.service');
-const RiskEvaluator = require('@policy/permissions/risk-evaluator');
-const InvariantChecker = require('@policy/permissions/invariant-checker');
+const RiskEvaluator = require('@modules/approval/policy/risk-evaluator');
+const InvariantChecker = require('@modules/workflow/policy/invariant-checker');
 const agentRegistry = require('@modules/agent/services/agents/agent-registry');
 const { stableSerialize } = require('@schemas/events/correlation');
 const { PolicyDecision, RiskLevel, WorkflowActionStatus } = require('@shared/enums');

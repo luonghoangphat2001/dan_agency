@@ -1,6 +1,6 @@
 'use strict';
 
-const DecisionJournalPolicy = require('@policy/compliance/decision-journal.policy');
+const DecisionJournalPolicy = require('@modules/ceo/policy/decision-journal.policy');
 
 describe('DecisionJournalPolicy', () => {
   test('stores rationale, redacted inputs, policy and immutable input hash', async () => {

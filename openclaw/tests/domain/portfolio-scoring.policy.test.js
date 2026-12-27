@@ -1,6 +1,6 @@
 'use strict';
 
-const PortfolioScoringPolicy = require('@policy/permissions/portfolio-scoring.policy');
+const PortfolioScoringPolicy = require('@modules/ceo/policy/portfolio-scoring.policy');
 
 describe('PortfolioScoringPolicy', () => {
   test('raises priority for urgency, impact, risk, alignment and free capacity', () => {

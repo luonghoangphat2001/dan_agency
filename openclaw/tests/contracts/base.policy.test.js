@@ -1,6 +1,6 @@
 'use strict';
 
-const BasePolicy = require("@policy/BasePolicy");
+const BasePolicy = require("@shared/interfaces/Policy");
 
 describe("BasePolicy", () => {
   test("instantiates with default options and allows by default", () => {

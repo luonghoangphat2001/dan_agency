@@ -1,7 +1,7 @@
 'use strict';
 
-const MemoryPolicy = require('@policy/permissions/memory-policy');
-const { SCOPE_TTL_MS } = require('@policy/permissions/memory-policy');
+const MemoryPolicy = require('@modules/agent/policy/memory-policy');
+const { SCOPE_TTL_MS } = require('@modules/agent/policy/memory-policy');
 
 describe('MemoryPolicy', () => {
   test('redacts PII and secrets before creating scoped memory', () => {

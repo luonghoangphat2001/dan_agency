@@ -4,7 +4,7 @@
 'use strict';
 
 const crypto = require('crypto');
-const SafetyPolicy = require('@policy/permissions/safety.policy');
+const SafetyPolicy = require('@shared/policy/safety.policy');
 const ResultAggregatorService = require('@modules/workflow/services/action/result-aggregator.service');
 
 /**

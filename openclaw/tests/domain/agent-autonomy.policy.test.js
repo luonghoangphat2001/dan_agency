@@ -1,6 +1,6 @@
 'use strict';
 
-const AgentAutonomyPolicy = require('@policy/permissions/agent-autonomy.policy');
+const AgentAutonomyPolicy = require('@modules/agent/policy/agent-autonomy.policy');
 
 describe('AgentAutonomyPolicy', () => {
   const policy = new AgentAutonomyPolicy();

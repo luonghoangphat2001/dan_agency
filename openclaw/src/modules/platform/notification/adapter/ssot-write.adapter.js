@@ -5,7 +5,7 @@
 
 const actionCatalog = require('@schemas/workflow/action.catalog');
 const ActionValidatorService = require('@modules/workflow/services/action/action-validator.service');
-const RiskEvaluator = require('@policy/permissions/risk-evaluator');
+const RiskEvaluator = require('@modules/approval/policy/risk-evaluator');
 const AppError = require('@utils/errors/app.error');
 const { ApprovalStatus, PolicyDecision } = require('@shared/enums');
 

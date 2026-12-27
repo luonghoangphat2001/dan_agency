@@ -1,6 +1,6 @@
 'use strict';
 
-const EvidenceExportPolicy = require('@policy/compliance/evidence-export.policy');
+const EvidenceExportPolicy = require('@shared/policy/evidence-export.policy');
 
 describe('T088: Compliance Evidence Export Service', () => {
   test('exports audit evidence package', () => {

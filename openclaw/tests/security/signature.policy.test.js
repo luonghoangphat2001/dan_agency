@@ -1,7 +1,7 @@
 'use strict';
 
-const SignaturePolicy = require('@policy/permissions/signature.policy');
-const { SIGNATURE_POLICY } = require('@policy/permissions/signature.policy');
+const SignaturePolicy = require('@shared/policy/signature.policy');
+const { SIGNATURE_POLICY } = require('@shared/policy/signature.policy');
 
 describe('SignaturePolicy', () => {
   const nowSeconds = 1784966400;

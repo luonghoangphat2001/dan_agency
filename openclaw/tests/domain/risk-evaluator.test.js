@@ -1,6 +1,6 @@
 'use strict';
 
-const RiskEvaluator = require('@policy/permissions/risk-evaluator');
+const RiskEvaluator = require('@modules/approval/policy/risk-evaluator');
 
 describe('RiskEvaluator', () => {
   const evaluator = new RiskEvaluator();

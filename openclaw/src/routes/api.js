@@ -8,7 +8,7 @@
 const { Router } = require('express');
 const authMiddleware = require('@middleware/auth.middleware');
 const WebhookVerificationMiddleware = require('@middleware/webhook-verification.middleware');
-const SignaturePolicy = require('@policy/permissions/signature.policy');
+const SignaturePolicy = require('@shared/policy/signature.policy');
 const validateSearch = require('@validations/search.validation');
 const validateFetch = require('@validations/fetch.validation');
 const validateCrawl = require('@validations/crawl.validation');

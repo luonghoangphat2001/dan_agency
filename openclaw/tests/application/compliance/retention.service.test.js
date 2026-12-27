@@ -1,6 +1,6 @@
 'use strict';
 
-const DataRetentionPolicy = require('@policy/compliance/data-retention.policy');
+const DataRetentionPolicy = require('@shared/policy/data-retention.policy');
 
 describe('T085: Data Retention Service', () => {
   test('correctly identifies expired records past TTL', () => {

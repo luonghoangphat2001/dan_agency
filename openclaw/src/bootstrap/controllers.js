@@ -31,7 +31,7 @@ const CommandDispatcherService = require('@modules/ceo/services/command/command-
 const ExceptionInboxService = require('@modules/ceo/services/exception/exception-inbox.service');
 const ReadModelService = require('@modules/reporting/services/dashboard/read-model.service');
 const SsotClient = require('@modules/platform/notification/adapter/ssot.client');
-const DecisionJournalPolicy = require('@policy/compliance/decision-journal.policy');
+const DecisionJournalPolicy = require('@modules/ceo/policy/decision-journal.policy');
 const agentRegistry = require('@modules/agent/services/agents/agent-registry');
 
 // Controllers

@@ -4,7 +4,7 @@
 'use strict';
 
 const agentRegistry = require('@modules/agent/services/agents/agent-registry');
-const { LEVELS } = require('@policy/permissions/agent-autonomy.policy');
+const { LEVELS } = require('@modules/agent/policy/agent-autonomy.policy');
 const AppError = require('@utils/errors/app.error');
 
 /**

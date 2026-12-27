@@ -1,6 +1,6 @@
 'use strict';
 
-const LoadTestPolicy = require('@policy/permissions/load-test.policy');
+const LoadTestPolicy = require('@shared/policy/load-test.policy');
 
 describe('T117: Performance/Load/Soak Test Service', () => {
   test('verifies SLO compliance under load', () => {

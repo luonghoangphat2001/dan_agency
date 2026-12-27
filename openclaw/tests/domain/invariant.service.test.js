@@ -1,6 +1,6 @@
 'use strict';
 
-const BusinessInvariantPolicy = require('@policy/permissions/business-invariant.policy');
+const BusinessInvariantPolicy = require('@modules/workflow/policy/business-invariant.policy');
 
 describe('T083: Deterministic Business Invariant Suite', () => {
   test('verifies refund amount positive invariant', () => {
