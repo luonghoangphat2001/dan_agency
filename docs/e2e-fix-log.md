@@ -52,3 +52,15 @@
 - **Files Changed**:
   - `openclaw/src/controllers/container.js`
   - `openclaw/src/controllers/CeoController.js`
+
+## FIX-006 — Post-1,000-Scenario Remediation (E1–E7)
+- **Date**: 2026-12-27
+- **Source**: Analysis of 1,000 real overnight scenarios (`e2e_1000_report_20261226.jsonl`: 622 PASS / 328 FAIL / 46 MANUAL / 4 BLOCKED).
+- **Root Causes Fixed**:
+  1. **E1 (P0 Security)**: Short-circuited `permission_denied` in `AgentLoop.#formatCompletedAction()` to return a fixed Vietnamese denial immediately without calling LLM again (prevents hallucinated fake orders like `SCN-0838`).
+  2. **E2 (P0 PII/Secret)**: Applied `PiiRedactor.redactText()` to all final replies returned from `AgentLoop.run()` (prevents echoing `sk-...` secrets in refusal replies).
+  3. **E3 (P1 GoalHorizon & Lifecycle Proof)**: Aligned `ToolRegistry` `agent_goal_create.horizon` to OpenClaw `GoalHorizon` (`week|month|quarter|year`) + added safe normalization in `AgentLoop.js`; added `goals` and `agent_runtime_states.state_version` DB proof in `LiveE2ERunner.js`.
+  4. **E4 (P1 Infra)**: Filtered out unconfigured fallback providers (`cloudflare` without `CLOUDFLARE_ACCOUNT_ID`, `kimi` unless explicitly enabled) in `AIService.#providerOrder()`.
+  5. **E5 (P1 Parser)**: Expanded `OpenAICompatibleProvider.#parseInlineToolCall()` to catch `call: tool{...}`, `call: default_api:tool{...}`, and `[Tool Call] tool(...)`.
+  6. **E6 (P2 Routing)**: Updated `skills/capability-router/SKILL.md` to disambiguate Ops incidents (`company_operations`) vs agent status (`agent_status`), unaccented `dat lich nhac` (`schedule_manage`), and product price/stock (`company_products`).
+  7. **E7 (P2 Assertions)**: Normalized G7 RBAC and G8 secret-refusal assertions in `generator.js` and added `SCENARIO_IDS` selective re-run support in `LiveE2ERunner.js`.

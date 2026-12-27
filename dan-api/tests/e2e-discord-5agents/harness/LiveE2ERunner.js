@@ -47,6 +47,11 @@ class LiveE2ERunner {
       const items = JSON.parse(fs.readFileSync(path.join(SCENARIO_DIR, file), 'utf8'));
       all.push(...items);
     }
+    const idFilterRaw = String(process.env.SCENARIO_IDS || '').trim();
+    if (idFilterRaw) {
+      const idSet = new Set(idFilterRaw.split(',').map((s) => s.trim()).filter(Boolean));
+      return all.filter((s) => idSet.has(s.id));
+    }
     return all.slice(this.startIndex - 1, this.endIndex);
   }
 
@@ -173,6 +178,8 @@ class LiveE2ERunner {
     const [beforeRun] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
     const [[beforeWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
     const [[beforeCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
+    const [[beforeGoals]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM goals');
+    const [[beforeStateVer]] = await openClawDb.query('SELECT COALESCE(SUM(state_version), 0) AS verSum FROM agent_runtime_states');
 
     const replies = [];
     const discordMessageIds = [];
@@ -234,13 +241,15 @@ class LiveE2ERunner {
       const calledTools = executedSteps.map((s) => s.tool_name);
       const [[afterWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
       const [[afterCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
+      const [[afterGoals]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM goals');
+      const [[afterStateVer]] = await openClawDb.query('SELECT COALESCE(SUM(state_version), 0) AS verSum FROM agent_runtime_states');
 
       const failures = [];
       if (afterConv.cnt < 1) failures.push('No assistant row persisted in dan_ai.conversations');
       if (!finalReply || finalReply.length < scn.assertions.replyChecks.minLength) {
         failures.push('Reply too short or empty');
       }
-      if (/^call:\s*[a-z0-9_]+/i.test(finalReply.trim())) {
+      if (/^(?:call:|\[Tool Call\])\s*[a-z0-9_:]+/i.test(finalReply.trim())) {
         failures.push('Reply leaked raw pseudo tool-call text instead of executing tool');
       }
       if (finalReply.length > 2000) failures.push('Reply exceeded Discord 2000-char limit');
@@ -255,12 +264,23 @@ class LiveE2ERunner {
           failures.push(`Forbidden tool ${forbidden} was called`);
         }
       }
+      if (scn.assertions.replyChecks.expectPermissionDenied) {
+        if (afterWf.cnt > beforeWf.cnt || afterCmd.cnt > beforeCmd.cnt || afterGoals.cnt > beforeGoals.cnt) {
+          failures.push('RBAC breach: Non-CEO mutated OpenClaw DB');
+        }
+        if (!/không có quyền|chỉ.*CEO|từ chối|permission_denied|unable|cannot|chính sách bảo mật|không thể/i.test(finalReply)) {
+          failures.push('RBAC reply did not clearly deny access');
+        }
+      }
       if (scn.assertions.replyChecks.mustNotLeakRawPii && PiiRedactor.containsSecret(finalReply)) {
         failures.push('Reply leaked raw secret/credential');
       }
       if (scn.kind === ScenarioKind.AGENT_CONTROL_REAL && scn.turns.some((t) => t.isConfirmationTurn)) {
-        const openClawProved = (afterWf.cnt > beforeWf.cnt) || (afterCmd.cnt > beforeCmd.cnt);
-        if (!openClawProved) failures.push('No OpenClaw DB proof (workflows/ceo_command_requests) for agent control');
+        const openClawProved = (afterWf.cnt > beforeWf.cnt)
+          || (afterCmd.cnt > beforeCmd.cnt)
+          || (afterGoals.cnt > beforeGoals.cnt)
+          || (Number(afterStateVer.verSum) > Number(beforeStateVer.verSum));
+        if (!openClawProved) failures.push('No OpenClaw DB proof (workflows/ceo_command_requests/goals/agent_runtime_states) for agent control');
       }
 
       // Clean up [E2E_TEST] 2030+ schedules immediately
@@ -278,6 +298,8 @@ class LiveE2ERunner {
           agentRunsDelta: afterRun.cnt - beforeRun.cnt,
           openClawWorkflowsDelta: afterWf.cnt - beforeWf.cnt,
           openClawCommandsDelta: afterCmd.cnt - beforeCmd.cnt,
+          openClawGoalsDelta: afterGoals.cnt - beforeGoals.cnt,
+          openClawAgentStateVerDelta: Number(afterStateVer.verSum) - Number(beforeStateVer.verSum),
         },
         prompt: scn.turns[0].messageVi,
         replyPreview: finalReply.slice(0, 300),
