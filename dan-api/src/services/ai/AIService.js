@@ -5,6 +5,7 @@ const AgentLoop         = require('@services/ai/AgentLoop');
 const InsightRepository = require('@models/InsightRepository');
 const Database          = require('@models/Database');
 const SkillService      = require('@services/agent/skills/SkillService');
+const AgentBriefService = require('@services/agent/briefs/AgentBriefService');
 const localization      = require('@lang');
 const {
   getProviderMeta,
@@ -156,6 +157,7 @@ class AIService {
     platform = null,
     openClawService,
     schedulerService = null,
+    boundAgent = null,
   }) {
     await this.#configRepo.refreshIfNeeded();
 
@@ -176,6 +178,12 @@ class AIService {
     const orchestrationSkill = this.#skillService.getSkill('openclaw-orchestration');
     if (orchestrationSkill?.content) {
       enhancedSystemPrompt += '\n\n' + orchestrationSkill.content;
+    }
+    if (boundAgent?.agentId) {
+      const briefBlock = new AgentBriefService().formatForPrompt(boundAgent.agentId);
+      if (briefBlock) {
+        enhancedSystemPrompt += '\n\n' + briefBlock;
+      }
     }
     let iRepo = this.#insightRepo;
     try {
@@ -198,6 +206,8 @@ class AIService {
       parentChannelId,
       messageId,
       username,
+      boundAgentId: boundAgent?.agentId || null,
+      forcedAllowedToolNames: Array.isArray(boundAgent?.allowedTools) ? [...boundAgent.allowedTools] : null,
       authorizedOperator: this.#isAuthorizedOperator(userId, platform, { channelId, parentChannelId }),
     };
     let usedProvider = activeModel;

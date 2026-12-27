@@ -19,6 +19,7 @@ const MessageRole = require('./message-role.enum');
 const ErrorCode = require('./error-code.enum');
 const PiiToken = require('./pii-token.enum');
 const MemoryCategory = require('./memory-category.enum');
+const AgentChannelConfig = require('./agent-channel-config.enum');
 
 module.exports = {
   AiProvider,
@@ -40,4 +41,5 @@ module.exports = {
   ErrorCode,
   PiiToken,
   MemoryCategory,
+  AgentChannelConfig,
 };

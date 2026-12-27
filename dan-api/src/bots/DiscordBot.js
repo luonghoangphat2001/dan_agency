@@ -6,6 +6,9 @@ const TaskService = require('@services/scheduler/TaskService');
 const TimeUtils = require('@utils/TimeUtils');
 const ApprovalCommandService = require('@services/openclaw/ApprovalCommandService');
 const CeoCommandService = require('@services/openclaw/CeoCommandService');
+const AgentChannelRouter = require('@services/agent/routing/AgentChannelRouter');
+const AgentDailyReportService = require('@services/agent/reporting/AgentDailyReportService');
+const Database = require('@models/Database');
 const localization = require('@lang');
 
 /**
@@ -36,6 +39,9 @@ class DiscordBot extends BaseBot {
 
   #approvalCommandService = null;
   #ceoCommandService = null;
+  #agentChannelRouter = null;
+  #agentDailyReportService = null;
+  #dailyReportTimer = null;
 
   /**
    * @param {import('../services/AIService')} aiService
@@ -71,6 +77,15 @@ class DiscordBot extends BaseBot {
         channelId: process.env.CEO_DISCORD_CHANNEL_ID || '',
       })
       : null;
+    this.#agentChannelRouter = new AgentChannelRouter({ configRepo });
+    this.#agentDailyReportService = openClawService
+      ? new AgentDailyReportService({
+        db: configRepo?._db || null,
+        openClawService,
+        channelRouter: this.#agentChannelRouter,
+        configRepo,
+      })
+      : null;
 
     this.#client = new Client({
       intents: [
@@ -96,6 +111,7 @@ class DiscordBot extends BaseBot {
   #registerHandlers() {
     this.#client.on('clientReady', () => {
       console.log(`[Discord] Bot online: ${this.#client.user.tag} (${this.#client.user.id})`);
+      this.#startAgentDailyReportLoop();
     });
     this.#client.on('interactionCreate', (i) => this.#handleInteraction(i));
     this.#client.on('messageCreate', (msg) => this.#handleMessage(msg));
@@ -385,20 +401,36 @@ class DiscordBot extends BaseBot {
     return channelId === testChannelId || parentId === testChannelId;
   }
 
-  /** Handle plain messages that mention "đần" */
+  /** Handle plain messages that mention "đần" OR arrive in one of the 5 dedicated agent channels */
   async #handleMessage(msg) {
     if (!DiscordBot.isAllowedMessage(msg, this.#client.user?.id)) return;
-    if (!/đần/i.test(msg.content)) return;
 
-    console.log(`[Discord] Message | user=${msg.author.username}(${msg.author.id}) channel=${msg.channelId} text="${msg.content.slice(0, 100)}"`);
+    const boundAgent = this.#agentChannelRouter?.resolve(msg.channelId, msg.channel?.parentId) || null;
+    const requirePrefix = !boundAgent || this.#agentChannelRouter.requiresPrefixInAgentChannel();
+    if (requirePrefix && !/đần/i.test(msg.content)) return;
+
+    console.log(`[Discord] Message | user=${msg.author.username}(${msg.author.id}) channel=${msg.channelId} agent=${boundAgent?.agentId || 'orchestrator'} text="${msg.content.slice(0, 100)}"`);
+
+    // On-demand daily report trigger inside a dedicated agent channel
+    if (boundAgent && this.#agentDailyReportService && /^(?:đần\s+)?(?:báo cáo ngày|bao cao ngay)\b/i.test(msg.content.trim())) {
+      try {
+        const report = await this.#agentDailyReportService.buildReportForAgent(boundAgent.agentId);
+        await msg.reply(this.#truncate(report));
+      } catch (err) {
+        await msg.reply(`❌ Lỗi tạo báo cáo ${boundAgent.displayName}: ${err.message}`);
+      }
+      return;
+    }
 
     const openClawEnabled = this.#configRepo?.get('openclaw_enabled') === 'true';
-    const result = await this._handleDanCommand(msg.content, (s) => msg.reply(s));
-    if (result.handled) return;
+    const result = /đần/i.test(msg.content)
+      ? await this._handleDanCommand(msg.content, (s) => msg.reply(s))
+      : { handled: false, prompt: msg.content.trim() };
+    if (result.handled || !result.prompt) return;
 
     // When OpenClaw is enabled, route all regular queries through agent loop
     if (openClawEnabled && this.#openClawService) {
-      return this.#replyAgentChat(msg, result.prompt);
+      return this.#replyAgentChat(msg, result.prompt, boundAgent);
     }
 
     msg.channel.sendTyping();
@@ -428,7 +460,7 @@ class DiscordBot extends BaseBot {
    * @param {import('discord.js').Message} msg
    * @param {string} prompt
    */
-  async #replyAgentChat(msg, prompt) {
+  async #replyAgentChat(msg, prompt, boundAgent = null) {
     await this._replyWithThinking({
       createThinking: () => {
         msg.channel.sendTyping().catch(() => { });
@@ -451,13 +483,50 @@ class DiscordBot extends BaseBot {
           platform: this._platform,
           openClawService: this.#openClawService,
           schedulerService: this.#schedulerService,
+          boundAgent,
         });
-        console.log(`[Discord] agentChat done | ${Date.now() - t0}ms`);
-        return text;
+        console.log(`[Discord] agentChat done | agent=${boundAgent?.agentId || 'orchestrator'} ${Date.now() - t0}ms`);
+        return boundAgent ? `${boundAgent.badge}\n${text}` : text;
       },
       reply: (text) => msg.reply(this.#truncate(text)),
       errorReply: () => localization.t('bots.discord.reply_error'),
     });
+  }
+
+  #startAgentDailyReportLoop() {
+    if (!this.#agentDailyReportService || this.#dailyReportTimer) return;
+    this.#dailyReportTimer = setInterval(async () => {
+      try {
+        await this.#configRepo?.refreshIfNeeded();
+        const targetTime = String(this.#configRepo?.get('agent_daily_report_time') || process.env.AGENT_DAILY_REPORT_TIME || '08:30').trim();
+        const tz = String(this.#configRepo?.get('schedule_timezone') || 'Asia/Ho_Chi_Minh');
+        const nowParts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: tz,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(nowParts.map((p) => [p.type, p.value]));
+        const hhmm = `${map.hour}:${map.minute}`;
+        const reportDate = `${map.year}-${map.month}-${map.day}`;
+        if (hhmm !== targetTime) return;
+
+        await this.#agentDailyReportService.dispatchAllConfigured({
+          reportDate,
+          sendToChannel: async (channelId, text) => {
+            const ch = await this.#client.channels.fetch(channelId);
+            const sent = await ch.send(this.#truncate(text));
+            return sent?.id || null;
+          },
+        });
+      } catch (err) {
+        console.error('[Discord] Agent daily report tick error:', err.message);
+      }
+    }, 60_000);
+    if (typeof this.#dailyReportTimer.unref === 'function') this.#dailyReportTimer.unref();
   }
 
   /**

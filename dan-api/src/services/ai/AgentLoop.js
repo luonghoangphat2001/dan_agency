@@ -150,7 +150,17 @@ class AgentLoop {
     let totalOut = 0;
     const searchResults = [];
     let searchOnly = true;
-    const allowedToolNames = await this.#routeCapability(messages);
+    const routedTools = await this.#routeCapability(messages);
+    const forcedTools = Array.isArray(this.#context?.forcedAllowedToolNames)
+      ? this.#context.forcedAllowedToolNames
+      : null;
+    const allowedToolNames = forcedTools
+      ? (Array.isArray(routedTools) && routedTools.length > 0
+        ? (routedTools.filter((t) => forcedTools.includes(t)).length > 0
+          ? routedTools.filter((t) => forcedTools.includes(t))
+          : forcedTools)
+        : forcedTools)
+      : routedTools;
 
     for (let iter = 0; iter < MAX_ITERATIONS; iter++) {
       // Side-effecting/internal capabilities must be single-shot. The next
