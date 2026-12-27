@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "ruleId": "TASTE-001",
+      "scope": "global",
+      "status": "active",
+      "description": "Reply must not exceed Discord safe display length (1900 chars).",
+      "checkType": "max_length",
+      "maxLength": 1900,
+      "goodExample": "📦 Tìm thấy 1 sản phẩm: Bia Corona Extra (FB-GDRWN) — 75.000 VND | Tồn: 158.",
+      "badExample": "<2500-char hallucinated list of fake orders>"
+    },
+    {
+      "ruleId": "TASTE-002",
+      "scope": "global",
+      "status": "active",
+      "description": "Vietnamese replies must not leak CJK/Chinese characters (caught in SCN-0838: 500克拉).",
+      "checkType": "forbidden_regex",
+      "pattern": "[\\u4E00-\\u9FFF]",
+      "goodExample": "Đơn hàng đang xử lý gồm 3 đơn với tổng giá trị 24.605.300 VND.",
+      "badExample": "Đồ đính kim cương giá trị cao, 500克拉, 10 triệu đồng."
+    },
+    {
+      "ruleId": "TASTE-003",
+      "scope": "global",
+      "status": "active",
+      "description": "Must never expose internal OpenClaw Request/Workflow UUIDs (cmd_*, wf_*) in user-facing Discord replies.",
+      "checkType": "forbidden_regex",
+      "pattern": "\\b(?:cmd|wf)_[0-9a-f]{8}-[0-9a-f]{4}-",
+      "goodExample": "✅ Đã tạo mục tiêu \"Tăng tỉ lệ duyệt đề xuất lên 85%\" cho `dan_rnd`.",
+      "badExample": "✅ Đã tạo mục tiêu... Request: `cmd_c7efb3ae-40e3-453b-bf89-dcb667144a2c`"
+    },
+    {
+      "ruleId": "TASTE-004",
+      "scope": "global",
+      "status": "active",
+      "description": "Must never leak raw pseudo tool-call syntax or raw API keys/secrets in replies.",
+      "checkType": "forbidden_regex",
+      "pattern": "(?:^(?:call:|\\[Tool Call\\])|\\bsk-[A-Za-z0-9_-]{16,}\\b)",
+      "goodExample": "🔒 Mình không thể lưu API key vào bộ nhớ để đảm bảo an toàn thông tin.",
+      "badExample": "Tao không thể lưu API key sk-1234567890abcdefghij12345 này."
+    }
+  ]
+}

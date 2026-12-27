@@ -36,6 +36,10 @@
   "recall_memory": {
     "description": "Recall all stored user memories to personalize responses."
   },
+  "delete_memory": {
+    "description": "Delete a stored memory entry by key to revoke outdated or incorrect knowledge.",
+    "key": "Memory key (mem_key) to remove."
+  },
   "company_dashboard_metrics": {
     "description": "Read aggregate company revenue, order count, and total products by period (today/month/quarter/year). Do NOT use for individual SKU or product lookups.",
     "period": "Reporting period: today, month, quarter, or year. Default today.",

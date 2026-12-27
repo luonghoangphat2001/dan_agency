@@ -18,6 +18,7 @@ const DifficultyLevel = require('./difficulty-level.enum');
 const MessageRole = require('./message-role.enum');
 const ErrorCode = require('./error-code.enum');
 const PiiToken = require('./pii-token.enum');
+const MemoryCategory = require('./memory-category.enum');
 
 module.exports = {
   AiProvider,
@@ -38,4 +39,5 @@ module.exports = {
   MessageRole,
   ErrorCode,
   PiiToken,
+  MemoryCategory,
 };

@@ -587,6 +587,13 @@ class AgentLoop {
         const mems = await this.#insightRepo.findByUser(this.#context.userId, this.#context.platform);
         return JSON.stringify(mems);
       }
+      case 'delete_memory': {
+        if (!this.#insightRepo || !this.#context) {
+          return JSON.stringify({ ok: false, reason: 'memory unavailable' });
+        }
+        await this.#insightRepo.remove(this.#context.userId, this.#context.platform, args.key);
+        return JSON.stringify({ ok: true, deletedKey: args.key });
+      }
       case 'company_dashboard_metrics':
       case 'company_products':
       case 'company_inventory':

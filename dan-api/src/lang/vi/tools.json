@@ -36,6 +36,10 @@
   "recall_memory": {
     "description": "Xem lại tất cả thông tin đã lưu về user. Gọi khi cần biết sở thích hoặc lĩnh vực nghiên cứu của user để cá nhân hóa câu trả lời."
   },
+  "delete_memory": {
+    "description": "Xóa một mục kiến thức hoặc ghi chú sai đã lưu trong bộ nhớ theo key.",
+    "key": "Tên nhãn (mem_key) của mục bộ nhớ cần xóa."
+  },
   "company_dashboard_metrics": {
     "description": "Đọc chỉ số tổng quan doanh thu, số đơn hàng, tổng số sản phẩm theo kỳ (today/month/quarter/year). Chỉ dùng khi hỏi báo cáo tổng quan doanh thu/đơn hàng, KHÔNG dùng để tra cứu từng sản phẩm hay SKU cụ thể.",
     "period": "Kỳ báo cáo: today, month, quarter, hoặc year. Mặc định today.",

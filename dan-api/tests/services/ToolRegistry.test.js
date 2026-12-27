@@ -9,6 +9,7 @@ const EXPECTED_NAMES = [
   'browser_automate',
   'save_memory',
   'recall_memory',
+  'delete_memory',
   'company_dashboard_metrics',
   'company_products',
   'company_inventory',

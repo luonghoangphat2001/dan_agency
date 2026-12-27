@@ -32,7 +32,7 @@
     "mutating": false
   },
   "memory": {
-    "tools": ["save_memory", "recall_memory"],
+    "tools": ["save_memory", "recall_memory", "delete_memory"],
     "mutating": false
   },
   "none": {

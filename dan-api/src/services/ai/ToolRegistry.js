@@ -70,6 +70,13 @@ class ToolRegistry {
         properties: {},
         required: [],
       },
+      delete_memory: {
+        description: localization.t('tools.delete_memory.description'),
+        properties: {
+          key: { type: 'string', description: localization.t('tools.delete_memory.key') },
+        },
+        required: ['key'],
+      },
       company_dashboard_metrics: {
         description: localization.t('tools.company_dashboard_metrics.description'),
         properties: {
