@@ -115,7 +115,7 @@ class LiveE2ERunner {
       Number(process.env.OPENCLAW_TIMEOUT_MS || 30000)
     );
     const schedulerService = new SchedulerService(db);
-    const agentChannelRouter = new AgentChannelRouter(configRepo);
+    const agentChannelRouter = new AgentChannelRouter({ configRepo });
 
     const openClawDb = await mysql.createConnection({
       host: process.env.OPENCLAW_DB_HOST || process.env.DB_HOST || 'db',
@@ -170,7 +170,7 @@ class LiveE2ERunner {
   async executeScenario(scn, { db, openClawDb, aiService, openClawService, schedulerService, agentChannelRouter }) {
     const t0 = Date.now();
     const targetChannelId = scn.targetChannelId || this.discordChannelId;
-    const boundAgent = agentChannelRouter ? agentChannelRouter.resolveAgent(targetChannelId, null) : null;
+    const boundAgent = agentChannelRouter ? agentChannelRouter.resolve(targetChannelId, null) : null;
     const isolatedChannelId = `${targetChannelId}_scn_${scn.id}`;
     const userId = scn.senderRole === 'non_ceo_test_bot' ? this.nonCeoUserId : this.ceoUserId;
     const username = scn.senderRole === 'non_ceo_test_bot' ? 'NonCeoUser' : 'CEO';

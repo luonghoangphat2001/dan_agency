@@ -20,6 +20,8 @@ const ErrorCode = require('./error-code.enum');
 const PiiToken = require('./pii-token.enum');
 const MemoryCategory = require('./memory-category.enum');
 const AgentChannelConfig = require('./agent-channel-config.enum');
+const AiToolName = require('./ai-tool-name.enum');
+const GoalHorizon = require('./goal-horizon.enum');
 
 module.exports = {
   AiProvider,
@@ -42,4 +44,6 @@ module.exports = {
   PiiToken,
   MemoryCategory,
   AgentChannelConfig,
+  AiToolName,
+  GoalHorizon,
 };
