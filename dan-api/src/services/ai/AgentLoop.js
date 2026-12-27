@@ -795,6 +795,14 @@ class AgentLoop {
       if (!target) {
         return { ok: false, replyText: `❌ Không tìm thấy agent \`${args.agentId}\` trên OpenClaw.` };
       }
+      if (String(target.lifecycleStatus || '').toUpperCase() === String(args.toState || '').toUpperCase()) {
+        return {
+          ok: true,
+          alreadyInState: true,
+          data: target,
+          replyText: `✅ Agent \`${args.agentId}\` hiện đã ở trạng thái **${args.toState}**.`,
+        };
+      }
       const res = await this.#openClaw.controlDashboardAgent(args.agentId, {
         toState: args.toState,
         expectedVersion: target.stateVersion,

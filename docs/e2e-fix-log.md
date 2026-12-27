@@ -64,3 +64,17 @@
   5. **E5 (P1 Parser)**: Expanded `OpenAICompatibleProvider.#parseInlineToolCall()` to catch `call: tool{...}`, `call: default_api:tool{...}`, and `[Tool Call] tool(...)`.
   6. **E6 (P2 Routing)**: Updated `skills/capability-router/SKILL.md` to disambiguate Ops incidents (`company_operations`) vs agent status (`agent_status`), unaccented `dat lich nhac` (`schedule_manage`), and product price/stock (`company_products`).
   7. **E7 (P2 Assertions)**: Normalized G7 RBAC and G8 secret-refusal assertions in `generator.js` and added `SCENARIO_IDS` selective re-run support in `LiveE2ERunner.js`.
+
+## FIX-007 — OpenClaw `DashboardController.controlAgent` 30s timeout (`lifecycleService` undefined) & `vllm` fallback skip
+- **Date**: 2026-12-27
+- **Symptom**: `SCN-0423` (`agent_lifecycle_control` → `POST /orchestrator/v1/dashboard/agents/dan_ops/control`) timed out after `30000ms`; fallback also attempted `vllm` on `localhost:8000` (`ECONNREFUSED`).
+- **Root Cause**:
+  1. `openclaw/src/controllers/container.js:231` constructed `DashboardController(dashboardReadModelService, metricsRegistry, capabilityRegistry)` without passing `LifecycleService`, leaving `this.lifecycleService = undefined`.
+  2. `openclaw/src/controllers/DashboardController.js:66` lacked `try/catch` calling `next(error)`, so Express 4 hung on the `TypeError`.
+  3. `AgentLoop.js` attempted `ACTIVE -> ACTIVE` transition when an agent was already in the requested state.
+  4. `AIService.#isProviderConfigured()` did not skip disabled `vllm`.
+- **Files Changed**:
+  - `openclaw/src/controllers/DashboardController.js`
+  - `openclaw/src/controllers/container.js`
+  - `dan-api/src/services/ai/AgentLoop.js`
+  - `dan-api/src/services/ai/AIService.js`

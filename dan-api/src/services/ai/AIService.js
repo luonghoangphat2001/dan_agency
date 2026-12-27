@@ -367,6 +367,9 @@ class AIService {
     if (providerKey === 'kimi') {
       return Boolean(String(process.env.KIMI_API_KEY || '').trim() && String(process.env.KIMI_ENABLED || 'false').toLowerCase() === 'true');
     }
+    if (providerKey === 'vllm') {
+      return Boolean(String(process.env.VLLM_ENABLED || 'false').toLowerCase() === 'true');
+    }
     return true;
   }
 
