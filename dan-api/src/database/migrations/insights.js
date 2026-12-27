@@ -2,7 +2,7 @@
 
 /**
  * Initialize the insights database tables.
- * @param {import('@models/Database')} db
+ * @param {import('@shared/database/Database')} db
  * @param {{ addColumnIfMissing: Function, widenColumnIfNeeded: Function }} helpers
  */
 module.exports = async function initializeInsights(db, helpers) {

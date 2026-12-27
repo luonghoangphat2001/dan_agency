@@ -5,9 +5,9 @@ const { rootDir, initEnv } = require('@database/resolveRoot');
 initEnv();
 
 const createRepositories = require('@bootstrap/repositories');
-const AIFactory = require('@services/ai/AIFactory');
-const AIService = require('@services/ai/AIService');
-const LearningService = require('@services/learning/LearningService');
+const AIFactory = require('@modules/ai/providers/AIFactory');
+const AIService = require('@modules/ai/services/AIService');
+const LearningService = require('@modules/learning/services/LearningService');
 
 const CREATED_BY = 'seed-english-reading-writing-200';
 const LEVELS = [

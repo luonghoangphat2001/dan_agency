@@ -5,8 +5,8 @@ const { rootDir, initEnv } = require('@database/resolveRoot');
 initEnv();
 
 const createRepositories = require('@bootstrap/repositories');
-const AIFactory = require('@services/ai/AIFactory');
-const { parseJson } = require('@services/learning/ContentNormalizer');
+const AIFactory = require('@modules/ai/providers/AIFactory');
+const { parseJson } = require('@modules/learning/services/ContentNormalizer');
 
 const TOPICS = [
   [21, 'Government & Politics'],

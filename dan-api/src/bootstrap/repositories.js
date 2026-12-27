@@ -1,19 +1,19 @@
 'use strict';
 
-const Database = require('@models/Database');
-const ConfigRepository = require('@models/ConfigRepository');
-const ConversationRepository = require('@models/ConversationRepository');
-const UserRepository = require('@models/UserRepository');
-const OpenClawRepository = require('@models/OpenClawRepository');
-const ScheduleRepository = require('@models/ScheduleRepository');
-const LearningRepository = require('@models/LearningRepository');
-const VocabularyRepository = require('@models/VocabularyRepository');
-const QuizRepository = require('@models/QuizRepository');
-const TechRepository = require('@models/TechRepository');
-const DiscordNotificationRepository = require('@models/DiscordNotificationRepository');
-const TaskRepository = require('@models/TaskRepository');
-const InsightRepository = require('@models/InsightRepository');
-const AgentStateRepository = require('@models/AgentStateRepository');
+const Database = require('@shared/database/Database');
+const ConfigRepository = require('@modules/system/repositories/ConfigRepository');
+const ConversationRepository = require('@modules/ai/repositories/ConversationRepository');
+const UserRepository = require('@modules/auth/repositories/UserRepository');
+const OpenClawRepository = require('@modules/openclaw/repositories/OpenClawRepository');
+const ScheduleRepository = require('@modules/scheduler/repositories/ScheduleRepository');
+const LearningRepository = require('@modules/learning/repositories/LearningRepository');
+const VocabularyRepository = require('@modules/learning/repositories/VocabularyRepository');
+const QuizRepository = require('@modules/learning/repositories/QuizRepository');
+const TechRepository = require('@modules/learning/repositories/TechRepository');
+const DiscordNotificationRepository = require('@modules/notification/repositories/DiscordNotificationRepository');
+const TaskRepository = require('@modules/scheduler/repositories/TaskRepository');
+const InsightRepository = require('@modules/ai/repositories/InsightRepository');
+const AgentStateRepository = require('@modules/agent/repositories/AgentStateRepository');
 
 async function createRepositories() {
   const db = Database.getInstance();

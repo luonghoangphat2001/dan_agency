@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const TasteRuleChecker = require('@services/agent/quality/TasteRuleChecker');
+const TasteRuleChecker = require('@modules/agent/quality/TasteRuleChecker');
 
 /**
  * Layer 5 Golden Evaluation Gate ($0 rule + DB/trace + TasteRuleChecker verifier).

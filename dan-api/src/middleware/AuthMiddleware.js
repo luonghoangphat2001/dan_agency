@@ -1,8 +1,8 @@
 'use strict';
 
-const TokenService = require('@services/auth/TokenService');
+const TokenService = require('@modules/auth/services/TokenService');
 const ApiResponse = require('@utils/ApiResponse');
-const UserRole = require('@enums/user-role.enum');
+const UserRole = require('@modules/auth/enums/user-role.enum');
 
 /**
  * Authentication and authorization middleware for Dan AI API.

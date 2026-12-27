@@ -1,6 +1,6 @@
 'use strict';
 
-const PiiToken = require('@enums/pii-token.enum');
+const PiiToken = require('@shared/enums/pii-token.enum');
 
 const SECRET_PATTERNS = Object.freeze([
   /\bsk-[A-Za-z0-9_-]{16,}\b/g,

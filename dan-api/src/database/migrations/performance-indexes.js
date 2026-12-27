@@ -2,7 +2,7 @@
 
 /**
  * Migration adding high-impact performance composite indexes for Dan API.
- * @param {import('@models/Database')} db
+ * @param {import('@shared/database/Database')} db
  * @param {{ addIndexIfMissing: Function, widenColumnIfNeeded: Function }} helpers
  */
 module.exports = async function initializePerformanceIndexes(db, helpers) {

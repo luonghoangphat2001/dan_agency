@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const buildControllers = require('@controllers/container');
+const buildControllers = require('@bootstrap/controllers');
 const configureExpress = require('@bootstrap/express');
 
 /**

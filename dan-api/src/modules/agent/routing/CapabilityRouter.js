@@ -1,0 +1,144 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const AiResponseFormat = require('@modules/ai/enums/ai-response-format.enum');
+const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
+
+const DEFAULT_ROUTING_PROMPT =
+  'Classify this request as JSON only. Choose exactly one capability: '
+  + 'schedule_manage for reminders/calendar/meetings/events/tasks; '
+  + 'company_erp for internal company Dashboard/business data/orders/revenue/products/SKU/inventory/stock/HRM/payroll/contracts/finance/proposals/logistics/purchase orders/CSKH/incidents/reviews; '
+  + 'agent_control for checking status/pausing/resuming/assigning tasks/creating goals/controlling workflows of the 5 Dan agents (dan_rnd, dan_logistics, dan_cfo, dan_ops, dan_cskh); '
+  + 'web_search for current public web research, search, weather, real-time facts, news, price, public information; '
+  + 'memory for explicit save/recall requests; none for ordinary conversation. '
+  + 'Schema: {"capability":"schedule_manage|company_erp|agent_control|web_search|memory|none"}.';
+
+const DEFAULT_CAPABILITIES = Object.freeze({
+  schedule_manage: { tools: [AiToolName.SCHEDULE_MANAGE], mutating: true },
+  company_erp: {
+    tools: [
+      AiToolName.COMPANY_DASHBOARD_METRICS,
+      AiToolName.COMPANY_PRODUCTS,
+      AiToolName.COMPANY_INVENTORY,
+      AiToolName.COMPANY_ORDERS,
+      AiToolName.COMPANY_HRM,
+      AiToolName.COMPANY_FINANCE,
+      AiToolName.COMPANY_LOGISTICS,
+      AiToolName.COMPANY_OPERATIONS,
+    ],
+    mutating: true,
+  },
+  agent_control: {
+    tools: [
+      AiToolName.AGENT_STATUS,
+      AiToolName.AGENT_LIFECYCLE_CONTROL,
+      AiToolName.AGENT_TASK_ASSIGN,
+      AiToolName.AGENT_GOAL_CREATE,
+      AiToolName.AGENT_WORKFLOW_CONTROL,
+      AiToolName.AGENT_ANALYSIS_REQUEST,
+    ],
+    mutating: true,
+  },
+  web_search: {
+    tools: [AiToolName.WEB_SEARCH, AiToolName.WEB_CRAWL, AiToolName.HTTP_FETCH, AiToolName.BROWSER_AUTOMATE],
+    mutating: false,
+  },
+  memory: {
+    tools: [AiToolName.SAVE_MEMORY, AiToolName.RECALL_MEMORY, AiToolName.DELETE_MEMORY],
+    mutating: false,
+  },
+  none: { tools: [], mutating: false },
+});
+
+/**
+ * Semantic capability router (Strategy).
+ * Loads routing prompt and capability->tool mapping from SkillService with safe defaults.
+ */
+class CapabilityRouter {
+  /** @type {string} */
+  #routingPrompt;
+  /** @type {Record<string, {tools: string[]|null, mutating: boolean}>} */
+  #capabilityMap;
+
+  /**
+   * @param {import('@modules/agent/skills/SkillService')|null} [skillService]
+   */
+  constructor(skillService = null) {
+    this.#routingPrompt = CapabilityRouter.#loadRoutingPrompt(skillService);
+    this.#capabilityMap = CapabilityRouter.#loadCapabilityMap(skillService);
+  }
+
+  /**
+   * Classify the latest user message into a restricted list of allowed tool names.
+   * @param {import('@modules/ai/interfaces/AIProvider')} provider
+   * @param {Array<{role: string, content?: string}>} messages
+   * @param {string[]|null} [forcedTools=null]
+   * @returns {Promise<string[]|null>}
+   */
+  async resolveAllowedTools(provider, messages, forcedTools = null) {
+    const routedTools = await this.#routeCapability(provider, messages);
+    if (!Array.isArray(forcedTools)) return routedTools;
+    if (!Array.isArray(routedTools) || routedTools.length === 0) return forcedTools;
+    const intersection = routedTools.filter((tool) => forcedTools.includes(tool));
+    return intersection.length > 0 ? intersection : forcedTools;
+  }
+
+  /**
+   * Returns all tool names marked as mutating/single-shot in the capability map.
+   * @returns {string[]}
+   */
+  getMutatingTools() {
+    return Object.values(this.#capabilityMap)
+      .filter((cfg) => cfg.mutating && Array.isArray(cfg.tools))
+      .flatMap((cfg) => cfg.tools);
+  }
+
+  async #routeCapability(provider, messages) {
+    const prompt = [...messages].reverse().find((message) => message.role === 'user')?.content;
+    if (!prompt) return null;
+
+    try {
+      const route = await provider.chat(
+        [{ role: 'user', content: prompt }],
+        this.#routingPrompt,
+        { responseFormat: AiResponseFormat.JSON_OBJECT }
+      );
+      const raw = String(route?.text ?? route ?? '').replace(/```json?|```/gi, '').trim();
+      const capability = JSON.parse(raw).capability;
+      const cfg = this.#capabilityMap[capability];
+      return cfg !== undefined ? cfg.tools : null;
+    } catch (error) {
+      console.warn('[CapabilityRouter] capability routing unavailable; using provider auto-routing:', error.message);
+      return null;
+    }
+  }
+
+  static #loadRoutingPrompt(skillService) {
+    try {
+      const skill = skillService?.getSkill('capability-router');
+      if (skill?.content) {
+        console.log('[CapabilityRouter] capability-router prompt loaded from skill');
+        return skill.content;
+      }
+    } catch (_) { /* non-blocking */ }
+    return DEFAULT_ROUTING_PROMPT;
+  }
+
+  static #loadCapabilityMap(skillService) {
+    try {
+      const skill = skillService?.getSkill('capability-router');
+      if (skill?.filePath) {
+        const capFile = path.join(path.dirname(skill.filePath), 'capabilities.json');
+        if (fs.existsSync(capFile)) {
+          const map = JSON.parse(fs.readFileSync(capFile, 'utf8'));
+          console.log('[CapabilityRouter] capabilities.json loaded from skill');
+          return map;
+        }
+      }
+    } catch (_) { /* non-blocking */ }
+    return DEFAULT_CAPABILITIES;
+  }
+}
+
+module.exports = CapabilityRouter;

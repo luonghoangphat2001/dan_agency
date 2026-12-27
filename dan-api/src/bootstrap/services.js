@@ -1,14 +1,14 @@
 'use strict';
 
 const config = require('@config');
-const AIService = require('@services/ai/AIService');
-const OpenClawService = require('@services/openclaw/OpenClawService');
-const LearningService = require('@services/learning/LearningService');
-const VocabularyService = require('@services/learning/VocabularyService');
-const QuizEngine = require('@services/learning/QuizEngine');
-const TechService = require('@services/learning/TechService');
-const DiscordNotificationService = require('@services/notification/DiscordNotificationService');
-const AgentService = require('@services/agent/AgentService');
+const AIService = require('@modules/ai/services/AIService');
+const OpenClawService = require('@modules/openclaw/services/OpenClawService');
+const LearningService = require('@modules/learning/services/LearningService');
+const VocabularyService = require('@modules/learning/services/VocabularyService');
+const QuizEngine = require('@modules/learning/services/QuizEngine');
+const TechService = require('@modules/learning/services/TechService');
+const DiscordNotificationService = require('@modules/notification/services/DiscordNotificationService');
+const AgentService = require('@modules/agent/AgentService');
 
 async function createServices(repositories) {
   const {
@@ -51,9 +51,9 @@ async function createServices(repositories) {
     discordNotifyService: discordNotificationService,
   });
 
-  const DailyBriefServiceClass = require('@services/agent/DailyBriefService').DailyBriefService || require('@services/agent/DailyBriefService');
+  const DailyBriefServiceClass = require('@modules/agent/DailyBriefService').DailyBriefService || require('@modules/agent/DailyBriefService');
   const dailyBriefService = new DailyBriefServiceClass({
-    aiEngineClient: require('@services/ai/AIEngineClient'),
+    aiEngineClient: require('@modules/ai/services/AIEngineClient'),
     discordNotificationService,
   });
 

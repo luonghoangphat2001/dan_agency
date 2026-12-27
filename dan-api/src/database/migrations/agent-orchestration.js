@@ -2,7 +2,7 @@
 
 /**
  * Migration creating agent_orchestration_runs and agent_orchestration_steps tables.
- * @param {import('@models/Database')} db
+ * @param {import('@shared/database/Database')} db
  */
 async function up(db) {
   await db.query(`

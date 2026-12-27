@@ -1,10 +1,10 @@
 'use strict';
 
-const { unpackItems } = require('@services/learning/ContentNormalizer');
+const { unpackItems } = require('@modules/learning/services/ContentNormalizer');
 
 /**
  * Unpack accidentally serialized learning-item wrappers.
- * @param {import('@models/Database')} db
+ * @param {import('@shared/database/Database')} db
  */
 module.exports = async function run(db) {
     try {
