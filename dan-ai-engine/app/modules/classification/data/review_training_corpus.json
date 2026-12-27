@@ -1,0 +1,15 @@
+[
+  {"label": "positive", "text": "Giao hàng siêu nhanh đóng gói cẩn thận sản phẩm chính hãng uống rất ngon sẽ ủng hộ tiếp"},
+  {"label": "positive", "text": "Hàng đẹp đúng mô tả tư vấn nhiệt tình 5 sao chất lượng tuyệt vời"},
+  {"label": "positive", "text": "Rượu vang ngon giá hợp lý giao đúng hẹn nhân viên thân thiện"},
+  {"label": "positive", "text": "Rất hài lòng bia lạnh chuẩn vị đóng thùng chắc chắn không móp méo"},
+  {"label": "neutral", "text": "Sản phẩm tạm ổn giao hàng bình thường không có gì đặc biệt"},
+  {"label": "neutral", "text": "Đúng hàng nhưng giao hơi lâu một chút chấp nhận được"},
+  {"label": "neutral", "text": "Hàng dùng được giá hơi cao so với mặt bằng chung"},
+  {"label": "negative", "text": "Giao hàng quá chậm chờ 5 ngày mới tới hộp bị móp méo thất vọng"},
+  {"label": "negative", "text": "Chất lượng kém không giống hình phản hồi tin nhắn chậm chán"},
+  {"label": "negative", "text": "Thiếu hàng giao sai sản phẩm yêu cầu đổi trả mà chưa thấy ai xử lý"},
+  {"label": "urgent_complaint", "text": "Hàng bị vỡ nát chảy nước ướt hết bao bì yêu cầu hoàn tiền gấp lập tức"},
+  {"label": "urgent_complaint", "text": "Sản phẩm lỗi bảo hành gọi không nghe máy lừa đảo sẽ khiếu nại và báo cơ quan"},
+  {"label": "urgent_complaint", "text": "Hàng giả hết hạn sử dụng quá tệ đề nghị hoàn tiền ngay hôm nay không thì phốt"}
+]
