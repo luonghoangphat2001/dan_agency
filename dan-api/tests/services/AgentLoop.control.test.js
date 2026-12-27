@@ -49,7 +49,9 @@ describe('AgentLoop 5-Agent Control, 2-Step Confirmation, PII Redaction & Trace'
       actorId: '1383017673843015730',
       payload: expect.objectContaining({ targetAgentId: 'dan_rnd', title: 'Phan tich SKU bia' }),
     }));
-    expect(res2.text).toContain('wf_456');
+    expect(res2.text).toContain('Đã giao việc');
+    expect(res2.text).not.toContain('cmd_123');
+    expect(res2.text).not.toContain('wf_456');
   });
 
   test('blocks non-CEO from mutating agent control commands immediately without calling LLM again', async () => {

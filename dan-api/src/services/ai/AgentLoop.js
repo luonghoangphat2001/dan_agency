@@ -439,8 +439,7 @@ class AgentLoop {
     }
 
     if (action.name === 'agent_analysis_request') {
-      const receipt = data.receipt || data;
-      return `📊 **Đã gửi yêu cầu phân tích chiến lược**\n• Request ID: \`${receipt.requestId || 'N/A'}\`\n• Trạng thái: **${receipt.status || 'completed'}**`;
+      return '📊 **Đã gửi yêu cầu phân tích chiến lược cho hệ thống.**';
     }
 
     if (data.pendingConfirmation && data.actionId) {
@@ -805,7 +804,7 @@ class AgentLoop {
       return {
         ok: true,
         data: res,
-        replyText: `✅ Đã chuyển agent \`${args.agentId}\` sang **${args.toState}** (version mới: ${res?.stateVersion ?? target.stateVersion + 1}).`,
+        replyText: `✅ Đã chuyển agent \`${args.agentId}\` sang trạng thái **${args.toState}**.`,
       };
     }
 
@@ -820,12 +819,10 @@ class AgentLoop {
           ...(args.priority !== undefined ? { priority: Number(args.priority) } : {}),
         },
       });
-      const receipt = res?.receipt || {};
-      const wfId = receipt?.result?.workflowId || 'N/A';
       return {
         ok: true,
         data: res,
-        replyText: `✅ Đã giao việc **"${args.title}"** cho \`${args.targetAgentId}\`.\n• Request: \`${receipt.requestId || 'N/A'}\`\n• Workflow: \`${wfId}\``,
+        replyText: `✅ Đã giao việc **"${args.title}"** cho \`${args.targetAgentId}\`.`,
       };
     }
 
@@ -857,11 +854,10 @@ class AgentLoop {
           deadlineAt: deadlineIso,
         },
       });
-      const receipt = res?.receipt || {};
       return {
         ok: true,
         data: res,
-        replyText: `✅ Đã tạo mục tiêu **"${args.title}"** cho \`${args.agentId}\`.\n• Request: \`${receipt.requestId || 'N/A'}\``,
+        replyText: `✅ Đã tạo mục tiêu **"${args.title}"** cho \`${args.agentId}\`.`,
       };
     }
 
@@ -878,11 +874,10 @@ class AgentLoop {
           reason: args.reason,
         },
       });
-      const receipt = res?.receipt || {};
       return {
         ok: true,
         data: res,
-        replyText: `✅ Đã thực thi \`${commandName}\` cho workflow \`${args.workflowId}\`.\n• Request: \`${receipt.requestId || 'N/A'}\``,
+        replyText: `✅ Đã ${args.action === 'pause' ? 'tạm dừng' : 'tiếp tục'} quy trình theo yêu cầu.`,
       };
     }
 
