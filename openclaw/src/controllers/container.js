@@ -223,12 +223,30 @@ function createControllers({
 
   const capabilityRegistry = buildCapabilityRegistry();
 
+  const LifecycleService = require('@services/ai/lifecycle/lifecycle.service');
+  const AgentRepository = require('@repositories/AgentRepository');
+  const allowedLifecycleActors = [
+    'ceo',
+    'admin',
+    'system',
+    ...String(process.env.CEO_DISCORD_USER_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
+    ...String(process.env.CEO_DASHBOARD_ACTOR_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
+    ...String(process.env.DISCORD_TEST_CEO_BOT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
+  ];
+  const agentLifecycleService = new LifecycleService({
+    transactionManager,
+    repositoryFactory: (conn) => new AgentRepository(conn),
+    auditRepositoryFactory: (conn) => new OperatorRepository(conn),
+    agentRegistry,
+    allowedActorIds: allowedLifecycleActors,
+  });
+
   // 3. Controllers
   const webController = new WebController({ searchService, crawlService, automateService, fetchService });
   const approvalController = new ApprovalController(approvalDecisionService, bulkApprovalService);
   const ceoController = new CeoController(ceoCommandDispatcher, ceoExceptionInboxService);
   const operatorController = new OperatorController(eventIntakeService, operatorControlService, eventReplayService);
-  const dashboardController = new DashboardController(dashboardReadModelService, metricsRegistry, capabilityRegistry);
+  const dashboardController = new DashboardController(dashboardReadModelService, metricsRegistry, capabilityRegistry, agentLifecycleService);
   const workspaceController = new WorkspaceController(new WorkspaceService());
   const ceoPlannerController = new CeoPlannerController({
     plannerService: new CeoStrategicPlannerService(),

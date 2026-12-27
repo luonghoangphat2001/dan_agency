@@ -17,7 +17,7 @@ class DashboardController extends BaseController {
    * @param {*} capabilityRegistry - Input parameter.
    * @returns {*} Result of operation.
    */
-  constructor(readModelService, metricsRegistryOrLifecycle, capabilityRegistry) {
+  constructor(readModelService, metricsRegistryOrLifecycle, capabilityRegistry, lifecycleService = null) {
     super();
     this.readModelService = readModelService;
     if (metricsRegistryOrLifecycle && typeof metricsRegistryOrLifecycle.transition === 'function') {
@@ -25,6 +25,7 @@ class DashboardController extends BaseController {
     } else {
       this.metricsRegistry = metricsRegistryOrLifecycle;
       this.capabilityRegistry = capabilityRegistry;
+      this.lifecycleService = lifecycleService;
     }
   }
 
@@ -63,16 +64,23 @@ class DashboardController extends BaseController {
    * @param {import('express').Response} res - Express response object.
    * @returns {*} Promise resolving result.
    */
-  async controlAgent(req, res) {
-    const service = this.lifecycleService;
-    const result = await service.transition({
-      agentId: req.params.agentId,
-      toState: req.body?.toState,
-      expectedVersion: req.body?.expectedVersion,
-      actorId: req.body?.actorId,
-      reason: req.body?.reason,
-    });
-    return this.ok(res, result);
+  async controlAgent(req, res, next) {
+    try {
+      const service = this.lifecycleService;
+      if (!service || typeof service.transition !== 'function') {
+        return this.error(res, 503, 'Agent lifecycle service is not configured');
+      }
+      const result = await service.transition({
+        agentId: req.params.agentId,
+        toState: req.body?.toState,
+        expectedVersion: req.body?.expectedVersion,
+        actorId: req.body?.actorId,
+        reason: req.body?.reason,
+      });
+      return this.ok(res, result);
+    } catch (error) {
+      return next(error);
+    }
   }
 
   /**
