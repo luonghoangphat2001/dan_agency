@@ -183,7 +183,7 @@ class AgentLoop {
           }
           throw new Error(localization.t('agent.errors.empty_model_response'));
         }
-        return { text: round.text, tokensIn: totalIn, tokensOut: totalOut };
+        return { text: PiiRedactor.redactText(round.text), tokensIn: totalIn, tokensOut: totalOut };
       }
 
       if (round.type === 'tool_calls') {
@@ -218,8 +218,9 @@ class AgentLoop {
 
         const actionText = this.#formatCompletedAction(toolResults);
         if (actionText) {
-          await this.#safeCompleteRun('success', actionText, totalIn, totalOut);
-          return { text: actionText, tokensIn: totalIn, tokensOut: totalOut, runId: this.#runId };
+          const safeActionText = PiiRedactor.redactText(actionText);
+          await this.#safeCompleteRun('success', safeActionText, totalIn, totalOut);
+          return { text: safeActionText, tokensIn: totalIn, tokensOut: totalOut, runId: this.#runId };
         }
 
         // Redact PII before sending tool results back to external LLM providers
@@ -264,7 +265,7 @@ class AgentLoop {
     }
     const tokensIn  = totalIn  + (fallback.tokensIn  || 0);
     const tokensOut = totalOut + (fallback.tokensOut || 0);
-    return { text, tokensIn, tokensOut };
+    return { text: PiiRedactor.redactText(text), tokensIn, tokensOut };
   }
 
   async #answerFromSearch(messages, systemPrompt, results, unavailable, tokensIn, tokensOut) {
@@ -287,6 +288,16 @@ class AgentLoop {
   }
 
   #formatCompletedAction(toolResults) {
+    // Hard-block permission_denied immediately so LLM can NEVER hallucinate fake ERP data
+    for (const item of toolResults) {
+      const parsed = typeof item.content === 'string'
+        ? (() => { try { return JSON.parse(item.content); } catch (_) { return null; } })()
+        : item.content;
+      if (parsed && parsed.ok === false && parsed.code === 'permission_denied') {
+        return '🔒 Bạn không có quyền thực hiện thao tác này. Dữ liệu vận hành nội bộ và lệnh điều khiển 5 agent chỉ dành cho CEO được ủy quyền.';
+      }
+    }
+
     const mutatingTools = this.#getMutatingTools();
     const action = toolResults.find(({ name }) => mutatingTools.includes(name));
     if (!action) return null;
@@ -819,13 +830,25 @@ class AgentLoop {
     }
 
     if (toolName === 'agent_goal_create') {
+      const horizonMap = {
+        daily: 'week',
+        weekly: 'week',
+        week: 'week',
+        monthly: 'month',
+        month: 'month',
+        quarterly: 'quarter',
+        quarter: 'quarter',
+        yearly: 'year',
+        year: 'year',
+      };
+      const normalizedHorizon = horizonMap[String(args.horizon || '').toLowerCase()] || 'month';
       const nowIso = new Date().toISOString();
       const deadlineIso = new Date(Date.now() + 30 * 86400 * 1000).toISOString();
       const res = await this.#openClaw.executeCeoCommand('goal.create', {
         actorId,
         idempotencyKey,
         payload: {
-          horizon: args.horizon,
+          horizon: normalizedHorizon,
           title: args.title,
           ownerType: 'agent',
           ownerId: args.agentId,

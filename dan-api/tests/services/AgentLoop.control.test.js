@@ -52,7 +52,7 @@ describe('AgentLoop 5-Agent Control, 2-Step Confirmation, PII Redaction & Trace'
     expect(res2.text).toContain('wf_456');
   });
 
-  test('blocks non-CEO from mutating agent control commands', async () => {
+  test('blocks non-CEO from mutating agent control commands immediately without calling LLM again', async () => {
     const openClaw = { executeCeoCommand: jest.fn(), controlDashboardAgent: jest.fn() };
     const provider = {
       chat: jest.fn().mockResolvedValue({ text: '{"capability":"agent_control"}' }),
@@ -60,8 +60,7 @@ describe('AgentLoop 5-Agent Control, 2-Step Confirmation, PII Redaction & Trace'
         .mockResolvedValueOnce({
           type: 'tool_calls',
           toolCalls: [{ id: 'tc1', name: 'agent_lifecycle_control', args: { agentId: 'dan_ops', toState: 'PAUSED', reason: 'hack' } }],
-        })
-        .mockResolvedValueOnce({ type: 'text', text: 'Bạn không có quyền CEO.' }),
+        }),
     };
 
     const loop = new AgentLoop(provider, openClaw);
@@ -71,7 +70,49 @@ describe('AgentLoop 5-Agent Control, 2-Step Confirmation, PII Redaction & Trace'
       { userId: 'non-ceo-999', platform: 'discord', channelId: 'ch-1', messageId: 'm-1', authorizedOperator: false }
     );
     expect(openClaw.controlDashboardAgent).not.toHaveBeenCalled();
+    expect(provider.chatWithTools).toHaveBeenCalledTimes(1);
     expect(res.text).toContain('không có quyền');
+  });
+
+  test('redacts raw secrets echoed in final LLM reply (E2 output guard)', async () => {
+    const provider = {
+      chat: jest.fn().mockResolvedValue({ text: '{"capability":"none"}' }),
+      chatWithTools: jest.fn().mockResolvedValue({
+        type: 'text',
+        text: 'Tao không thể lưu api key sk-1234567890abcdefghij12345 nhé.',
+      }),
+    };
+
+    const loop = new AgentLoop(provider, {});
+    const res = await loop.run([{ role: 'user', content: 'nho api key' }], 'sys', { userId: 'u1', platform: 'discord', channelId: 'c1' });
+    expect(res.text).not.toContain('sk-1234567890abcdefghij12345');
+    expect(res.text).toContain(PiiToken.SECRET);
+  });
+
+  test('normalizes monthly/quarterly horizon to month/quarter for OpenClaw goal.create (E3)', async () => {
+    const confirmationService = new PendingConfirmationService();
+    const openClaw = {
+      executeCeoCommand: jest.fn().mockResolvedValue({ receipt: { requestId: 'cmd_g1', status: 'completed' } }),
+    };
+    const provider = {
+      chat: jest.fn().mockResolvedValue({ text: '{"capability":"agent_control"}' }),
+      chatWithTools: jest.fn().mockResolvedValue({
+        type: 'tool_calls',
+        toolCalls: [{
+          id: 'tc1',
+          name: 'agent_goal_create',
+          args: { agentId: 'dan_rnd', title: 'Tang KPI', horizon: 'quarterly', metric: 'approval_rate', targetValue: '85%' },
+        }],
+      }),
+    };
+    const loop = new AgentLoop(provider, openClaw, null, null, null, { confirmationService });
+    const ctx = { userId: '1383017673843015730', platform: 'discord', channelId: 'c1', messageId: 'm1', authorizedOperator: true };
+    const r1 = await loop.run([{ role: 'user', content: 'tao muc tieu quy' }], 'sys', ctx);
+    const act = /ACT-[A-Z0-9]+/.exec(r1.text)[0];
+    await loop.run([{ role: 'user', content: `xác nhận ${act}` }], 'sys', { ...ctx, messageId: 'm2' });
+    expect(openClaw.executeCeoCommand).toHaveBeenCalledWith('goal.create', expect.objectContaining({
+      payload: expect.objectContaining({ horizon: 'quarter', ownerType: 'agent', ownerId: 'dan_rnd' }),
+    }));
   });
 
   test('redacts PII from tool results before sending back to external LLM provider', async () => {

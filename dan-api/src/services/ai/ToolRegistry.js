@@ -232,7 +232,7 @@ class ToolRegistry {
           horizon: {
             type: 'string',
             description: localization.t('tools.agent_goal_create.horizon'),
-            enum: ['daily', 'weekly', 'monthly', 'quarterly', 'yearly'],
+            enum: ['week', 'month', 'quarter', 'year'],
           },
           metric: { type: 'string', description: localization.t('tools.agent_goal_create.metric') },
           targetValue: { type: 'string', description: localization.t('tools.agent_goal_create.targetValue') },
