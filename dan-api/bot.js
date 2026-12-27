@@ -9,21 +9,21 @@ require('module-alias')(__dirname);
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 require('@utils/Logger').init();
 
-const Database = require('@models/Database');
-const ConfigRepository = require('@models/ConfigRepository');
-const ConversationRepository = require('@models/ConversationRepository');
-const UserRepository = require('@models/UserRepository');
-const ScheduleRepository = require('@models/ScheduleRepository');
-const VocabularyRepository = require('@models/VocabularyRepository');
-const AIService = require('@services/ai/AIService');
-const SchedulerService = require('@services/scheduler/SchedulerService');
-const VocabularyService = require('@services/learning/VocabularyService');
-const DiscordBot = require('@bots/DiscordBot');
-const TelegramBot = require('@bots/TelegramBot');
-const OpenClawService = require('@services/openclaw/OpenClawService');
-const OpenClawRepository = require('@models/OpenClawRepository');
-const DiscordNotificationRepository = require('@models/DiscordNotificationRepository');
-const DiscordNotificationService = require('@services/notification/DiscordNotificationService');
+const Database = require('@shared/database/Database');
+const ConfigRepository = require('@modules/system/repositories/ConfigRepository');
+const ConversationRepository = require('@modules/ai/repositories/ConversationRepository');
+const UserRepository = require('@modules/auth/repositories/UserRepository');
+const ScheduleRepository = require('@modules/scheduler/repositories/ScheduleRepository');
+const VocabularyRepository = require('@modules/learning/repositories/VocabularyRepository');
+const AIService = require('@modules/ai/services/AIService');
+const SchedulerService = require('@modules/scheduler/services/SchedulerService');
+const VocabularyService = require('@modules/learning/services/VocabularyService');
+const DiscordBot = require('@modules/bots/adapters/DiscordBot');
+const TelegramBot = require('@modules/bots/adapters/TelegramBot');
+const OpenClawService = require('@modules/openclaw/services/OpenClawService');
+const OpenClawRepository = require('@modules/openclaw/repositories/OpenClawRepository');
+const DiscordNotificationRepository = require('@modules/notification/repositories/DiscordNotificationRepository');
+const DiscordNotificationService = require('@modules/notification/services/DiscordNotificationService');
 
 async function bootstrap() {
   const db = Database.getInstance();
