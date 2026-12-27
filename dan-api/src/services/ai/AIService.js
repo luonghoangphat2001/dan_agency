@@ -360,6 +360,16 @@ class AIService {
     });
   }
 
+  #isProviderConfigured(providerKey) {
+    if (providerKey === 'cloudflare') {
+      return Boolean(String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim() && String(process.env.CLOUDFLARE_API_TOKEN || '').trim());
+    }
+    if (providerKey === 'kimi') {
+      return Boolean(String(process.env.KIMI_API_KEY || '').trim() && String(process.env.KIMI_ENABLED || 'false').toLowerCase() === 'true');
+    }
+    return true;
+  }
+
   /**
    * Build the provider order for a request.
    * @param {string} primaryModel
@@ -369,6 +379,7 @@ class AIService {
     const order = [];
     const add = (key) => {
       if (!key || order.includes(key)) return;
+      if (key !== primaryModel && !this.#isProviderConfigured(key)) return;
       order.push(key);
     };
 

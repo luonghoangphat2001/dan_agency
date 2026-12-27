@@ -140,23 +140,48 @@ class OpenAICompatibleProvider extends AIProvider {
 
   /**
    * Handles OpenAI-compatible models (e.g. NVIDIA Nemotron) that occasionally emit
-   * `call: tool_name {"arg":"val"}` in text instead of structured `message.tool_calls`.
+   * inline text tool calls such as:
+   * - `call: company_products {"search":"..."}`
+   * - `call: company_operations{"sentiment":"negative"}`
+   * - `call: default_api:company_finance{"scope":"all"}`
+   * - `[Tool Call] schedule_manage(operation="create", title="...")`
    * @param {string} text
    * @param {Array<object>} openaiTools
    * @returns {{ id: string, name: string, args: object }|null}
    */
   #parseInlineToolCall(text, openaiTools) {
     if (!openaiTools?.length || typeof text !== 'string') return null;
-    const match = /^call:\s*([a-z0-9_]+)\s*(\{[\s\S]*\})?$/i.exec(text.trim());
-    if (!match) return null;
-    const toolName = match[1];
-    const allowed = openaiTools.some((t) => t?.function?.name === toolName);
-    if (!allowed) return null;
-    let args = {};
-    if (match[2]) {
-      try { args = JSON.parse(match[2]); } catch (_) {}
+    const trimmed = text.trim().replace(/^`+|`+$/g, '').trim();
+
+    // Pattern 1: call: [default_api:]tool_name {json}
+    const callMatch = /^(?:call:\s*)?(?:default_api:)?([a-z0-9_]+)\s*(\{[\s\S]*\})?$/i.exec(trimmed);
+    if (callMatch) {
+      const toolName = callMatch[1];
+      if (openaiTools.some((t) => t?.function?.name === toolName)) {
+        let args = {};
+        if (callMatch[2]) {
+          try { args = JSON.parse(callMatch[2]); } catch (_) {}
+        }
+        return { id: `inline_${Date.now()}`, name: toolName, args };
+      }
     }
-    return { id: `inline_${Date.now()}`, name: toolName, args };
+
+    // Pattern 2: [Tool Call] tool_name(key="val", ...) or tool_name(key: "val", ...)
+    const fnMatch = /^(?:\[Tool Call\]\s*)?(?:default_api:)?([a-z0-9_]+)\(([\s\S]*)\)$/i.exec(trimmed);
+    if (fnMatch) {
+      const toolName = fnMatch[1];
+      if (openaiTools.some((t) => t?.function?.name === toolName)) {
+        const args = {};
+        const argPairs = fnMatch[2].matchAll(/([a-zA-Z0-9_]+)\s*[:=]\s*(?:"([^"]*)"|'([^']*)'|(\d+(?:\.\d+)?|true|false))/g);
+        for (const m of argPairs) {
+          const val = m[2] ?? m[3] ?? (m[4] === 'true' ? true : m[4] === 'false' ? false : Number(m[4]));
+          args[m[1]] = val;
+        }
+        return { id: `inline_${Date.now()}`, name: toolName, args };
+      }
+    }
+
+    return null;
   }
 
   #responseText(message, options = {}) {
