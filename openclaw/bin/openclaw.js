@@ -38,8 +38,8 @@ require('module-alias')({
   '@lang': path.resolve(__dirname, '../src/lang')
 });
 
-const WorkspaceService = require('@services/sandbox/WorkspaceService');
-const SkillService = require('@services/skills/SkillService');
+const WorkspaceService = require('@modules/workspace/services/WorkspaceService');
+const SkillService = require('@modules/agent/skills/SkillService');
 
 // ANSI Color formatting
 const colors = {
@@ -112,7 +112,7 @@ async function commandAgentList() {
 
   let agents = [];
   try {
-    const agentRegistry = require('@services/ai/agents/agent-registry');
+    const agentRegistry = require('@modules/agent/services/agents/agent-registry');
     agents = agentRegistry.list();
   } catch (_) {
     // Default system agent catalog
