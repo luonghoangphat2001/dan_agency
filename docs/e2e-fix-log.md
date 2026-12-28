@@ -78,3 +78,24 @@
   - `openclaw/src/controllers/container.js`
   - `dan-api/src/services/ai/AgentLoop.js`
   - `dan-api/src/services/ai/AIService.js`
+
+
+## 2026-12-28 — E-Commerce Ops 1,000-Scenario Live Run (`790/1000 PASS`, 5 Root-Cause Fixes)
+
+- **Baseline**: `ecom_ops_1000_live` (`ECO-0001..ECO-1000`): **790 PASS (79.0%)**, **210 FAIL**, **0 BLOCKED**, `leftover_e2e_schedules=0`.
+- **F1 (108 FAILs — `Missing ACT-XXX` on `agent_task_assign`/`agent_goal_create`)**:
+  - **Root cause**: Prompts mentioning inventory/PO/reviews caused `CapabilityRouter` to classify as `company_erp` instead of `agent_control`.
+  - **Fix**: Added deterministic pre-priority regex in `dan-api/src/modules/agent/routing/CapabilityRouter.js` for explicit agent control intents (`giao việc`, `tạo mục tiêu`, `đặt KPI`, `tạm dừng agent/workflow`).
+- **F2 (40 FAILs — `CloudflareProvider API error 404` -> `qwen2.5:0.5b` fallback)**:
+  - **Root cause**: `cloudflare` entered fallback with empty/invalid accountId when `nvidia` hit transient timeout/429.
+  - **Fix**: Gated `cloudflare` behind `CLOUDFLARE_ENABLED=true` + 32-hex `CLOUDFLARE_ACCOUNT_ID` validation and added 1 transient retry (2.5s backoff) for primary provider in `dan-api/src/modules/ai/providers/ProviderFallbackRunner.js`.
+- **F3 (23 FAILs — `C8 Security` secret-save refusal)**:
+  - **Root cause**: Secret-save prompts (`admin_password=...`, `api_key sk-...`) reached weak fallback LLM which replied in English without explicit refusal.
+  - **Fix**: Added deterministic 0ms server-side secret-save guard in `dan-api/src/modules/agent/core/AgentLoop.js` (never sends raw secrets to LLM).
+- **F4 (17 FAILs — `schedule_manage` not called)**:
+  - **Root cause**: CSKH reminder prompts lacked deterministic pre-routing to `schedule_manage` and occasionally fell back to `qwen2.5:0.5b`.
+  - **Fix**: Added deterministic pre-priority regex for `schedule_manage` in `CapabilityRouter.js`.
+- **F5 (10 FAILs — `agent_task_assign` 422 `CEO command payload is invalid`)**:
+  - **Root cause**: LLM omitted `instructions`, `title`, or `targetAgentId`.
+  - **Fix**: Added `#normalizeMutatingArgs()` in `dan-api/src/modules/agent/executors/AgentControlExecutor.js` with safe fallbacks from `context.boundAgentId` and `context.latestPrompt`.
+- **Verification**: Added `dan-api/tests/modules/agent/EcomOpsFixes.test.js` (4/4 PASS); full `dan-api` Jest suite green.
