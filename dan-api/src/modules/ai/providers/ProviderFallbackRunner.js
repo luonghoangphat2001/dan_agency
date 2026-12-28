@@ -15,6 +15,22 @@ const FATAL_PROVIDER_ERROR_TOKENS = Object.freeze([
   'connection error',
 ]);
 
+const TRANSIENT_ERROR_TOKENS = Object.freeze([
+  '429',
+  'rate limit',
+  'timeout',
+  'timed out',
+  'econnreset',
+  'etimedout',
+  '502',
+  '503',
+  '504',
+  'temporarily unavailable',
+]);
+
+const CLOUDFLARE_ACCOUNT_ID_REGEX = /^[a-f0-9]{32}$/i;
+const PRIMARY_RETRY_BACKOFF_MS = Number(process.env.AI_PRIMARY_RETRY_BACKOFF_MS || 2500);
+
 /**
  * Chain-of-Responsibility runner for LLM providers.
  * Resolves configured provider order, instantiates providers via AIFactory,
@@ -130,20 +146,28 @@ class ProviderFallbackRunner {
   }) {
     let lastErr = null;
     for (const providerKey of this.buildOrder(primaryModel)) {
-      try {
-        const provider = this.createProvider(providerKey);
-        const result = await new AgentLoop(
-          provider,
-          openClawService,
-          insightRepo,
-          schedulerService,
-          this.#skillService
-        ).run(messages, systemPrompt, context);
-        return { result, usedProvider: providerKey };
-      } catch (err) {
-        lastErr = err;
-        console.warn(`[ProviderFallbackRunner] agentChat failed (${providerKey}):`, err);
-        if (this.#shouldSkipProviderError(err)) continue;
+      const maxAttempts = providerKey === primaryModel ? 2 : 1;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          const provider = this.createProvider(providerKey);
+          const result = await new AgentLoop(
+            provider,
+            openClawService,
+            insightRepo,
+            schedulerService,
+            this.#skillService
+          ).run(messages, systemPrompt, context);
+          return { result, usedProvider: providerKey };
+        } catch (err) {
+          lastErr = err;
+          console.warn(`[ProviderFallbackRunner] agentChat failed (${providerKey}, attempt=${attempt}/${maxAttempts}):`, err?.message || err);
+          if (attempt < maxAttempts && this.#isTransientError(err)) {
+            await new Promise((resolve) => setTimeout(resolve, PRIMARY_RETRY_BACKOFF_MS));
+            continue;
+          }
+          if (this.#shouldSkipProviderError(err)) break;
+          break;
+        }
       }
     }
     throw lastErr || new Error('No AI provider available');
@@ -151,10 +175,10 @@ class ProviderFallbackRunner {
 
   #isProviderConfigured(providerKey) {
     if (providerKey === 'cloudflare') {
-      return Boolean(
-        String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim()
-        && String(process.env.CLOUDFLARE_API_TOKEN || '').trim()
-      );
+      const accountId = String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+      const apiToken = String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
+      const enabled = String(process.env.CLOUDFLARE_ENABLED || 'false').toLowerCase() === 'true';
+      return Boolean(enabled && CLOUDFLARE_ACCOUNT_ID_REGEX.test(accountId) && apiToken);
     }
     if (providerKey === 'kimi') {
       return Boolean(
@@ -166,6 +190,11 @@ class ProviderFallbackRunner {
       return String(process.env.VLLM_ENABLED || 'false').toLowerCase() === 'true';
     }
     return true;
+  }
+
+  #isTransientError(err) {
+    const text = `${err?.message || ''} ${err?.code || ''} ${err?.status || ''}`.toLowerCase();
+    return TRANSIENT_ERROR_TOKENS.some((token) => text.includes(token));
   }
 
   #shouldSkipProviderError(err) {
