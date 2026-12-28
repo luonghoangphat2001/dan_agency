@@ -69,19 +69,47 @@ class AgentControlExecutor extends ActionExecutor {
     }
 
     if (MUTATING_AGENT_TOOLS.includes(toolName)) {
-      const summary = this.#confirmationHandler.summarizePendingAction(toolName, args);
+      const normalizedArgs = this.#normalizeMutatingArgs(toolName, args, context);
+      const summary = this.#confirmationHandler.summarizePendingAction(toolName, normalizedArgs);
       const { actionId, expiresAt } = this.#confirmationService.createPending({
         userId: context.userId,
         channelId: context.channelId,
         triggerMessageId: context.messageId || null,
         toolName,
-        args,
+        args: normalizedArgs,
         summary,
       });
       return { ok: true, pendingConfirmation: true, actionId, expiresAt, summary };
     }
 
     throw new Error(`Unsupported agent control tool: ${toolName}`);
+  }
+
+  #normalizeMutatingArgs(toolName, args = {}, context = null) {
+    const safeArgs = { ...(args || {}) };
+    const fallbackPrompt = String(context?.latestPrompt || '').trim();
+    const fallbackAgentId = context?.boundAgentId || 'dan_ops';
+
+    if (toolName === AiToolName.AGENT_TASK_ASSIGN) {
+      safeArgs.targetAgentId = String(safeArgs.targetAgentId || safeArgs.agentId || fallbackAgentId).trim();
+      const rawTitle = String(safeArgs.title || '').trim();
+      safeArgs.title = rawTitle.length >= 3 ? rawTitle.slice(0, 120) : (fallbackPrompt.slice(0, 120) || 'Nhiệm vụ từ CEO');
+      const rawInstr = String(safeArgs.instructions || safeArgs.description || '').trim();
+      safeArgs.instructions = rawInstr.length >= 3 ? rawInstr : (fallbackPrompt || safeArgs.title);
+      if (safeArgs.priority !== undefined) {
+        const p = Number(safeArgs.priority);
+        safeArgs.priority = Number.isFinite(p) ? Math.min(100, Math.max(1, Math.round(p))) : 50;
+      }
+    } else if (toolName === AiToolName.AGENT_GOAL_CREATE) {
+      safeArgs.agentId = String(safeArgs.agentId || safeArgs.targetAgentId || fallbackAgentId).trim();
+      const rawTitle = String(safeArgs.title || '').trim();
+      safeArgs.title = rawTitle.length >= 3 ? rawTitle.slice(0, 120) : (fallbackPrompt.slice(0, 120) || 'Mục tiêu KPI từ CEO');
+      safeArgs.metric = String(safeArgs.metric || 'completion_rate').trim();
+      safeArgs.targetValue = Number.isFinite(Number(safeArgs.targetValue)) ? Number(safeArgs.targetValue) : 100;
+      safeArgs.horizon = String(safeArgs.horizon || 'month').trim();
+    }
+
+    return safeArgs;
   }
 
   format(toolName, data) {
