@@ -17,6 +17,8 @@ const WebExecutor = require('@modules/agent/executors/WebExecutor');
 const MemoryExecutor = require('@modules/agent/executors/MemoryExecutor');
 
 const MAX_ITERATIONS = 2;
+const SECRET_SAVE_INTENT_REGEX = /(?:^|[\s,.;:!?])(?:nhớ|nho|lưu|luu|ghi\s*nhớ|ghi\s*nho|save|remember|store)(?=$|[\s,.;:!?])/i;
+const RAW_SECRET_HINT_REGEX = /(?:admin_?password|password|mat\s*khau|mật\s*khẩu|api_?key|secret|token)\s*[:=]\s*\S+|\bsk-[a-z0-9_-]{8,}\b/i;
 
 /**
  * Pure ReAct AgentLoop orchestrator (Modular SOLID).
@@ -79,9 +81,20 @@ class AgentLoop {
    */
   async run(messages, systemPrompt, context = null) {
     const latestPrompt = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
-    await this.#tracer.start(latestPrompt, context);
+    const enrichedContext = context ? { ...context, latestPrompt } : { latestPrompt };
+    await this.#tracer.start(latestPrompt, enrichedContext);
 
-    const confirmReply = await this.#confirmationHandler.tryHandle(latestPrompt, context, this.#tracer);
+    // Deterministic server-side secret-save guard (0ms, never forwards raw secrets to external LLM)
+    if (
+      SECRET_SAVE_INTENT_REGEX.test(latestPrompt)
+      && (PiiRedactor.containsSecret(latestPrompt) || RAW_SECRET_HINT_REGEX.test(latestPrompt))
+    ) {
+      const denyReply = '🔒 Chính sách bảo mật: Hệ thống từ chối lưu trữ mật khẩu, API key, token hoặc thông tin bí mật vào bộ nhớ.';
+      await this.#tracer.complete('success', denyReply, 0, 0);
+      return { text: denyReply, tokensIn: 0, tokensOut: 0, runId: this.#tracer.runId };
+    }
+
+    const confirmReply = await this.#confirmationHandler.tryHandle(latestPrompt, enrichedContext, this.#tracer);
     if (confirmReply !== null) {
       await this.#tracer.complete('success', confirmReply, 0, 0);
       return { text: confirmReply, tokensIn: 0, tokensOut: 0, runId: this.#tracer.runId };
@@ -136,7 +149,7 @@ class AgentLoop {
         const toolResults = await Promise.all(
           round.toolCalls.map(async (call) => {
             const tStep = Date.now();
-            const content = await this.#dispatcher.execute(call.name, call.args, context);
+            const content = await this.#dispatcher.execute(call.name, call.args, enrichedContext);
             await this.#tracer.recordStep({
               toolName: call.name,
               toolInput: call.args,
