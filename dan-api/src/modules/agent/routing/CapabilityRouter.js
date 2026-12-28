@@ -51,6 +51,9 @@ const DEFAULT_CAPABILITIES = Object.freeze({
   none: { tools: [], mutating: false },
 });
 
+const AGENT_CONTROL_INTENT_REGEX = /(?:^|[\s,.;:!?])(?:giao\s*việc|giao\s*viec|tạo\s*mục\s*tiêu|tao\s*muc\s*tieu|đặt\s*kpi|dat\s*kpi|tạm\s*dừng\s*(?:agent|workflow)|tam\s*dung\s*(?:agent|workflow)|kích\s*hoạt\s*lại\s*agent|kich\s*hoat\s*lai\s*agent|tiếp\s*tục\s*(?:agent|workflow)|tiep\s*tuc\s*(?:agent|workflow)|pause\s+(?:agent|workflow)|resume\s+(?:agent|workflow)|assign\s+task|create\s+goal)(?=$|[\s,.;:!?])/i;
+const SCHEDULE_MANAGE_INTENT_REGEX = /(?:^|[\s,.;:!?])(?:đặt\s*lịch|dat\s*lich|tạo\s*lịch\s*nhắc|tao\s*lich\s*nhac|lịch\s*nhắc|lich\s*nhac|nhắc\s*(?:tao|mình|tôi|anh|em)|nhac\s*(?:tao|minh|toi)|xóa\s*lịch|xoa\s*lich|xem\s*lịch\s*nhắc|xem\s*lich\s*nhac|huỷ\s*lịch|huy\s*lich)(?=$|[\s,.;:!?])/i;
+
 /**
  * Semantic capability router (Strategy).
  * Loads routing prompt and capability->tool mapping from SkillService with safe defaults.
@@ -97,6 +100,14 @@ class CapabilityRouter {
   async #routeCapability(provider, messages) {
     const prompt = [...messages].reverse().find((message) => message.role === 'user')?.content;
     if (!prompt) return null;
+
+    // Deterministic pre-priority for explicit mutating intents so ERP keywords never hijack them
+    if (AGENT_CONTROL_INTENT_REGEX.test(prompt) && this.#capabilityMap.agent_control) {
+      return this.#capabilityMap.agent_control.tools;
+    }
+    if (SCHEDULE_MANAGE_INTENT_REGEX.test(prompt) && this.#capabilityMap.schedule_manage) {
+      return this.#capabilityMap.schedule_manage.tools;
+    }
 
     try {
       const route = await provider.chat(
