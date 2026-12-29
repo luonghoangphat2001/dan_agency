@@ -11,6 +11,7 @@ const AIService = require('@modules/ai/services/AIService');
 const ConfigRepository = require('@modules/system/repositories/ConfigRepository');
 const ConversationRepository = require('@modules/ai/repositories/ConversationRepository');
 const InsightRepository = require('@modules/ai/repositories/InsightRepository');
+const UserRepository = require('@modules/auth/repositories/UserRepository');
 const SchedulerService = require('@modules/scheduler/services/SchedulerService');
 const AgentChannelRouter = require('@modules/agent/routing/AgentChannelRouter');
 const Database = require('@shared/database/Database');
@@ -108,7 +109,8 @@ class LiveE2ERunner {
     await configRepo.refreshIfNeeded();
     const conversationRepo = new ConversationRepository(db);
     const insightRepo = new InsightRepository(db);
-    const aiService = new AIService(configRepo, conversationRepo, insightRepo);
+    const userRepo = new UserRepository(db);
+    const aiService = new AIService(configRepo, conversationRepo, insightRepo, null, { userRepo });
     const openClawService = new OpenClawService(
       process.env.OPENCLAW_API_URL || 'http://openclaw:4000',
       process.env.OPENCLAW_API_SECRET || process.env.OPENCLAW_SECRET || '',
@@ -195,7 +197,7 @@ class LiveE2ERunner {
       for (let i = 0; i < scn.turns.length; i++) {
         const turn = scn.turns[i];
         let prompt = turn.messageVi.replace(/^(?:ê|này|hey|oi|ơi|à)?\s*đần\s*(?:ơi|oi|à|ê|hey)?\s*/i, '').trim();
-        if (turn.isConfirmationTurn) {
+        if (turn.isConfirmationTurn || turn.isCancelTurn) {
           if (!lastActionId) {
             return {
               id: scn.id,
@@ -206,7 +208,7 @@ class LiveE2ERunner {
               durationMs: Date.now() - t0,
             };
           }
-          prompt = `xác nhận ${lastActionId}`;
+          prompt = turn.isCancelTurn ? `hủy ${lastActionId}` : `xác nhận ${lastActionId}`;
         }
 
         const reply = await aiService.agentChat({
