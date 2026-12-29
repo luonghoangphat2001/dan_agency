@@ -71,6 +71,46 @@ describe('OperatorAuthorizer (CEO & per-agent Discord permissions)', () => {
     expect(access.authorizedOperator).toBe(false);
     expect(access.allowedAgentIds).toEqual([]);
   });
+
+  test('grants CEO access to authenticated web user with CEO role in UserRepository', async () => {
+    const configRepo = { get: jest.fn().mockReturnValue('') };
+    const userRepo = {
+      findById: jest.fn().mockResolvedValue({
+        id: 1,
+        username: 'ADMIN',
+        role: UserRole.CEO,
+        allowed_agents: [],
+      }),
+    };
+    const authorizer = new OperatorAuthorizer(configRepo, {}, userRepo);
+
+    const access = await authorizer.resolveAccess('1', 'web', { username: 'ADMIN' });
+    expect(access).toEqual({
+      isCeo: true,
+      authorizedOperator: true,
+      allowedAgentIds: ['*'],
+      userRole: UserRole.CEO,
+      username: 'ADMIN',
+    });
+  });
+
+  test('denies non-CEO web user without allowed_agents', async () => {
+    const configRepo = { get: jest.fn().mockReturnValue('') };
+    const userRepo = {
+      findById: jest.fn().mockResolvedValue({
+        id: 4,
+        username: 'ngan',
+        role: UserRole.ADMIN,
+        allowed_agents: [],
+      }),
+    };
+    const authorizer = new OperatorAuthorizer(configRepo, {}, userRepo);
+
+    const access = await authorizer.resolveAccess('4', 'web', { username: 'ngan' });
+    expect(access.isCeo).toBe(false);
+    expect(access.authorizedOperator).toBe(false);
+    expect(access.allowedAgentIds).toEqual([]);
+  });
 });
 
 describe('AgentControlExecutor scoped agent authorization', () => {

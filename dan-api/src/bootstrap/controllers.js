@@ -45,7 +45,7 @@ function buildControllers(dependencies) {
 
   return {
     auth: new AuthController(userRepo, TokenService),
-    chat: new ChatController(aiService),
+    chat: new ChatController(aiService, openClaw),
     agent: agentService ? new AgentController(agentService) : null,
     ceo: new CeoController({
       dailyBriefService: dependencies.dailyBriefService,

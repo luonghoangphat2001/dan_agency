@@ -31,6 +31,8 @@ const chatStore = useChatStore()
 const isOpen = ref(false)
 
 const models = [
+    { id: "auto", name: "Mặc định hệ thống", color: "bg-indigo-400" },
+    { id: "nvidia", name: "NVIDIA NIM", color: "bg-lime-400" },
     { id: "gemini", name: "Gemini 2.5 Flash", color: "bg-emerald-400" },
     { id: "claude", name: "Claude 3.7 Sonnet", color: "bg-amber-400" },
     { id: "chatgpt", name: "ChatGPT", color: "bg-teal-400" },

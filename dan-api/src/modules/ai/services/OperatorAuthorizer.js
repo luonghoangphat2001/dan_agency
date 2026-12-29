@@ -71,13 +71,18 @@ class OperatorAuthorizer {
    * Resolve full chat operator access for a platform user, including:
    * - CEO access (configRepo/env CEO IDs OR linked user account with role='ceo')
    * - Per-agent coordinator access (linked user account with allowed_agents)
+   * - Web dashboard authenticated user access (via DB users table)
    *
    * @param {string} userId
    * @param {string|null} platform
-   * @param {{ channelId?: string|null, parentChannelId?: string|null, boundAgentId?: string|null }} [scope={}]
+   * @param {{ channelId?: string|null, parentChannelId?: string|null, boundAgentId?: string|null, username?: string|null }} [scope={}]
    * @returns {Promise<{ isCeo: boolean, authorizedOperator: boolean, allowedAgentIds: string[], userRole: string|null, username: string|null }>}
    */
-  async resolveAccess(userId, platform, { channelId = null, parentChannelId = null, boundAgentId = null } = {}) {
+  async resolveAccess(userId, platform, { channelId = null, parentChannelId = null, boundAgentId = null, username = null } = {}) {
+    if (platform === 'web') {
+      return this.#resolveWebUserAccess(userId, { boundAgentId, username });
+    }
+
     if (!ALLOWED_OPERATOR_PLATFORMS.includes(platform)) {
       return { isCeo: false, authorizedOperator: false, allowedAgentIds: [], userRole: null, username: null };
     }
@@ -104,26 +109,7 @@ class OperatorAuthorizer {
       try {
         const linkedUser = await this.#userRepo.findByDiscordId(userId);
         if (linkedUser) {
-          if (linkedUser.role === UserRole.CEO) {
-            return {
-              isCeo: true,
-              authorizedOperator: true,
-              allowedAgentIds: ['*'],
-              userRole: linkedUser.role,
-              username: linkedUser.username,
-            };
-          }
-          const allowedAgentIds = Array.isArray(linkedUser.allowed_agents) ? [...linkedUser.allowed_agents] : [];
-          if (allowedAgentIds.length > 0) {
-            const canCoordinateBound = Boolean(boundAgentId && allowedAgentIds.includes(boundAgentId));
-            return {
-              isCeo: false,
-              authorizedOperator: canCoordinateBound,
-              allowedAgentIds,
-              userRole: linkedUser.role,
-              username: linkedUser.username,
-            };
-          }
+          return this.#formatLinkedUserAccess(linkedUser, boundAgentId);
         }
       } catch (err) {
         console.warn('[OperatorAuthorizer] UserRepository lookup failed:', err.message);
@@ -136,6 +122,74 @@ class OperatorAuthorizer {
       allowedAgentIds: [],
       userRole: null,
       username: null,
+    };
+  }
+
+  /**
+   * Resolve access for an authenticated web dashboard user via UserRepository.
+   * @param {string} userId
+   * @param {{ boundAgentId?: string|null, username?: string|null }} [scope={}]
+   */
+  async #resolveWebUserAccess(userId, { boundAgentId = null, username = null } = {}) {
+    if (!this.#userRepo) {
+      return { isCeo: false, authorizedOperator: false, allowedAgentIds: [], userRole: null, username: null };
+    }
+
+    try {
+      let linkedUser = null;
+      if (typeof this.#userRepo.findById === 'function') {
+        linkedUser = await this.#userRepo.findById(userId);
+      }
+      if (!linkedUser && username && typeof this.#userRepo.findByUsername === 'function') {
+        const byUsername = await this.#userRepo.findByUsername(username);
+        if (byUsername && !byUsername.deleted_at) {
+          linkedUser = byUsername;
+        }
+      }
+      if (linkedUser) {
+        return this.#formatLinkedUserAccess(linkedUser, boundAgentId);
+      }
+    } catch (err) {
+      console.warn('[OperatorAuthorizer] Web UserRepository lookup failed:', err.message);
+    }
+
+    return { isCeo: false, authorizedOperator: false, allowedAgentIds: [], userRole: null, username: null };
+  }
+
+  /**
+   * Map a UserRepository row into normalized operator access permissions.
+   * @param {object} linkedUser
+   * @param {string|null} boundAgentId
+   */
+  #formatLinkedUserAccess(linkedUser, boundAgentId = null) {
+    if (linkedUser.role === UserRole.CEO) {
+      return {
+        isCeo: true,
+        authorizedOperator: true,
+        allowedAgentIds: ['*'],
+        userRole: linkedUser.role,
+        username: linkedUser.username,
+      };
+    }
+
+    const allowedAgentIds = Array.isArray(linkedUser.allowed_agents) ? [...linkedUser.allowed_agents] : [];
+    if (allowedAgentIds.length > 0) {
+      const canCoordinateBound = Boolean(boundAgentId && allowedAgentIds.includes(boundAgentId));
+      return {
+        isCeo: false,
+        authorizedOperator: canCoordinateBound,
+        allowedAgentIds,
+        userRole: linkedUser.role,
+        username: linkedUser.username,
+      };
+    }
+
+    return {
+      isCeo: false,
+      authorizedOperator: false,
+      allowedAgentIds: [],
+      userRole: linkedUser.role || null,
+      username: linkedUser.username || null,
     };
   }
 

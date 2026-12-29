@@ -5,7 +5,7 @@ import { translate } from '@/lang';
 export const useChatStore = defineStore('chat', {
   state: () => ({
     messages: [],
-    activeModel: localStorage.getItem('dan_active_model') || 'gemini',
+    activeModel: localStorage.getItem('dan_active_model') || 'auto',
     loading: false,
   }),
   actions: {
@@ -25,7 +25,8 @@ export const useChatStore = defineStore('chat', {
 
       this.loading = true;
       try {
-        const chatResponse = await sendChatMessage(messageText, this.activeModel);
+        const selectedModel = this.activeModel === 'auto' ? null : this.activeModel;
+        const chatResponse = await sendChatMessage(messageText, selectedModel);
         this.messages.push({
           id: Date.now() + 1,
           role: 'assistant',

@@ -109,11 +109,13 @@ class AIService {
     openClawService,
     schedulerService = null,
     boundAgent = null,
+    model = null,
   }) {
     const { activeModel, systemPrompt: baseSystemPrompt } = await this.#resolveBaseConfig(platform);
+    const primaryModel = model && model !== 'auto' ? model : activeModel;
     const messages = await this.#contextBuilder.buildMessages(channelId, prompt);
 
-    console.log(`[AIService] agentChat | platform=${platform} model=${activeModel} user=${username}(${userId}) channel=${channelId} prompt="${prompt.slice(0, 80)}${prompt.length > 80 ? '…' : ''}"`);
+    console.log(`[AIService] agentChat | platform=${platform} model=${primaryModel} user=${username}(${userId}) channel=${channelId} prompt="${prompt.slice(0, 80)}${prompt.length > 80 ? '…' : ''}"`);
 
     const { systemPrompt, insightRepo } = await this.#contextBuilder.buildAgentSystemPrompt({
       baseSystemPrompt,
@@ -127,6 +129,7 @@ class AIService {
         channelId,
         parentChannelId,
         boundAgentId: boundAgent?.agentId || null,
+        username,
       })
       : {
         isCeo: this.#authorizer.isAuthorized(userId, platform, { channelId, parentChannelId }),
@@ -157,7 +160,7 @@ class AIService {
     let usedProvider;
     try {
       ({ result, usedProvider } = await this.#fallbackRunner.runAgentLoop({
-        primaryModel: activeModel,
+        primaryModel,
         messages,
         systemPrompt,
         openClawService,
@@ -166,7 +169,7 @@ class AIService {
         schedulerService,
       }));
     } catch (err) {
-      console.error(`[AIService] agentChat error (${activeModel}):`, err);
+      console.error(`[AIService] agentChat error (${primaryModel}):`, err);
       throw new Error(`AI orchestration unavailable: ${err?.message || 'no provider available'}`);
     }
 

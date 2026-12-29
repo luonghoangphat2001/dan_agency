@@ -47,7 +47,7 @@
         <div class="shrink-0 border-t border-slate-200/90 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md px-3 sm:px-4 py-3 sm:py-4">
             <div class="max-w-3xl mx-auto">
                 <form @submit.prevent="handleSend" class="flex items-end gap-2.5 sm:gap-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/10 px-3.5 sm:px-4 py-2.5 sm:py-3 transition shadow-sm">
-                    <textarea v-model="inputText" @keydown.enter.exact.prevent="handleSend" rows="1" :placeholder="$translate('manager.chat.input_placeholder')" class="flex-1 bg-transparent resize-none text-base sm:text-sm focus:outline-none text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 max-h-36 sm:max-h-40 leading-relaxed"></textarea>
+                    <textarea ref="textareaRef" :value="inputText" @input="handleInput" @compositionstart="isComposing = true" @compositionend="handleCompositionEnd" @keydown="handleKeydown" rows="1" :placeholder="$translate('manager.chat.input_placeholder')" class="flex-1 bg-transparent resize-none text-base sm:text-sm focus:outline-none text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 max-h-36 sm:max-h-40 leading-relaxed"></textarea>
                     <button type="submit" :disabled="!inputText.trim() || chatStore.loading" class="shrink-0 w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-xl sm:rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 shadow-sm shadow-indigo-600/30" :aria-label="$translate('manager.chat.send')">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <line x1="22" y1="2" x2="11" y2="13" />
@@ -70,6 +70,8 @@ const authStore = useAuthStore()
 const chatStore = useChatStore()
 const inputText = ref("")
 const chatContainer = ref(null)
+const textareaRef = ref(null)
+const isComposing = ref(false)
 
 const scrollToBottom = () => {
     nextTick(() => {
@@ -81,10 +83,44 @@ const scrollToBottom = () => {
 
 watch(() => chatStore.messages.length, scrollToBottom)
 
-const handleSend = async () => {
-    const text = inputText.value.trim()
-    if (!text || chatStore.loading) return
+const handleInput = (event) => {
+    inputText.value = event.target.value
+}
+
+const handleCompositionEnd = (event) => {
+    isComposing.value = false
+    inputText.value = event.target.value
+}
+
+const handleKeydown = (event) => {
+    if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) {
+        return
+    }
+    if (event.isComposing || event.keyCode === 229 || isComposing.value) {
+        return
+    }
+    event.preventDefault()
+    handleSend()
+}
+
+const clearInput = () => {
     inputText.value = ""
+    if (textareaRef.value) {
+        textareaRef.value.value = ""
+    }
+    nextTick(() => {
+        if (textareaRef.value && !inputText.value) {
+            textareaRef.value.value = ""
+        }
+    })
+}
+
+const handleSend = async () => {
+    const raw = textareaRef.value ? textareaRef.value.value : inputText.value
+    const text = String(raw || "").trim()
+    if (!text || chatStore.loading) return
+    isComposing.value = false
+    clearInput()
     await chatStore.sendMessage(text)
     scrollToBottom()
 }

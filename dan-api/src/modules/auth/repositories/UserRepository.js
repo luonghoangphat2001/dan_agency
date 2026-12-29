@@ -101,6 +101,21 @@ class UserRepository extends BaseRepository {
   }
 
   /**
+   * Lookup an active user by primary key ID.
+   * @param {number|string} id
+   * @returns {Promise<any|null>}
+   */
+  async findById(id) {
+    const numericId = Number(id);
+    if (!Number.isInteger(numericId) || numericId <= 0) return null;
+    const row = await this._db.queryOne(
+      'SELECT id, username, role, discord_id, allowed_agents, created_at, last_active FROM users WHERE id = ? AND deleted_at IS NULL LIMIT 1',
+      [numericId]
+    );
+    return UserRepository.#formatRow(row);
+  }
+
+  /**
    * Lookup an active user by linked Discord User ID.
    * @param {string} discordId
    * @returns {Promise<any|null>}
