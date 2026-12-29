@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('crypto');
 const ApiResponse = require('@utils/ApiResponse');
 
 /**
@@ -30,12 +31,14 @@ class ChatController {
     const userId = String(req.user?.userId || req.user?.id || 'web_user');
     const username = req.user?.username || 'Web User';
     const channelId = requestedChannelId ? String(requestedChannelId) : `web_${userId}`;
+    const messageId = `web_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
     const selectedModel = model && model !== 'auto' ? model : null;
 
     try {
       const response = typeof this.#aiService.agentChat === 'function'
         ? await this.#aiService.agentChat({
           channelId,
+          messageId,
           userId,
           username,
           prompt: message.trim(),

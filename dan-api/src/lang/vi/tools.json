@@ -137,6 +137,66 @@
     "question": "Câu hỏi phân tích chiến lược.",
     "scope": "Phạm vi phân tích (tuỳ chọn)."
   },
+  "company_categories": {
+    "description": "Xem và tìm kiếm danh sách danh mục sản phẩm (categories) trên hệ thống E-commerce.",
+    "search": "Từ khóa tìm kiếm theo tên hoặc slug danh mục.",
+    "perPage": "Số lượng kết quả tối đa (mặc định 20)."
+  },
+  "company_customers": {
+    "description": "Xem và tìm kiếm danh sách khách hàng (customers) theo tên, email hoặc số điện thoại.",
+    "search": "Từ khóa tìm kiếm theo tên, email hoặc SĐT khách hàng.",
+    "perPage": "Số lượng kết quả tối đa (mặc định 20)."
+  },
+  "company_product_manage": {
+    "description": "Tạo mới, cập nhật hoặc xóa sản phẩm (products). Yêu cầu quyền CEO hoặc phạm vi dan_logistics/dan_rnd và bắt buộc xác nhận 2 bước.",
+    "action": "Thao tác: create, update, hoặc delete.",
+    "id": "ID, SKU hoặc slug sản phẩm (bắt buộc khi update hoặc delete).",
+    "name": "Tên sản phẩm (bắt buộc khi create).",
+    "price": "Giá bán VND (bắt buộc khi create).",
+    "sku": "Mã SKU sản phẩm (tuỳ chọn, tự sinh nếu bỏ trống).",
+    "qty": "Số lượng tồn kho.",
+    "description_field": "Mô tả chi tiết sản phẩm.",
+    "category_id": "ID danh mục gắn cho sản phẩm.",
+    "is_visible": "Hiển thị sản phẩm trên cửa hàng (true/false).",
+    "reason": "Lý do xóa sản phẩm (tuỳ chọn)."
+  },
+  "company_category_manage": {
+    "description": "Tạo mới, cập nhật hoặc xóa danh mục sản phẩm (categories). Yêu cầu quyền CEO hoặc phạm vi dan_logistics/dan_rnd và bắt buộc xác nhận 2 bước.",
+    "action": "Thao tác: create, update, hoặc delete.",
+    "id": "ID hoặc slug danh mục (bắt buộc khi update hoặc delete).",
+    "name": "Tên danh mục (bắt buộc khi create).",
+    "slug": "Slug URL danh mục (tuỳ chọn).",
+    "parent_id": "ID danh mục cha (tuỳ chọn).",
+    "description_field": "Mô tả danh mục.",
+    "is_visible": "Hiển thị danh mục (true/false).",
+    "reason": "Lý do xóa danh mục (tuỳ chọn)."
+  },
+  "company_customer_manage": {
+    "description": "Tạo mới, cập nhật hoặc xóa khách hàng (customers). Yêu cầu quyền CEO hoặc phạm vi dan_cskh và bắt buộc xác nhận 2 bước.",
+    "action": "Thao tác: create, update, hoặc delete.",
+    "id": "ID hoặc email khách hàng (bắt buộc khi update hoặc delete).",
+    "name": "Họ tên khách hàng (bắt buộc khi create).",
+    "email": "Email khách hàng (bắt buộc khi create).",
+    "phone": "Số điện thoại khách hàng.",
+    "gender": "Giới tính khách hàng.",
+    "reason": "Lý do xóa khách hàng (tuỳ chọn)."
+  },
+  "company_order_manage": {
+    "description": "Tạo đơn hàng mới, cập nhật trạng thái/ghi chú đơn hàng hoặc hủy/xóa đơn hàng. Yêu cầu quyền CEO hoặc phạm vi dan_ops/dan_cskh và bắt buộc xác nhận 2 bước.",
+    "action": "Thao tác: create, update, hoặc delete.",
+    "id": "ID hoặc mã đơn hàng ORD-... (bắt buộc khi update hoặc delete).",
+    "customer_id": "ID khách hàng đặt đơn (tuỳ chọn).",
+    "customer_email": "Email khách hàng đặt đơn (tuỳ chọn).",
+    "status": "Trạng thái đơn: pending, new, processing, delivering, completed, cancelled, refunded.",
+    "internal_note": "Ghi chú nội bộ đơn hàng.",
+    "customer_notes": "Ghi chú của khách hàng.",
+    "reason": "Lý do hủy/xóa đơn hàng.",
+    "items": "Danh sách sản phẩm trong đơn hàng (bắt buộc khi create).",
+    "item_product_id": "ID sản phẩm.",
+    "item_sku": "Mã SKU sản phẩm.",
+    "item_qty": "Số lượng đặt mua.",
+    "item_unit_price": "Đơn giá tuỳ chỉnh VND (bỏ trống để lấy giá sản phẩm)."
+  },
   "agent_loop": {
     "final_synthesis_instruction": "Hãy tổng hợp lại những gì bạn đã tìm được và đưa ra câu trả lời cuối cùng.",
     "web_unavailable_instruction": "Web lookup is unavailable for this turn. Answer the general question from your existing knowledge in the user language. Do not invent current statistics, quotes, citations or URLs, or claim that browsing or another action succeeded. Explain uncertainty for time-sensitive facts. Return a normal text answer, not a tool call.",

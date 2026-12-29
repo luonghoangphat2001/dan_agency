@@ -133,6 +133,29 @@ class OpenClawService {
     return this.#get(`/orchestrator/v1/dashboard/company/${encodeURIComponent(resource)}${qs ? `?${qs}` : ''}`);
   }
 
+  /**
+   * Mutate (create, update, delete) a company ERP resource via OpenClaw.
+   * @param {'products'|'categories'|'customers'|'orders'} resource
+   * @param {'create'|'update'|'delete'} action
+   * @param {{ id?: string|number|null, payload?: object, idempotencyKey?: string|null }} [options={}]
+   */
+  async mutateCompanyResource(resource, action, { id = null, payload = {}, idempotencyKey = null } = {}) {
+    const methodMap = { create: 'post', update: 'put', delete: 'delete' };
+    const httpMethod = methodMap[action];
+    if (!httpMethod) {
+      throw new TypeError(`Unsupported company mutation action: ${action}`);
+    }
+    const path = action === 'create'
+      ? `/orchestrator/v1/dashboard/company/${encodeURIComponent(resource)}`
+      : `/orchestrator/v1/dashboard/company/${encodeURIComponent(resource)}/${encodeURIComponent(String(id))}`;
+
+    const headers = {};
+    if (idempotencyKey) {
+      headers['Idempotency-Key'] = String(idempotencyKey);
+    }
+    return this.#request(httpMethod, path, payload, headers);
+  }
+
   async getDashboardAgents() {
     return this.#get('/orchestrator/v1/dashboard/agents');
   }
@@ -225,16 +248,23 @@ class OpenClawService {
     return this.#request('post', path, body);
   }
 
-  async #request(httpMethod, path, body = undefined) {
+  async #request(httpMethod, path, body = undefined, extraHeaders = {}) {
     const method = path.slice(1);
     try {
       const config = {
-        headers: { Authorization: `Bearer ${this.#secret}` },
+        headers: { Authorization: `Bearer ${this.#secret}`, ...extraHeaders },
         timeout: this.#timeout,
       };
-      const resp = httpMethod === 'get'
-        ? await this.#httpClient.get(`${this.#baseUrl}${path}`, config)
-        : await this.#httpClient.post(`${this.#baseUrl}${path}`, body, config);
+      let resp;
+      if (httpMethod === 'get') {
+        resp = await this.#httpClient.get(`${this.#baseUrl}${path}`, config);
+      } else if (httpMethod === 'put') {
+        resp = await this.#httpClient.put(`${this.#baseUrl}${path}`, body, config);
+      } else if (httpMethod === 'delete') {
+        resp = await this.#httpClient.delete(`${this.#baseUrl}${path}`, { ...config, data: body });
+      } else {
+        resp = await this.#httpClient.post(`${this.#baseUrl}${path}`, body, config);
+      }
       return resp.data;
     } catch (err) {
       // axios error response

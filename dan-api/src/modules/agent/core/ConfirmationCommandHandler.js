@@ -2,9 +2,26 @@
 
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
 const GoalHorizon = require('@modules/agent/enums/goal-horizon.enum');
+const {
+  ERP_WRITE_TOOL_RESOURCE,
+  canAccessErpResource,
+} = require('@modules/agent/enums/erp-scope.enum');
 
 const CONFIRM_COMMAND_REGEX = /^(?:xác\s*nhận|xac\s*nhan|confirm)\s+(ACT-[A-Z0-9]{4,12})\b/i;
 const CANCEL_COMMAND_REGEX = /^(?:hủy|huy|cancel)\s+(ACT-[A-Z0-9]{4,12})\b/i;
+
+const ERP_ACTION_LABEL = Object.freeze({
+  create: 'Tạo mới',
+  update: 'Cập nhật',
+  delete: '⚠️ XÓA',
+});
+
+const ERP_RESOURCE_LABEL = Object.freeze({
+  products: 'sản phẩm',
+  categories: 'danh mục sản phẩm',
+  customers: 'khách hàng',
+  orders: 'đơn hàng',
+});
 
 /**
  * Deterministic 2-step confirmation & cancellation handler (Command Pattern).
@@ -41,9 +58,38 @@ class ConfirmationCommandHandler {
         return `Tạo mục tiêu "${args.title}" cho agent \`${args.agentId}\` (${args.horizon}, KPI: ${args.metric}=${args.targetValue})`;
       case AiToolName.AGENT_WORKFLOW_CONTROL:
         return `${args.action === 'pause' ? 'Tạm dừng' : 'Tiếp tục'} workflow \`${args.workflowId}\` (Lý do: ${args.reason})`;
+      case AiToolName.COMPANY_PRODUCT_MANAGE:
+      case AiToolName.COMPANY_CATEGORY_MANAGE:
+      case AiToolName.COMPANY_CUSTOMER_MANAGE:
+      case AiToolName.COMPANY_ORDER_MANAGE: {
+        const resource = ERP_WRITE_TOOL_RESOURCE[toolName];
+        const actLabel = ERP_ACTION_LABEL[args.action] || args.action;
+        const resLabel = ERP_RESOURCE_LABEL[resource] || resource;
+        const target = args.id ? ` \`${args.id}\`` : '';
+        const detail = this.#formatErpSummaryDetail(resource, args.action, args.payload || {});
+        return `${actLabel} ${resLabel}${target}${detail ? ` (${detail})` : ''}`;
+      }
       default:
         return `${toolName}(${JSON.stringify(args)})`;
     }
+  }
+
+  #formatErpSummaryDetail(resource, action, payload) {
+    if (action === 'delete') {
+      return payload.reason ? `Lý do: ${payload.reason}` : 'Xóa mềm khỏi hệ thống';
+    }
+    const parts = [];
+    if (payload.name) parts.push(`Tên: ${payload.name}`);
+    if (payload.sku) parts.push(`SKU: ${payload.sku}`);
+    if (payload.price !== undefined) parts.push(`Giá: ${Number(payload.price).toLocaleString('vi-VN')} VND`);
+    if (payload.qty !== undefined) parts.push(`SL: ${payload.qty}`);
+    if (payload.email) parts.push(`Email: ${payload.email}`);
+    if (payload.phone) parts.push(`SĐT: ${payload.phone}`);
+    if (payload.status) parts.push(`Trạng thái: ${payload.status}`);
+    if (Array.isArray(payload.items) && payload.items.length) {
+      parts.push(`${payload.items.length} sản phẩm`);
+    }
+    return parts.join(', ');
   }
 
   /**
@@ -215,6 +261,34 @@ class ConfirmationCommandHandler {
         ok: true,
         data: res,
         replyText: `✅ Đã ${args.action === 'pause' ? 'tạm dừng' : 'tiếp tục'} quy trình theo yêu cầu.`,
+      };
+    }
+
+    if (ERP_WRITE_TOOL_RESOURCE[toolName]) {
+      const resource = ERP_WRITE_TOOL_RESOURCE[toolName];
+      if (!canAccessErpResource(context, resource)) {
+        return {
+          ok: false,
+          replyText: `🔒 Bạn không có quyền thực thi thay đổi trên tài nguyên \`${resource}\`.`,
+        };
+      }
+      const res = await this.#openClaw.mutateCompanyResource(resource, args.action, {
+        id: args.id || null,
+        payload: args.payload || {},
+        idempotencyKey,
+      });
+      const item = res?.data || res || {};
+      const actLabel = ERP_ACTION_LABEL[args.action] || args.action;
+      const resLabel = ERP_RESOURCE_LABEL[resource] || resource;
+      const ref = item.number || item.sku || item.slug || item.email || item.id || args.id || '';
+      const namePart = item.name ? ` **${item.name}**` : '';
+      const totalPart = resource === 'orders' && item.total !== undefined
+        ? ` — Tổng: **${Number(item.total).toLocaleString('vi-VN')} ${item.currency || 'VND'}**`
+        : '';
+      return {
+        ok: true,
+        data: res,
+        replyText: `✅ ${actLabel} ${resLabel}${namePart}${ref ? ` (\`${ref}\`)` : ''}${totalPart} thành công.`,
       };
     }
 

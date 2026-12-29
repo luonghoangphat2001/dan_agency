@@ -11,6 +11,7 @@ const OpsAgentSpec = Object.freeze({
   displayName: 'Dan Ops',
   allowedActions: Object.freeze([
     AiToolName.COMPANY_ORDERS,
+    AiToolName.COMPANY_ORDER_MANAGE,
     AiToolName.COMPANY_OPERATIONS,
     AiToolName.AGENT_STATUS,
     AiToolName.AGENT_LIFECYCLE_CONTROL,

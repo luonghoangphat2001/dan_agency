@@ -11,6 +11,7 @@ const AgentRunTracer = require('@modules/agent/core/AgentRunTracer');
 const ConfirmationCommandHandler = require('@modules/agent/core/ConfirmationCommandHandler');
 const ActionDispatcher = require('@modules/agent/core/ActionDispatcher');
 const CompanyErpExecutor = require('@modules/agent/executors/CompanyErpExecutor');
+const CompanyErpWriteExecutor = require('@modules/agent/executors/CompanyErpWriteExecutor');
 const AgentControlExecutor = require('@modules/agent/executors/AgentControlExecutor');
 const ScheduleExecutor = require('@modules/agent/executors/ScheduleExecutor');
 const WebExecutor = require('@modules/agent/executors/WebExecutor');
@@ -60,6 +61,10 @@ class AgentLoop {
       new WebExecutor(openClawService),
       new MemoryExecutor(insightRepo),
       new CompanyErpExecutor(openClawService),
+      new CompanyErpWriteExecutor({
+        confirmationService,
+        confirmationHandler: this.#confirmationHandler,
+      }),
       new AgentControlExecutor({
         openClawService,
         confirmationService,

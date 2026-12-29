@@ -96,7 +96,18 @@ class ReadModelService {
   }
 
   async getCompanyResource(resource, params = {}) {
-    const allowed = ['metrics', 'products', 'inventory', 'orders', 'hrm', 'finance', 'logistics', 'operations'];
+    const allowed = [
+      'metrics',
+      'products',
+      'categories',
+      'customers',
+      'inventory',
+      'orders',
+      'hrm',
+      'finance',
+      'logistics',
+      'operations',
+    ];
     if (!allowed.includes(resource)) {
       throw new Error(`Unsupported company resource: ${resource}`);
     }
@@ -120,6 +131,43 @@ class ReadModelService {
       return response?.integration?.metrics || response;
     }
     return response?.data || response;
+  }
+
+  async mutateCompanyResource(resource, action, { id = null, payload = {}, idempotencyKey = null } = {}) {
+    const allowedResources = ['products', 'categories', 'customers', 'orders'];
+    if (!allowedResources.includes(resource)) {
+      throw new Error(`Unsupported mutable company resource: ${resource}`);
+    }
+    if (!this.ssotClient || typeof this.ssotClient.request !== 'function') {
+      throw new Error('Company Dashboard SSOT client is not configured');
+    }
+
+    const methodMap = { create: 'POST', update: 'PUT', delete: 'DELETE' };
+    const method = methodMap[action];
+    if (!method) {
+      throw new Error(`Unsupported mutation action: ${action}`);
+    }
+    if ((action === 'update' || action === 'delete') && !id) {
+      throw new Error(`Resource id is required for ${action} on ${resource}`);
+    }
+
+    const path = action === 'create'
+      ? `/api/v1/storefront/agents/${resource}`
+      : `/api/v1/storefront/agents/${resource}/${encodeURIComponent(String(id))}`;
+
+    const headers = {};
+    if (idempotencyKey) {
+      headers['X-Event-Id'] = String(idempotencyKey);
+      headers['Idempotency-Key'] = String(idempotencyKey);
+    }
+
+    return this.ssotClient.request({
+      method,
+      path,
+      body: action === 'delete' && (!payload || Object.keys(payload).length === 0) ? undefined : payload,
+      headers,
+      timeoutMs: 8000,
+    });
   }
 
   /**

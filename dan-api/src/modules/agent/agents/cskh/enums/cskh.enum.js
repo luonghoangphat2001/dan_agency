@@ -10,6 +10,10 @@ const CskhAgentSpec = Object.freeze({
   badge: '🎧 **[Dan CSKH]**',
   displayName: 'Dan CSKH',
   allowedActions: Object.freeze([
+    AiToolName.COMPANY_CUSTOMERS,
+    AiToolName.COMPANY_ORDERS,
+    AiToolName.COMPANY_CUSTOMER_MANAGE,
+    AiToolName.COMPANY_ORDER_MANAGE,
     AiToolName.COMPANY_OPERATIONS,
     AiToolName.SCHEDULE_MANAGE,
     AiToolName.AGENT_STATUS,

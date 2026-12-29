@@ -139,6 +139,21 @@ class DashboardController extends BaseController {
     return this.ok(res, { data });
   }
 
+  async mutateCompanyResource(req, res) {
+    const resource = String(req.params?.resource || '').trim().toLowerCase();
+    const id = req.params?.id ? String(req.params.id).trim() : null;
+    const method = String(req.method || '').toUpperCase();
+    const action = method === 'POST' ? 'create' : (method === 'PUT' ? 'update' : 'delete');
+    const idempotencyKey = req.headers['idempotency-key'] || req.headers['x-idempotency-key'] || null;
+
+    const result = await this.readModelService.mutateCompanyResource(resource, action, {
+      id,
+      payload: req.body || {},
+      idempotencyKey,
+    });
+    return this.ok(res, result);
+  }
+
   async updateRuntimeConfig(req, res) {
     if (typeof this.readModelService.updateRuntimeConfig !== 'function') {
       return this.ok(res, { updated: false });

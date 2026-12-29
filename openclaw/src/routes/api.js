@@ -152,6 +152,9 @@ function createApiRouter(controllers = {}) {
     dashboardRouter.get('/workflows', dashboardController.getWorkflows.bind(dashboardController));
     dashboardRouter.get('/workflows/:workflowId', dashboardController.getWorkflowDetail.bind(dashboardController));
     dashboardRouter.get('/company/:resource', dashboardController.getCompanyResource.bind(dashboardController));
+    dashboardRouter.post('/company/:resource', dashboardController.mutateCompanyResource.bind(dashboardController));
+    dashboardRouter.put('/company/:resource/:id', dashboardController.mutateCompanyResource.bind(dashboardController));
+    dashboardRouter.delete('/company/:resource/:id', dashboardController.mutateCompanyResource.bind(dashboardController));
     dashboardRouter.post('/runtime-config', dashboardController.updateRuntimeConfig.bind(dashboardController));
     dashboardRouter.get('/metrics', dashboardController.metrics.bind(dashboardController));
     dashboardRouter.get('/capabilities', dashboardController.capabilities.bind(dashboardController));

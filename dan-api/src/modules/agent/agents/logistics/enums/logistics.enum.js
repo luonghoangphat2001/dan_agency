@@ -10,8 +10,12 @@ const LogisticsAgentSpec = Object.freeze({
   badge: '🚚 **[Dan Logistics]**',
   displayName: 'Dan Logistics',
   allowedActions: Object.freeze([
+    AiToolName.COMPANY_PRODUCTS,
+    AiToolName.COMPANY_CATEGORIES,
     AiToolName.COMPANY_INVENTORY,
     AiToolName.COMPANY_LOGISTICS,
+    AiToolName.COMPANY_PRODUCT_MANAGE,
+    AiToolName.COMPANY_CATEGORY_MANAGE,
     AiToolName.AGENT_STATUS,
     AiToolName.AGENT_TASK_ASSIGN,
     AiToolName.AGENT_GOAL_CREATE,

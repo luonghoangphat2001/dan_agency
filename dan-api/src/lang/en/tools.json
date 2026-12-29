@@ -137,6 +137,66 @@
     "question": "Strategic analysis question.",
     "scope": "Optional analysis scope."
   },
+  "company_categories": {
+    "description": "List and search product categories in the E-commerce system.",
+    "search": "Search keyword by category name or slug.",
+    "perPage": "Maximum number of results (default 20)."
+  },
+  "company_customers": {
+    "description": "List and search customers by name, email, or phone number.",
+    "search": "Search keyword by customer name, email, or phone.",
+    "perPage": "Maximum number of results (default 20)."
+  },
+  "company_product_manage": {
+    "description": "Create, update, or delete products. Requires CEO or dan_logistics/dan_rnd scope and 2-step confirmation.",
+    "action": "Operation: create, update, or delete.",
+    "id": "Product ID, SKU, or slug (required for update or delete).",
+    "name": "Product name (required for create).",
+    "price": "Selling price in VND (required for create).",
+    "sku": "Product SKU (optional, auto-generated if omitted).",
+    "qty": "Stock quantity.",
+    "description_field": "Product description.",
+    "category_id": "Category ID to link to the product.",
+    "is_visible": "Storefront visibility (true/false).",
+    "reason": "Optional deletion reason."
+  },
+  "company_category_manage": {
+    "description": "Create, update, or delete product categories. Requires CEO or dan_logistics/dan_rnd scope and 2-step confirmation.",
+    "action": "Operation: create, update, or delete.",
+    "id": "Category ID or slug (required for update or delete).",
+    "name": "Category name (required for create).",
+    "slug": "Optional category URL slug.",
+    "parent_id": "Optional parent category ID.",
+    "description_field": "Category description.",
+    "is_visible": "Category visibility (true/false).",
+    "reason": "Optional deletion reason."
+  },
+  "company_customer_manage": {
+    "description": "Create, update, or delete customers. Requires CEO or dan_cskh scope and 2-step confirmation.",
+    "action": "Operation: create, update, or delete.",
+    "id": "Customer ID or email (required for update or delete).",
+    "name": "Customer full name (required for create).",
+    "email": "Customer email address (required for create).",
+    "phone": "Customer phone number.",
+    "gender": "Customer gender.",
+    "reason": "Optional deletion reason."
+  },
+  "company_order_manage": {
+    "description": "Create, update, or delete/cancel orders. Requires CEO or dan_ops/dan_cskh scope and 2-step confirmation.",
+    "action": "Operation: create, update, or delete.",
+    "id": "Order ID or order number ORD-... (required for update or delete).",
+    "customer_id": "Optional customer ID.",
+    "customer_email": "Optional customer email.",
+    "status": "Order status: pending, new, processing, delivering, completed, cancelled, refunded.",
+    "internal_note": "Internal staff note.",
+    "customer_notes": "Customer note.",
+    "reason": "Cancellation/deletion reason.",
+    "items": "Order items array (required for create).",
+    "item_product_id": "Product ID.",
+    "item_sku": "Product SKU.",
+    "item_qty": "Item quantity.",
+    "item_unit_price": "Optional custom unit price in VND."
+  },
   "agent_loop": {
     "final_synthesis_instruction": "Synthesize what you have discovered and provide the final answer.",
     "web_unavailable_instruction": "Web lookup is unavailable for this turn. Answer the general question from your existing knowledge in the user language. Do not invent current statistics, quotes, citations or URLs, or claim that browsing or another action succeeded. Explain uncertainty for time-sensitive facts. Return a normal text answer, not a tool call.",

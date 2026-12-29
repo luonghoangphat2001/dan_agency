@@ -3,10 +3,13 @@
 const localization = require('@lang');
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
 const ActionExecutor = require('@modules/agent/interfaces/ActionExecutor');
+const { canAccessErpResource } = require('@modules/agent/enums/erp-scope.enum');
 
 const SUPPORTED_TOOLS = Object.freeze([
   AiToolName.COMPANY_DASHBOARD_METRICS,
   AiToolName.COMPANY_PRODUCTS,
+  AiToolName.COMPANY_CATEGORIES,
+  AiToolName.COMPANY_CUSTOMERS,
   AiToolName.COMPANY_INVENTORY,
   AiToolName.COMPANY_ORDERS,
   AiToolName.COMPANY_HRM,
@@ -17,7 +20,7 @@ const SUPPORTED_TOOLS = Object.freeze([
 
 /**
  * Cohesive domain executor for internal company ERP tools (`company_*`).
- * Owns both CEO-gated execution via OpenClaw and Vietnamese reply formatting.
+ * Owns both CEO-gated / scoped-agent execution via OpenClaw and Vietnamese reply formatting.
  */
 class CompanyErpExecutor extends ActionExecutor {
   /** @type {import('@modules/openclaw/services/OpenClawService')} */
@@ -33,16 +36,16 @@ class CompanyErpExecutor extends ActionExecutor {
   }
 
   async execute(toolName, args, context) {
-    if (!context?.isCeo && !context?.authorizedOperator) {
+    const resource = toolName === AiToolName.COMPANY_DASHBOARD_METRICS
+      ? 'metrics'
+      : toolName.replace(/^company_/, '');
+    if (!context?.authorizedOperator && !canAccessErpResource(context, resource)) {
       return JSON.stringify({
         ok: false,
         code: 'permission_denied',
         message: 'Company operational data is restricted to authorized CEO or agent coordinators.',
       });
     }
-    const resource = toolName === AiToolName.COMPANY_DASHBOARD_METRICS
-      ? 'metrics'
-      : toolName.replace(/^company_/, '');
     return this.#openClaw.getCompanyResource(resource, args);
   }
 
@@ -52,6 +55,10 @@ class CompanyErpExecutor extends ActionExecutor {
         return this.#formatMetrics(data.data || data);
       case AiToolName.COMPANY_PRODUCTS:
         return this.#formatProducts(data.data?.data || data.data?.items || []);
+      case AiToolName.COMPANY_CATEGORIES:
+        return this.#formatCategories(data.data || data);
+      case AiToolName.COMPANY_CUSTOMERS:
+        return this.#formatCustomers(data.data || data);
       case AiToolName.COMPANY_INVENTORY:
         return this.#formatInventory(data.data || data);
       case AiToolName.COMPANY_ORDERS:
@@ -88,6 +95,27 @@ class CompanyErpExecutor extends ActionExecutor {
       return `• **${p.name}** (\`${p.sku}\`) — ${price} VND | Tồn kho: **${stock}** (${status})`;
     });
     return `${localization.t('tools.company_products.list_header', { count: items.length })}\n\n${lines.join('\n')}`;
+  }
+
+  #formatCategories(payload) {
+    const items = payload.items || [];
+    const header = `🗂️ **Danh mục sản phẩm** (Tổng: ${payload.summary?.total ?? items.length})`;
+    if (!items.length) return `${header}\n\nKhông có danh mục nào phù hợp.`;
+    const lines = items.slice(0, 15).map((c) =>
+      `• **${c.name}** (#${c.id}, \`${c.slug}\`) — ${c.products_count ?? 0} SP ${c.is_visible ? '✅' : '🙈'}`
+    );
+    return `${header}\n\n${lines.join('\n')}`;
+  }
+
+  #formatCustomers(payload) {
+    const items = payload.items || [];
+    const header = `👤 **Khách hàng** (Tổng: ${payload.summary?.total ?? items.length})`;
+    if (!items.length) return `${header}\n\nKhông có khách hàng nào phù hợp.`;
+    const lines = items.slice(0, 15).map((u) => {
+      const contact = [u.phone, u.email].filter(Boolean).join(' | ');
+      return `• **${u.name}** (#${u.id}) — ${contact}`;
+    });
+    return `${header}\n\n${lines.join('\n')}`;
   }
 
   #formatInventory(payload) {

@@ -102,6 +102,113 @@ class ToolRegistry {
         },
         required: [],
       },
+      company_categories: {
+        description: localization.t('tools.company_categories.description'),
+        properties: {
+          search: { type: 'string', description: localization.t('tools.company_categories.search') },
+          perPage: { type: 'number', description: localization.t('tools.company_categories.perPage') },
+        },
+        required: [],
+      },
+      company_customers: {
+        description: localization.t('tools.company_customers.description'),
+        properties: {
+          search: { type: 'string', description: localization.t('tools.company_customers.search') },
+          perPage: { type: 'number', description: localization.t('tools.company_customers.perPage') },
+        },
+        required: [],
+      },
+      company_product_manage: {
+        description: localization.t('tools.company_product_manage.description'),
+        properties: {
+          action: {
+            type: 'string',
+            enum: ['create', 'update', 'delete'],
+            description: localization.t('tools.company_product_manage.action'),
+          },
+          id: { type: 'string', description: localization.t('tools.company_product_manage.id') },
+          name: { type: 'string', description: localization.t('tools.company_product_manage.name') },
+          price: { type: 'number', description: localization.t('tools.company_product_manage.price') },
+          sku: { type: 'string', description: localization.t('tools.company_product_manage.sku') },
+          qty: { type: 'number', description: localization.t('tools.company_product_manage.qty') },
+          description: { type: 'string', description: localization.t('tools.company_product_manage.description_field') },
+          category_id: { type: 'number', description: localization.t('tools.company_product_manage.category_id') },
+          is_visible: { type: 'boolean', description: localization.t('tools.company_product_manage.is_visible') },
+          reason: { type: 'string', description: localization.t('tools.company_product_manage.reason') },
+        },
+        required: ['action'],
+      },
+      company_category_manage: {
+        description: localization.t('tools.company_category_manage.description'),
+        properties: {
+          action: {
+            type: 'string',
+            enum: ['create', 'update', 'delete'],
+            description: localization.t('tools.company_category_manage.action'),
+          },
+          id: { type: 'string', description: localization.t('tools.company_category_manage.id') },
+          name: { type: 'string', description: localization.t('tools.company_category_manage.name') },
+          slug: { type: 'string', description: localization.t('tools.company_category_manage.slug') },
+          parent_id: { type: 'number', description: localization.t('tools.company_category_manage.parent_id') },
+          description: { type: 'string', description: localization.t('tools.company_category_manage.description_field') },
+          is_visible: { type: 'boolean', description: localization.t('tools.company_category_manage.is_visible') },
+          reason: { type: 'string', description: localization.t('tools.company_category_manage.reason') },
+        },
+        required: ['action'],
+      },
+      company_customer_manage: {
+        description: localization.t('tools.company_customer_manage.description'),
+        properties: {
+          action: {
+            type: 'string',
+            enum: ['create', 'update', 'delete'],
+            description: localization.t('tools.company_customer_manage.action'),
+          },
+          id: { type: 'string', description: localization.t('tools.company_customer_manage.id') },
+          name: { type: 'string', description: localization.t('tools.company_customer_manage.name') },
+          email: { type: 'string', description: localization.t('tools.company_customer_manage.email') },
+          phone: { type: 'string', description: localization.t('tools.company_customer_manage.phone') },
+          gender: { type: 'string', description: localization.t('tools.company_customer_manage.gender') },
+          reason: { type: 'string', description: localization.t('tools.company_customer_manage.reason') },
+        },
+        required: ['action'],
+      },
+      company_order_manage: {
+        description: localization.t('tools.company_order_manage.description'),
+        properties: {
+          action: {
+            type: 'string',
+            enum: ['create', 'update', 'delete'],
+            description: localization.t('tools.company_order_manage.action'),
+          },
+          id: { type: 'string', description: localization.t('tools.company_order_manage.id') },
+          customer_id: { type: 'number', description: localization.t('tools.company_order_manage.customer_id') },
+          customer_email: { type: 'string', description: localization.t('tools.company_order_manage.customer_email') },
+          status: {
+            type: 'string',
+            enum: ['pending', 'new', 'processing', 'delivering', 'completed', 'cancelled', 'refunded'],
+            description: localization.t('tools.company_order_manage.status'),
+          },
+          internal_note: { type: 'string', description: localization.t('tools.company_order_manage.internal_note') },
+          customer_notes: { type: 'string', description: localization.t('tools.company_order_manage.customer_notes') },
+          reason: { type: 'string', description: localization.t('tools.company_order_manage.reason') },
+          items: {
+            type: 'array',
+            description: localization.t('tools.company_order_manage.items'),
+            items: {
+              type: 'object',
+              properties: {
+                product_id: { type: 'number', description: localization.t('tools.company_order_manage.item_product_id') },
+                sku: { type: 'string', description: localization.t('tools.company_order_manage.item_sku') },
+                qty: { type: 'number', description: localization.t('tools.company_order_manage.item_qty') },
+                unit_price: { type: 'number', description: localization.t('tools.company_order_manage.item_unit_price') },
+              },
+              required: ['qty'],
+            },
+          },
+        },
+        required: ['action'],
+      },
       company_inventory: {
         description: localization.t('tools.company_inventory.description'),
         properties: {

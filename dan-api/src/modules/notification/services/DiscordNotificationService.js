@@ -92,9 +92,15 @@ class DiscordNotificationService {
   }
 
   async #deliver(notification) {
+    const isOrderAlert = notification.source === 'ecm-orders';
     const channelId = notification.channel_id ||
-      this.#configRepo.get('openclaw_discord_channel_id') ||
-      this.#configRepo.get('schedule_discord_channel_id');
+      (isOrderAlert
+        ? (this.#configRepo.get('ceo_order_discord_channel_id') ||
+          this.#configRepo.get('discord_channel_dan_ops') ||
+          this.#configRepo.get('openclaw_discord_channel_id') ||
+          this.#configRepo.get('schedule_discord_channel_id'))
+        : (this.#configRepo.get('openclaw_discord_channel_id') ||
+          this.#configRepo.get('schedule_discord_channel_id')));
 
     if (!channelId) {
       throw new Error('No Discord notification channel configured');

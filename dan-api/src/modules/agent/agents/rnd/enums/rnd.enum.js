@@ -11,6 +11,9 @@ const RndAgentSpec = Object.freeze({
   displayName: 'Dan R&D',
   allowedActions: Object.freeze([
     AiToolName.COMPANY_PRODUCTS,
+    AiToolName.COMPANY_CATEGORIES,
+    AiToolName.COMPANY_PRODUCT_MANAGE,
+    AiToolName.COMPANY_CATEGORY_MANAGE,
     AiToolName.WEB_SEARCH,
     AiToolName.AGENT_STATUS,
     AiToolName.AGENT_TASK_ASSIGN,
