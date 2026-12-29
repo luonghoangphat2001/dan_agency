@@ -6,17 +6,20 @@
 class ApprovalCommandService {
   #openClaw;
   #allowedUserIds;
+  #isAuthorizedUser;
   #guildId;
   #channelId;
 
   constructor({
     openClawService,
     allowedUserIds,
+    isAuthorizedUser = null,
     guildId = '',
     channelId = '',
   }) {
     this.#openClaw = openClawService;
     this.#allowedUserIds = new Set(allowedUserIds || []);
+    this.#isAuthorizedUser = typeof isAuthorizedUser === 'function' ? isAuthorizedUser : null;
     this.#guildId = String(guildId || '');
     this.#channelId = String(channelId || '');
   }
@@ -30,7 +33,7 @@ class ApprovalCommandService {
     guildId,
     channelId,
   }) {
-    this.#authorize({
+    await this.#authorize({
       userId,
       guildId,
       channelId,
@@ -48,8 +51,11 @@ class ApprovalCommandService {
     return `✅ Approval \`${approval.approval_id}\` ${label} (version ${approval.decision_version}).`;
   }
 
-  #authorize({ userId, guildId, channelId }) {
-    if (!this.#allowedUserIds.has(String(userId))) {
+  async #authorize({ userId, guildId, channelId }) {
+    const isAllowed = this.#isAuthorizedUser
+      ? await this.#isAuthorizedUser(String(userId), { channelId })
+      : this.#allowedUserIds.has(String(userId));
+    if (!isAllowed) {
       throw new ApprovalAuthorizationError('Chỉ CEO được phép duyệt tác vụ.');
     }
     if (this.#guildId && String(guildId) !== this.#guildId) {

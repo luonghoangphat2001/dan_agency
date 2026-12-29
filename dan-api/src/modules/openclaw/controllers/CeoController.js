@@ -4,6 +4,10 @@ const defaultDailyBriefService = require('@modules/agent/DailyBriefService');
 const defaultAiEngineClient = require('@modules/ai/services/AIEngineClient');
 const ApiResponse = require('@utils/ApiResponse');
 const UserRole = require('@modules/auth/enums/user-role.enum');
+const AgentId = require('@modules/agent/enums/agent-id.enum');
+const AgentRegistry = require('@modules/agent/core/AgentRegistry');
+
+const DISCORD_SNOWFLAKE_REGEX = /^\d{15,22}$/;
 
 const DOMAIN_CONFIG_KEYS = Object.freeze({
   ecommerceApiUrl: { key: 'domain_ecommerce_api', fallback: () => process.env.ECOMMERCE_API_URL || 'https://ecm.playerhub.io.vn' },
@@ -54,6 +58,7 @@ class CeoController {
     this.getGovernance = this.getGovernance.bind(this);
     this.updateDomains = this.updateDomains.bind(this);
     this.updateUserRole = this.updateUserRole.bind(this);
+    this.updateUserAccess = this.updateUserAccess.bind(this);
     this.updateActors = this.updateActors.bind(this);
   }
 
@@ -192,6 +197,11 @@ class CeoController {
       const domains = this.#readDomains();
       const actors = this.#readActors();
       const users = this.#userRepo ? await this.#userRepo.findAll() : [];
+      const availableAgents = new AgentRegistry().list().map((agent) => ({
+        agentId: agent.agentId,
+        displayName: agent.spec.displayName,
+        badge: agent.spec.badge,
+      }));
 
       let integration = null;
       if (this.#openClawService && typeof this.#openClawService.getDashboardOverview === 'function') {
@@ -207,7 +217,7 @@ class CeoController {
         }
       }
 
-      return ApiResponse.success(response, { domains, actors, users, integration });
+      return ApiResponse.success(response, { domains, actors, users, availableAgents, integration });
     } catch (error) {
       nextFunction(error);
     }
@@ -295,6 +305,105 @@ class CeoController {
       const users = await this.#userRepo.findAll();
 
       return ApiResponse.success(response, { username, role, users }, `Đã cập nhật quyền '${role}' cho '${username}'.`);
+    } catch (error) {
+      nextFunction(error);
+    }
+  }
+
+  /**
+   * PUT /api/ceo/governance/users/:username/access
+   * Updates role, linked Discord User ID, and per-agent orchestration permissions for a user.
+   */
+  async updateUserAccess(request, response, nextFunction) {
+    try {
+      const { username } = request.params;
+      const body = request.body || {};
+      const allowedRoles = Object.values(UserRole);
+      const validAgentIds = Object.values(AgentId);
+
+      if (!this.#userRepo) {
+        return ApiResponse.badRequest(response, 'User repository unavailable.', 'UNAVAILABLE');
+      }
+
+      const target = await this.#userRepo.findByUsername(username);
+      if (!target) {
+        return ApiResponse.notFound(response, `User '${username}' not found.`, 'USER_NOT_FOUND');
+      }
+
+      const nextRole = body.role !== undefined ? body.role : target.role;
+      if (!allowedRoles.includes(nextRole)) {
+        return ApiResponse.badRequest(response, `Role must be one of: ${allowedRoles.join(', ')}`, 'INVALID_ROLE');
+      }
+
+      const currentUsername = request.user?.username || request.session?.username;
+      if (username === currentUsername && nextRole !== UserRole.CEO && nextRole !== UserRole.ADMIN) {
+        return ApiResponse.badRequest(response, 'Không thể tự hạ quyền quản trị của chính mình.', 'SELF_DEMOTION_FORBIDDEN');
+      }
+
+      if (target.role === UserRole.CEO && nextRole !== UserRole.CEO) {
+        const ceoCount = await this.#userRepo.countByRole(UserRole.CEO);
+        if (ceoCount <= 1) {
+          return ApiResponse.badRequest(response, 'Hệ thống cần ít nhất 1 tài khoản giữ quyền CEO.', 'LAST_CEO_FORBIDDEN');
+        }
+      }
+
+      let cleanDiscordId;
+      if (body.discordId !== undefined) {
+        const rawDiscordId = String(body.discordId || '').trim();
+        if (rawDiscordId && !DISCORD_SNOWFLAKE_REGEX.test(rawDiscordId)) {
+          return ApiResponse.badRequest(
+            response,
+            'Discord User ID phải là chuỗi số từ 15–22 chữ số.',
+            'INVALID_DISCORD_ID'
+          );
+        }
+        if (rawDiscordId && typeof this.#userRepo.findByDiscordId === 'function') {
+          const owner = await this.#userRepo.findByDiscordId(rawDiscordId);
+          if (owner && owner.username !== username) {
+            return ApiResponse.badRequest(
+              response,
+              `Discord ID '${rawDiscordId}' đã được gắn cho tài khoản '${owner.username}'.`,
+              'DISCORD_ID_IN_USE'
+            );
+          }
+        }
+        cleanDiscordId = rawDiscordId || null;
+      }
+
+      let cleanAllowedAgents;
+      if (body.allowedAgents !== undefined) {
+        if (!Array.isArray(body.allowedAgents)) {
+          return ApiResponse.badRequest(response, 'allowedAgents must be an array of agent IDs.', 'INVALID_ALLOWED_AGENTS');
+        }
+        const invalidAgents = body.allowedAgents.filter((id) => !validAgentIds.includes(id));
+        if (invalidAgents.length > 0) {
+          return ApiResponse.badRequest(
+            response,
+            `Invalid agent IDs: ${invalidAgents.join(', ')}`,
+            'INVALID_ALLOWED_AGENTS'
+          );
+        }
+        cleanAllowedAgents = [...new Set(body.allowedAgents)];
+      }
+
+      await this.#userRepo.updateAccess(username, {
+        role: nextRole,
+        ...(cleanDiscordId !== undefined ? { discordId: cleanDiscordId } : {}),
+        ...(cleanAllowedAgents !== undefined ? { allowedAgents: cleanAllowedAgents } : {}),
+      });
+
+      const users = await this.#userRepo.findAll();
+      return ApiResponse.success(
+        response,
+        {
+          username,
+          role: nextRole,
+          discordId: cleanDiscordId !== undefined ? cleanDiscordId : target.discord_id,
+          allowedAgents: cleanAllowedAgents !== undefined ? cleanAllowedAgents : (target.allowed_agents || []),
+          users,
+        },
+        `Đã cập nhật quyền truy cập Discord & Agent cho '${username}'.`
+      );
     } catch (error) {
       nextFunction(error);
     }

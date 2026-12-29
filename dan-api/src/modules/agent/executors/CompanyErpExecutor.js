@@ -33,11 +33,11 @@ class CompanyErpExecutor extends ActionExecutor {
   }
 
   async execute(toolName, args, context) {
-    if (!context?.authorizedOperator) {
+    if (!context?.isCeo && !context?.authorizedOperator) {
       return JSON.stringify({
         ok: false,
         code: 'permission_denied',
-        message: 'Company operational data is restricted to authorized CEO operators.',
+        message: 'Company operational data is restricted to authorized CEO or agent coordinators.',
       });
     }
     const resource = toolName === AiToolName.COMPANY_DASHBOARD_METRICS

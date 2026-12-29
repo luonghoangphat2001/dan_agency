@@ -29,7 +29,7 @@ async function createServices(repositories) {
     await userRepo.ensureDefaultAdmin();
   }
 
-  const aiService = new AIService(configRepo, conversationRepo, insightRepo);
+  const aiService = new AIService(configRepo, conversationRepo, insightRepo, null, { userRepo });
   const openClaw = new OpenClawService(
     config.openclaw.apiUrl,
     config.openclaw.apiSecret,

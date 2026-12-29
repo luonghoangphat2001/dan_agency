@@ -67,9 +67,15 @@ class ConfirmationCommandHandler {
     return this.#handleConfirm(confirmMatch[1], context, tracer);
   }
 
+  #hasConfirmPermission(context) {
+    if (!context) return false;
+    if (context.isCeo || context.authorizedOperator) return true;
+    return Array.isArray(context.allowedAgentIds) && context.allowedAgentIds.length > 0;
+  }
+
   #handleCancel(actionId, context) {
-    if (!context?.authorizedOperator) {
-      return '❌ Chỉ CEO mới có quyền hủy lệnh điều khiển agent.';
+    if (!this.#hasConfirmPermission(context)) {
+      return '❌ Chỉ CEO hoặc thành viên được ủy quyền điều phối agent mới có quyền hủy lệnh.';
     }
     const res = this.#confirmationService.cancel({
       actionId,
@@ -82,8 +88,8 @@ class ConfirmationCommandHandler {
   }
 
   async #handleConfirm(actionId, context, tracer) {
-    if (!context?.authorizedOperator) {
-      return '❌ Chỉ CEO mới có quyền xác nhận lệnh điều khiển agent.';
+    if (!this.#hasConfirmPermission(context)) {
+      return '❌ Chỉ CEO hoặc thành viên được ủy quyền điều phối agent mới có quyền xác nhận lệnh.';
     }
 
     const check = this.#confirmationService.consume({

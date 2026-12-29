@@ -38,13 +38,13 @@ class AIService {
     conversationRepo,
     insightRepo = null,
     skillService = null,
-    { fallbackRunner = null, authorizer = null, contextBuilder = null } = {}
+    { fallbackRunner = null, authorizer = null, contextBuilder = null, userRepo = null } = {}
   ) {
     this.#configRepo = configRepo;
     this.#conversationRepo = conversationRepo;
     this.#skillService = skillService || new SkillService();
     this.#fallbackRunner = fallbackRunner || new ProviderFallbackRunner(configRepo, this.#skillService);
-    this.#authorizer = authorizer || new OperatorAuthorizer(configRepo);
+    this.#authorizer = authorizer || new OperatorAuthorizer(configRepo, process.env, userRepo);
     this.#contextBuilder = contextBuilder || new PromptContextBuilder({
       conversationRepo,
       insightRepo,
@@ -122,6 +122,20 @@ class AIService {
       boundAgent,
     });
 
+    const access = typeof this.#authorizer.resolveAccess === 'function'
+      ? await this.#authorizer.resolveAccess(userId, platform, {
+        channelId,
+        parentChannelId,
+        boundAgentId: boundAgent?.agentId || null,
+      })
+      : {
+        isCeo: this.#authorizer.isAuthorized(userId, platform, { channelId, parentChannelId }),
+        authorizedOperator: this.#authorizer.isAuthorized(userId, platform, { channelId, parentChannelId }),
+        allowedAgentIds: [],
+        userRole: null,
+        username: null,
+      };
+
     const context = {
       userId,
       platform: platform || 'unknown',
@@ -131,7 +145,11 @@ class AIService {
       username,
       boundAgentId: boundAgent?.agentId || null,
       forcedAllowedToolNames: Array.isArray(boundAgent?.allowedTools) ? [...boundAgent.allowedTools] : null,
-      authorizedOperator: this.#authorizer.isAuthorized(userId, platform, { channelId, parentChannelId }),
+      isCeo: access.isCeo,
+      authorizedOperator: access.authorizedOperator,
+      allowedAgentIds: access.allowedAgentIds,
+      linkedUsername: access.username,
+      linkedRole: access.userRole,
     };
 
     const t0 = Date.now();

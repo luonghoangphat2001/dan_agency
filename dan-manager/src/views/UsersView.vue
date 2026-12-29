@@ -43,7 +43,7 @@
                     <span>{{ $translate('manager.users.add_user') }}</span>
                 </h2>
                 <p>{{ $translate('manager.users.subtitle') }}</p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                     <label><span>{{ $translate('manager.users.username') }}</span><input v-model.trim="newUser.username" required placeholder="john_doe" class="field" /></label>
                     <label><span>{{ $translate('auth.password') }}</span><input v-model="newUser.password" required minlength="6" type="password" placeholder="••••••••" class="field" /></label>
                     <label>
@@ -51,8 +51,10 @@
                         <select v-model="newUser.role" class="field">
                             <option value="user">{{ $translate('manager.users.role_user') }}</option>
                             <option value="admin">{{ $translate('manager.users.role_admin') }}</option>
+                            <option value="ceo">{{ $translate('manager.users.role_ceo') }}</option>
                         </select>
                     </label>
+                    <label><span>{{ $translate('manager.users.discord_id') }}</span><input v-model.trim="newUser.discordId" inputmode="numeric" :placeholder="$translate('manager.users.discord_id_placeholder')" class="field font-mono" /></label>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <button class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2">
@@ -74,8 +76,16 @@
                         <div class="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shrink-0">{{ user.username?.charAt(0).toUpperCase() }}</div>
                         <div class="flex-1 min-w-0">
                             <div class="text-sm font-medium flex items-center gap-2 text-gray-900 dark:text-gray-100">{{ user.username }}<span v-if="user.username === auth.username" class="text-xs text-gray-400">(you)</span><span v-if="isOnline(user)" class="w-2 h-2 rounded-full bg-emerald-500" title="Online"></span></div>
-                            <div class="text-xs text-gray-500">{{ user.role }} · {{ formatDate(user.created_at) }} · {{ relative(user.last_active) }}</div>
+                            <div class="text-xs text-gray-500 flex flex-wrap items-center gap-1.5 mt-0.5">
+                                <span class="uppercase font-semibold">{{ user.role }}</span>
+                                <span>·</span>
+                                <span v-if="user.discord_id" class="font-mono text-indigo-600 dark:text-indigo-400"><i class="fa-brands fa-discord mr-1"></i>{{ user.discord_id }}</span>
+                                <span v-else class="text-gray-400">{{ $translate('manager.users.discord_unlinked') }}</span>
+                                <span v-if="user.allowed_agents?.length && user.role !== 'ceo'" class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">{{ user.allowed_agents.join(', ') }}</span>
+                                <span>· {{ formatDate(user.created_at) }} · {{ relative(user.last_active) }}</span>
+                            </div>
                         </div>
+                        <router-link to="/ceo-governance" class="px-2.5 py-1 rounded-lg text-xs text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 font-medium whitespace-nowrap">{{ $translate('manager.users.manage_agent_access') }}</router-link>
                         <button @click="openPasswordModal(user.username)" class="px-2.5 py-1 rounded-lg text-xs text-amber-600 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 font-medium">{{ $translate('manager.users.change_password') }}</button>
                         <button v-if="user.username !== auth.username" @click="remove(user.username)" class="px-2.5 py-1 rounded-lg text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 font-medium">{{ $translate('common.actions.delete') }}</button>
                     </article>
@@ -111,7 +121,7 @@ import { translate } from "@/lang"
 
 const auth = useAuthStore()
 const users = ref([])
-const newUser = reactive({ username: "", password: "", role: "user" })
+const newUser = reactive({ username: "", password: "", role: "user", discordId: "" })
 const myPassword = reactive({ password: "", confirm: "" })
 const message = ref("")
 const passwordMessage = ref("")
@@ -126,7 +136,7 @@ const load = async () => {
 const add = async () => {
     try {
         await createUser({ ...newUser })
-        Object.assign(newUser, { username: "", password: "", role: "user" })
+        Object.assign(newUser, { username: "", password: "", role: "user", discordId: "" })
         message.value = `✓ ${translate('common.status.success')}`
         ok.value = true
         await load()

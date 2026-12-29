@@ -59,7 +59,7 @@ class ActionDispatcher {
     for (const item of actionResults) {
       const parsed = ActionDispatcher.#parsePayload(item.content);
       if (parsed && parsed.ok === false && parsed.code === 'permission_denied') {
-        return '🔒 Bạn không có quyền thực hiện thao tác này. Dữ liệu vận hành nội bộ và lệnh điều khiển 5 agent chỉ dành cho CEO được ủy quyền.';
+        return '🔒 Bạn không có quyền thực hiện thao tác này. Dữ liệu vận hành nội bộ và lệnh điều phối agent chỉ dành cho CEO hoặc thành viên được cấp quyền cho agent tương ứng.';
       }
     }
 

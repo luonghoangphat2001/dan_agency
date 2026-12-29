@@ -40,23 +40,57 @@ class AgentControlExecutor extends ActionExecutor {
     return SUPPORTED_TOOLS;
   }
 
+  #canControlAgent(targetAgentId, context) {
+    if (!context) return false;
+    if (context.isCeo) return true;
+    const allowed = Array.isArray(context.allowedAgentIds) ? context.allowedAgentIds : null;
+    if (allowed && allowed.length > 0) {
+      if (allowed.includes('*')) return true;
+      return Boolean(targetAgentId && allowed.includes(String(targetAgentId)));
+    }
+    return Boolean(context.authorizedOperator);
+  }
+
+  #hasAnyAgentPermission(context) {
+    if (!context) return false;
+    if (context.isCeo || context.authorizedOperator) return true;
+    return Array.isArray(context.allowedAgentIds) && context.allowedAgentIds.length > 0;
+  }
+
+  #deny(message = 'Agent control is restricted to authorized CEO or agent coordinators.') {
+    return JSON.stringify({
+      ok: false,
+      code: 'permission_denied',
+      message,
+    });
+  }
+
   async execute(toolName, args, context) {
-    if (!context?.authorizedOperator) {
-      return JSON.stringify({
-        ok: false,
-        code: 'permission_denied',
-        message: 'Agent control is restricted to authorized CEO operators.',
-      });
+    if (!this.#hasAnyAgentPermission(context)) {
+      return this.#deny();
     }
 
     if (toolName === AiToolName.AGENT_STATUS) {
+      const requestedAgentId = args?.agentId || context?.boundAgentId || null;
+      if (requestedAgentId && !this.#canControlAgent(requestedAgentId, context)) {
+        return this.#deny(`You do not have permission to inspect agent '${requestedAgentId}'.`);
+      }
       const res = await this.#openClaw.getDashboardAgents();
       const agents = Array.isArray(res?.agents) ? res.agents : [];
-      const filtered = args?.agentId ? agents.filter((a) => a.agentId === args.agentId) : agents;
+      const allowedList = Array.isArray(context?.allowedAgentIds) && !context?.isCeo && !context.allowedAgentIds.includes('*')
+        ? context.allowedAgentIds
+        : null;
+      const scoped = allowedList
+        ? agents.filter((a) => allowedList.includes(a.agentId))
+        : agents;
+      const filtered = args?.agentId ? scoped.filter((a) => a.agentId === args.agentId) : scoped;
       return { ok: true, count: filtered.length, agents: filtered };
     }
 
     if (toolName === AiToolName.AGENT_ANALYSIS_REQUEST) {
+      if (!context?.isCeo && !this.#canControlAgent(context?.boundAgentId, context)) {
+        return this.#deny('Strategic analysis request requires CEO or bound agent coordinator privileges.');
+      }
       const idempotencyKey = `dan-chat:${context.messageId || crypto.randomUUID()}`;
       return this.#openClaw.executeCeoCommand('analysis.request', {
         actorId: String(context.userId),
@@ -70,6 +104,14 @@ class AgentControlExecutor extends ActionExecutor {
 
     if (MUTATING_AGENT_TOOLS.includes(toolName)) {
       const normalizedArgs = this.#normalizeMutatingArgs(toolName, args, context);
+      const targetAgentId = toolName === AiToolName.AGENT_WORKFLOW_CONTROL
+        ? (context?.boundAgentId || null)
+        : (normalizedArgs.targetAgentId || normalizedArgs.agentId || context?.boundAgentId || null);
+
+      if (!this.#canControlAgent(targetAgentId, context)) {
+        return this.#deny(`You do not have permission to control agent '${targetAgentId || 'unknown'}'.`);
+      }
+
       const summary = this.#confirmationHandler.summarizePendingAction(toolName, normalizedArgs);
       const { actionId, expiresAt } = this.#confirmationService.createPending({
         userId: context.userId,

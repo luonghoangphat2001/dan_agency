@@ -92,6 +92,7 @@ function createApiRouter(controllers) {
     ceoRouter.get('/governance', authAdmin, controllers.ceo.getGovernance);
     ceoRouter.put('/governance/domains', authAdmin, controllers.ceo.updateDomains);
     ceoRouter.put('/governance/users/:username/role', authAdmin, controllers.ceo.updateUserRole);
+    ceoRouter.put('/governance/users/:username/access', authAdmin, controllers.ceo.updateUserAccess);
     ceoRouter.put('/governance/actors', authAdmin, controllers.ceo.updateActors);
     router.use('/ceo', ceoRouter);
   }
@@ -121,6 +122,7 @@ function createApiRouter(controllers) {
   usersRouter.post('/', authAdmin, controllers.user.create);
   usersRouter.delete('/:username', authAdmin, controllers.user.remove);
   usersRouter.post('/:username/password', authAdmin, controllers.user.updateUserPassword);
+  usersRouter.put('/:username/access', authAdmin, controllers.user.updateAccess);
   router.use('/users', usersRouter);
 
   // ─── Admin: application logs ──────────────────────────────────────────────

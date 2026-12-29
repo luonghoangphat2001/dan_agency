@@ -4,3 +4,4 @@ export const getUsers = () => api.get('/users');
 export const createUser = (data) => api.post('/users', data);
 export const deleteUser = (username) => api.delete(`/users/${encodeURIComponent(username)}`);
 export const updateUserPassword = (username, password) => api.post(`/users/${encodeURIComponent(username)}/password`, { password });
+export const updateUserAccess = (username, payload) => api.put(`/users/${encodeURIComponent(username)}/access`, payload);

@@ -33,10 +33,9 @@ async function bootstrap() {
   await configRepo.init();
 
   const conversationRepo = new ConversationRepository(db);
-  const userRepo = new UserRepository(db); // needed for future bot-side auth
-  void userRepo;
+  const userRepo = new UserRepository(db);
 
-  const aiService = new AIService(configRepo, conversationRepo);
+  const aiService = new AIService(configRepo, conversationRepo, null, null, { userRepo });
   const openClawUrl = process.env.OPENCLAW_API_URL;
   if (!openClawUrl) {
     throw new Error('[bot] OPENCLAW_API_URL is required in environment');
@@ -66,7 +65,7 @@ async function bootstrap() {
   const discordNotificationRepo = new DiscordNotificationRepository(db);
   const discordNotificationService = new DiscordNotificationService(discordNotificationRepo, configRepo);
 
-  const discordBot = new DiscordBot(aiService, schedulerService, openClaw, configRepo, openClawRepo);
+  const discordBot = new DiscordBot(aiService, schedulerService, openClaw, configRepo, openClawRepo, null, userRepo);
   discordBot.start();
 
   // Inject Discord client into scheduler once bot is up

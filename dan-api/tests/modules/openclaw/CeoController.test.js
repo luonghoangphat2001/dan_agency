@@ -129,5 +129,82 @@ describe('CeoController', () => {
     expect(res.statusCode).toBe(400);
     expect(res.jsonData.error).toBe('approvalId and decision are required.');
   });
+
+  test('updateUserAccess validates Discord ID and updates role + allowedAgents', async () => {
+    const mockUserRepo = {
+      findByUsername: jest.fn().mockResolvedValue({
+        id: 2,
+        username: 'member1',
+        role: 'user',
+        discord_id: null,
+        allowed_agents: [],
+      }),
+      findByDiscordId: jest.fn().mockResolvedValue(null),
+      updateAccess: jest.fn().mockResolvedValue(undefined),
+      findAll: jest.fn().mockResolvedValue([
+        {
+          id: 2,
+          username: 'member1',
+          role: 'ceo',
+          discord_id: '1383017673843015730',
+          allowed_agents: ['dan_rnd'],
+        },
+      ]),
+    };
+
+    const govController = new CeoController({
+      dailyBriefService: mockDailyBriefService,
+      aiEngineClient: mockAiEngineClient,
+      openClawService: mockOpenClawService,
+      userRepo: mockUserRepo,
+    });
+
+    const req = {
+      user: { username: 'admin' },
+      params: { username: 'member1' },
+      body: {
+        role: 'ceo',
+        discordId: '1383017673843015730',
+        allowedAgents: ['dan_rnd'],
+      },
+    };
+    const next = jest.fn();
+
+    await govController.updateUserAccess(req, res, next);
+
+    expect(res.statusCode).toBe(200);
+    expect(mockUserRepo.updateAccess).toHaveBeenCalledWith('member1', {
+      role: 'ceo',
+      discordId: '1383017673843015730',
+      allowedAgents: ['dan_rnd'],
+    });
+  });
+
+  test('updateUserAccess rejects invalid Discord ID format', async () => {
+    const mockUserRepo = {
+      findByUsername: jest.fn().mockResolvedValue({
+        id: 2,
+        username: 'member1',
+        role: 'user',
+        discord_id: null,
+        allowed_agents: [],
+      }),
+    };
+    const govController = new CeoController({
+      dailyBriefService: mockDailyBriefService,
+      aiEngineClient: mockAiEngineClient,
+      openClawService: mockOpenClawService,
+      userRepo: mockUserRepo,
+    });
+
+    const req = {
+      user: { username: 'admin' },
+      params: { username: 'member1' },
+      body: { role: 'ceo', discordId: 'not-a-snowflake' },
+    };
+
+    await govController.updateUserAccess(req, res, jest.fn());
+    expect(res.statusCode).toBe(400);
+  });
 });
 

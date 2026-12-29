@@ -14,11 +14,13 @@ class CeoCommandService {
   constructor({
     openClawService,
     allowedUserIds,
+    isAuthorizedUser = null,
     guildId = '',
     channelId = '',
   }) {
     this.openClawService = openClawService;
     this.allowedUserIds = new Set(allowedUserIds || []);
+    this.isAuthorizedUser = typeof isAuthorizedUser === 'function' ? isAuthorizedUser : null;
     this.guildId = String(guildId || '');
     this.channelId = String(channelId || '');
   }
@@ -31,7 +33,7 @@ class CeoCommandService {
     guildId,
     channelId,
   }) {
-    this.#authorize({
+    await this.#authorize({
       userId,
       guildId,
       channelId,
@@ -63,8 +65,11 @@ class CeoCommandService {
     return `✅ \`${commandName}\` ${state}. Request: \`${receipt.requestId}\``;
   }
 
-  #authorize({ userId, guildId, channelId }) {
-    if (!this.allowedUserIds.has(String(userId))) {
+  async #authorize({ userId, guildId, channelId }) {
+    const isAllowed = this.isAuthorizedUser
+      ? await this.isAuthorizedUser(String(userId), { channelId })
+      : this.allowedUserIds.has(String(userId));
+    if (!isAllowed) {
       throw new Error('Chỉ CEO được phép dùng lệnh này.');
     }
     if (this.guildId && String(guildId) !== this.guildId) {

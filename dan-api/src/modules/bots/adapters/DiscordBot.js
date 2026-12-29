@@ -6,6 +6,7 @@ const TaskService = require('@modules/scheduler/services/TaskService');
 const TimeUtils = require('@utils/TimeUtils');
 const ApprovalCommandService = require('@modules/openclaw/services/ApprovalCommandService');
 const CeoCommandService = require('@modules/openclaw/services/CeoCommandService');
+const OperatorAuthorizer = require('@modules/ai/services/OperatorAuthorizer');
 const AgentChannelRouter = require('@modules/agent/routing/AgentChannelRouter');
 const AgentDailyReportService = require('@modules/agent/reporting/AgentDailyReportService');
 const AgentDailyReportScheduler = require('@modules/agent/reporting/AgentDailyReportScheduler');
@@ -51,7 +52,7 @@ class DiscordBot extends BaseBot {
    * @param {import('../models/OpenClawRepository')} [openClawRepo]
    * @param {import('../services/QuizEngine')} [quizEngine]
    */
-  constructor(aiService, schedulerService = null, openClawService = null, configRepo = null, openClawRepo = null, quizEngine = null) {
+  constructor(aiService, schedulerService = null, openClawService = null, configRepo = null, openClawRepo = null, quizEngine = null, userRepo = null) {
     super(aiService, 'discord');
 
     this.#schedulerService = schedulerService;
@@ -59,11 +60,14 @@ class DiscordBot extends BaseBot {
     this.#configRepo = configRepo;
     this.#openClawRepo = openClawRepo;
     this.#quizEngine = quizEngine;
+    const operatorAuthorizer = new OperatorAuthorizer(configRepo, process.env, userRepo);
+    const isAuthorizedCeo = (userId, scope = {}) => operatorAuthorizer.isCeoUser(userId, 'discord', scope);
     this.#approvalCommandService = openClawService
       ? new ApprovalCommandService({
         openClawService,
         allowedUserIds: String(process.env.CEO_DISCORD_USER_IDS || process.env.CEO_DISCORD_USER_ID || '')
           .split(',').map((id) => id.trim()).filter(Boolean),
+        isAuthorizedUser: isAuthorizedCeo,
         guildId: process.env.DISCORD_GUILD_ID || '',
         channelId: process.env.CEO_DISCORD_CHANNEL_ID || '',
       })
@@ -73,6 +77,7 @@ class DiscordBot extends BaseBot {
         openClawService,
         allowedUserIds: String(process.env.CEO_DISCORD_USER_IDS || process.env.CEO_DISCORD_USER_ID || '')
           .split(',').map((id) => id.trim()).filter(Boolean),
+        isAuthorizedUser: isAuthorizedCeo,
         guildId: process.env.DISCORD_GUILD_ID || '',
         channelId: process.env.CEO_DISCORD_CHANNEL_ID || '',
       })

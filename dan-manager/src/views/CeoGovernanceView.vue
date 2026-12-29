@@ -122,7 +122,7 @@
       </form>
     </section>
 
-    <!-- Section 2: CEO Role Delegation -->
+    <!-- Section 2: CEO Role & Discord Agent Access Delegation -->
     <section class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
       <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
         <h2 class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -138,29 +138,42 @@
         <table class="w-full text-sm text-left">
           <thead class="text-xs uppercase bg-gray-50 dark:bg-gray-900/60 text-gray-500 dark:text-gray-400">
             <tr>
-              <th class="px-5 py-3">{{ $translate('manager.ceo_governance.col_username') }}</th>
-              <th class="px-5 py-3">{{ $translate('manager.ceo_governance.col_current_role') }}</th>
-              <th class="px-5 py-3">{{ $translate('manager.ceo_governance.col_change_role') }}</th>
-              <th class="px-5 py-3 text-right">{{ $translate('manager.ceo_governance.col_action') }}</th>
+              <th class="px-4 py-3">{{ $translate('manager.ceo_governance.col_username') }}</th>
+              <th class="px-4 py-3">{{ $translate('manager.ceo_governance.col_discord_id') }}</th>
+              <th class="px-4 py-3">{{ $translate('manager.ceo_governance.col_change_role') }}</th>
+              <th class="px-4 py-3">{{ $translate('manager.ceo_governance.col_agent_access') }}</th>
+              <th class="px-4 py-3 text-right">{{ $translate('manager.ceo_governance.col_action') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-            <tr v-for="u in users" :key="u.username" class="hover:bg-gray-50 dark:hover:bg-gray-700/30">
-              <td class="px-5 py-3 font-semibold text-gray-900 dark:text-white">
-                {{ u.username }}
-                <span v-if="u.username === authStore.username" class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">{{ $translate('manager.ceo_governance.badge_you') }}</span>
-              </td>
-              <td class="px-5 py-3">
+            <tr v-for="u in users" :key="u.username" class="hover:bg-gray-50 dark:hover:bg-gray-700/30 align-top">
+              <td class="px-4 py-3.5">
+                <div class="font-semibold text-gray-900 dark:text-white flex items-center gap-1.5">
+                  <span>{{ u.username }}</span>
+                  <span v-if="u.username === authStore.username" class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">{{ $translate('manager.ceo_governance.badge_you') }}</span>
+                </div>
                 <span
-                  class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase"
+                  class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase"
                   :class="roleBadgeClass(u.role)"
                 >
                   {{ u.role }}
                 </span>
               </td>
-              <td class="px-5 py-3">
+              <td class="px-4 py-3.5 min-w-[200px]">
+                <input
+                  v-model.trim="pendingAccess[u.username].discordId"
+                  type="text"
+                  inputmode="numeric"
+                  :placeholder="$translate('manager.ceo_governance.discord_id_placeholder')"
+                  class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                />
+                <p v-if="!pendingAccess[u.username]?.discordId" class="text-[10px] text-gray-400 mt-1">
+                  {{ $translate('manager.ceo_governance.discord_required_hint') }}
+                </p>
+              </td>
+              <td class="px-4 py-3.5">
                 <select
-                  v-model="pendingRoles[u.username]"
+                  v-model="pendingAccess[u.username].role"
                   class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white"
                 >
                   <option value="ceo">{{ $translate('manager.ceo_governance.role_ceo') }}</option>
@@ -169,10 +182,31 @@
                   <option value="student">Student</option>
                 </select>
               </td>
-              <td class="px-5 py-3 text-right">
+              <td class="px-4 py-3.5 min-w-[260px]">
+                <div v-if="pendingAccess[u.username]?.role === 'ceo'" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                  <i class="fa-solid fa-crown text-[11px]"></i>
+                  <span>{{ $translate('manager.ceo_governance.all_agents_ceo') }}</span>
+                </div>
+                <div v-else class="flex flex-wrap gap-1.5">
+                  <button
+                    v-for="agent in availableAgents"
+                    :key="`${u.username}-${agent.agentId}`"
+                    type="button"
+                    @click="toggleUserAgent(u.username, agent.agentId)"
+                    class="px-2 py-1 rounded-lg text-[11px] font-medium border transition flex items-center gap-1"
+                    :class="hasAgentSelected(u.username, agent.agentId)
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-indigo-400'"
+                  >
+                    <i :class="hasAgentSelected(u.username, agent.agentId) ? 'fa-solid fa-check text-[10px]' : 'fa-solid fa-plus text-[10px] opacity-60'"></i>
+                    <span>{{ agent.displayName }}</span>
+                  </button>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
                 <button
-                  @click="saveUserRole(u.username)"
-                  :disabled="savingRole === u.username || pendingRoles[u.username] === u.role"
+                  @click="saveUserAccess(u)"
+                  :disabled="savingRole === u.username || !isUserAccessDirty(u)"
                   type="button"
                   class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-white transition"
                 >
@@ -256,7 +290,7 @@ import { useI18n } from '@/lang';
 import {
   getCeoGovernance,
   updateCeoDomains,
-  updateCeoUserRole,
+  updateCeoUserAccess,
   updateCeoActors,
 } from '@/api/ceo';
 
@@ -272,7 +306,8 @@ const messageType = ref('success');
 
 const integration = ref(null);
 const users = ref([]);
-const pendingRoles = reactive({});
+const availableAgents = ref([]);
+const pendingAccess = reactive({});
 
 const domains = reactive({
   ecommerceApiUrl: '',
@@ -315,6 +350,40 @@ const showAlert = (text, type = 'success') => {
   messageType.value = type;
 };
 
+const syncPendingAccess = (userList) => {
+  for (const u of userList) {
+    pendingAccess[u.username] = {
+      role: u.role || 'user',
+      discordId: u.discord_id || '',
+      allowedAgents: Array.isArray(u.allowed_agents) ? [...u.allowed_agents] : [],
+    };
+  }
+};
+
+const hasAgentSelected = (username, agentId) =>
+  Boolean(pendingAccess[username]?.allowedAgents?.includes(agentId));
+
+const toggleUserAgent = (username, agentId) => {
+  if (!pendingAccess[username]) return;
+  const list = pendingAccess[username].allowedAgents;
+  const idx = list.indexOf(agentId);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.push(agentId);
+  }
+};
+
+const isUserAccessDirty = (user) => {
+  const draft = pendingAccess[user.username];
+  if (!draft) return false;
+  if (draft.role !== user.role) return true;
+  if ((draft.discordId || '') !== (user.discord_id || '')) return true;
+  const currentAgents = [...(user.allowed_agents || [])].sort().join(',');
+  const draftAgents = [...(draft.allowedAgents || [])].sort().join(',');
+  return currentAgents !== draftAgents;
+};
+
 const loadGovernance = async () => {
   loading.value = true;
   try {
@@ -323,10 +392,9 @@ const loadGovernance = async () => {
     Object.assign(domains, payload.domains || {});
     Object.assign(actors, payload.actors || {});
     integration.value = payload.integration || null;
+    availableAgents.value = Array.isArray(payload.availableAgents) ? payload.availableAgents : [];
     users.value = payload.users || [];
-    for (const u of users.value) {
-      pendingRoles[u.username] = u.role;
-    }
+    syncPendingAccess(users.value);
   } catch (err) {
     showAlert(err?.response?.data?.message || err.message || t('manager.ceo_governance.msg_load_error'), 'error');
   } finally {
@@ -347,15 +415,24 @@ const saveDomains = async () => {
   }
 };
 
-const saveUserRole = async (username) => {
+const saveUserAccess = async (user) => {
+  const username = user.username;
+  const draft = pendingAccess[username];
+  if (!draft) return;
+
   savingRole.value = username;
   try {
-    const res = await updateCeoUserRole(username, pendingRoles[username]);
+    const res = await updateCeoUserAccess(username, {
+      role: draft.role,
+      discordId: draft.discordId || '',
+      allowedAgents: draft.allowedAgents || [],
+    });
     const payload = res?.data || res || {};
     if (Array.isArray(payload.users)) {
       users.value = payload.users;
+      syncPendingAccess(users.value);
     }
-    showAlert(res?.message || `Updated role for ${username}.`);
+    showAlert(res?.message || `Updated Discord & agent access for ${username}.`);
   } catch (err) {
     showAlert(err?.response?.data?.message || err.message || t('manager.ceo_governance.msg_role_error'), 'error');
   } finally {
