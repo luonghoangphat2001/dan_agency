@@ -1,9 +1,9 @@
 'use strict';
 
-const { Router } = require('express');
 const multer = require('multer');
 const AuthMiddleware = require('@middleware/AuthMiddleware');
 const ServiceAuthMiddleware = require('@middleware/ServiceAuthMiddleware');
+const Router = require('@routes/asyncRouter');
 const APP_VERSION = require('@bootstrap/express/version');
 const { getSwaggerHtml, getOpenApiSpec } = require('@docs/swaggerUi');
 
@@ -76,19 +76,14 @@ function createApiRouter(controllers) {
     agentRouter.get('/tools', authUser, controllers.agent.listTools);
     agentRouter.get('/runs/:id', authUser, controllers.agent.getRun);
     router.use('/agent', agentRouter);
-
-    // Public / web token endpoint aliases
-    publicRouter.post('/agent/chat', controllers.agent.chat);
-    publicRouter.get('/agent/tools', controllers.agent.listTools);
-    publicRouter.get('/agent/runs/:id', controllers.agent.getRun);
   }
 
   if (controllers.ceo) {
     const ceoRouter = Router();
     ceoRouter.get('/daily-brief', authUser, controllers.ceo.getDailyBrief);
     ceoRouter.post('/orchestrate', authUser, controllers.ceo.orchestrate);
-    ceoRouter.get('/exception-inbox', authUser, controllers.ceo.getExceptionInbox);
-    ceoRouter.post('/approval', authUser, controllers.ceo.processApproval);
+    ceoRouter.get('/exception-inbox', authAdmin, controllers.ceo.getExceptionInbox);
+    ceoRouter.post('/approval', authAdmin, controllers.ceo.processApproval);
     ceoRouter.get('/governance', authAdmin, controllers.ceo.getGovernance);
     ceoRouter.put('/governance/domains', authAdmin, controllers.ceo.updateDomains);
     ceoRouter.put('/governance/users/:username/role', authAdmin, controllers.ceo.updateUserRole);

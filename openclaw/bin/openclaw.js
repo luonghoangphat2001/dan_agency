@@ -281,11 +281,10 @@ async function commandChat(promptText) {
   const axios = require('axios');
 
   try {
-    const response = await axios.post(`${apiUrl}/api/agent/chat`, {
-      prompt: promptText,
-      platform: 'cli',
-      userId: 'cli_admin'
-    }, { timeout: 45000 });
+    const response = await axios.post(`${apiUrl}/api/agent/chat`, { prompt: promptText }, {
+      headers: { Authorization: `Bearer ${process.env.DAN_API_TOKEN || ''}` },
+      timeout: 45000
+    });
 
     const data = response.data;
     if (data.success && data.data) {
@@ -296,6 +295,10 @@ async function commandChat(promptText) {
       console.log(`\n${colors.yellow}Response:${colors.reset}`, data);
     }
   } catch (error) {
+    if (error.response?.status === 401) {
+      console.log(`\n${colors.yellow}Dan API needs a login: set DAN_API_TOKEN to the token returned by POST ${apiUrl}/api/login.${colors.reset}\n`);
+      return;
+    }
     console.log(`\n${colors.yellow}Dan API Agent offline on ${apiUrl}: ${error.message}${colors.reset}`);
     console.log(`${colors.dim}Please ensure docker container dan_ai_api is running.${colors.reset}\n`);
   }
