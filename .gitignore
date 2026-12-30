@@ -2,7 +2,8 @@
 .DS_Store
 ._*
 .vscode/
-
+docs
+plan
 # Logs & local runtime artifacts
 .log
 *.log
