@@ -1,109 +1,63 @@
-# 🚀 Hệ Sinh Thái Đần AI (Dan AI Platform)
+# Hệ Sinh Thái Đần AI (Dan AI Platform)
 
-Hệ thống kiến trúc Multi-Branch độc lập, phục vụ toàn bộ dịch vụ AI, Học tập Công nghệ, IELTS và Multi-Agent Crawling tự động.
-
----
-
-## 🌳 Kiến Trúc Các Nhánh Git Độc Lập (Parallel Autonomous Branches)
-
-> [!IMPORTANT]
-> Toàn bộ 4 nhánh dưới đây hoạt động **hoàn toàn độc lập cùng cấp với `main`**, tuyệt đối **không merge vào `main`** để đảm bảo tính module hóa và triển khai CI/CD độc lập cho từng tên miền:
-
-```
-github.com/luonghoangphat2001/hpdev.git
-│
-├── 🌿 api        👉 Backend Core ExpressJS (api.hpdev.name.vn:3000)
-├── 🌿 ai         👉 Dan Manager Admin Platform (ai.hpdev.name.vn / local :8003)
-├── 🌿 learning   👉 Dan Learning Hub & Student Studio (learning.hpdev.name.vn / local :8004)
-└── 🌿 openclaw   👉 OpenClaw Multi-Agent Scraper & Workers (openclaw.hpdev.name.vn:4000)
-```
+**Dan AI Platform** là nền tảng trợ lý AI doanh nghiệp và điều phối đa tác tử (multi-agent). Hệ thống kết hợp trợ lý hội thoại trên Discord, Telegram và Web Quản trị với 5 agent chuyên trách theo phòng ban, tự động hóa vận hành Thương mại điện tử / ERP và cổng học tập tương tác trong cùng một monorepo.
 
 ---
 
-## 📦 Danh Sách Các Module & Tên Miền
+## Tổng Quan Các Dịch Vụ
 
-| Nhánh Git | Thư mục mã nguồn | Tên miền Production | Cổng Local (Docker) | Vai trò & Công nghệ |
-| :--- | :--- | :--- | :--- | :--- |
-| **`api`** | `dan-api/` | `api.hpdev.name.vn` | `3000` | ExpressJS OOP/SOLID, Gemini 2.5, Claude 3.7, GPT-4o, MySQL 8 |
-| **`ai`** | `dan-manager/` | `ai.hpdev.name.vn` | `8003` | Giao diện Quản trị viên, Chat, Prompts, Monitor |
-| **`learning`** | `dan-learning/` | `learning.hpdev.name.vn` | `8004` | Góc học tập Tech 6 Stacks, 50 Topics Vocab, IELTS, Quiz |
-| **`openclaw`** | `openclaw/` | `openclaw.hpdev.name.vn` | `4000` | Multi-Agent Crawler, Playwright Chromium, SOP Automation |
+Hệ thống được chia thành 5 dịch vụ độc lập, giao tiếp hoàn toàn qua HTTP API:
 
----
+| Dịch vụ | Vai trò & Mô tả | Tên miền Production |
+| :--- | :--- | :--- |
+| **`dan-api`** | Backend lõi và tiến trình bot (Discord & Telegram). Chịu trách nhiệm vòng lặp suy luận ReAct, định tuyến năng lực (capability routing), phân quyền RBAC, xác nhận 2 bước cho thao tác ghi/xóa, quản lý lịch nhắc và gửi thông báo. | `api.playerhub.io.vn` |
+| **`dan-manager`** | Cổng quản trị và điều hành cho Admin/CEO. Cung cấp giao diện Web Chat kết nối trực tiếp Agent, quản lý người dùng & phân quyền, bảng điều khiển giám sát OpenClaw, cấu hình model/prompt, lịch sử hội thoại và thống kê vận hành. | `aichat.playerhub.io.vn` |
+| **`dan-learning`** | Cổng học tập dành cho học viên: luyện phỏng vấn kỹ thuật theo nhiều stack, 50 chủ đề từ vựng, luyện thi IELTS và hệ thống câu hỏi trắc nghiệm. | `learning.hpdev.name.vn` |
+| **`dan-ai-engine`** | Dịch vụ AI viết bằng Python chuyên xử lý suy luận mở rộng và tổng hợp báo cáo điều hành. | Dịch vụ nội bộ |
+| **`openclaw`** | Hệ thống điều phối đa agent, tự động hóa trình duyệt/tìm kiếm web và cầu nối dữ liệu giữa Đần AI với hệ thống E-commerce/ERP doanh nghiệp (`ecm.playerhub.io.vn`). | `openclaw.playerhub.io.vn` |
 
-## ⚡ Khởi Chạy Local Với Docker Compose
-
-```bash
-# 1. Khởi động toàn bộ 5 container trong hệ sinh thái
-docker compose up -d
-
-# 2. Kiểm tra trạng thái các container
-docker compose ps
-
-# 3. Xem log dịch vụ
-docker compose logs -f dan-api
-```
-
-### Các cổng truy cập cục bộ:
-* **Learning Hub**: `http://localhost:8004/`
-* **Tech Interview**: `http://localhost:8004/tech`
-* **Cấu hình Prompts Hệ Thống**: `http://localhost:8003/config/prompts`
-* **Trò Chuyện AI**: `http://localhost:8003/chat`
-* **Đăng Nhập Quản Trị**: `http://localhost:8003/login`
+> Các thư mục `plan/` và `docs/` ở gốc dự án chỉ lưu trữ tài liệu kế hoạch và ghi chú kỹ thuật cũ, không sử dụng khi hệ thống chạy thực tế.
 
 ---
 
-## 🛡️ Hướng Dẫn CI/CD & Deploy Server
+## 5 Agent Chuyên Trách Theo Phòng Ban
 
-Khi bạn đẩy code lên từng nhánh Git:
-```bash
-# Deploy Backend API
-cd dan-api && git push origin api
+Đần AI điều phối 5 agent độc lập, mỗi agent phụ trách một mảng nghiệp vụ riêng của doanh nghiệp:
 
-# Deploy Dan Manager
-cd dan-manager && git push origin ai
-
-# Deploy Dan Learning
-cd dan-learning && git push origin learning
-
-# Deploy OpenClaw
-cd openclaw && git push origin openclaw
-```
-* **Backend (`api`, `openclaw`)**: GitHub Actions SSH vào server, tự động cài đặt `node_modules` khi `package.json` thay đổi, reload process qua `tmp/restart.txt` và `pm2`.
-* **Frontend (`ai`, `learning`)**: GitHub Actions tự động build `dist/` trên Cloud runner và chỉ đẩy file tĩnh lên server (server **không tốn RAM** lưu trữ `node_modules`).
+| Agent | Phòng ban | Phạm vi phụ trách |
+| :--- | :--- | :--- |
+| **Dan R&D** (`dan_rnd`) | Nghiên cứu & Phát triển | Nghiên cứu sản phẩm, quản lý danh mục & sản phẩm, tra cứu thị trường trên web |
+| **Dan Logistics** (`dan_logistics`) | Kho vận & Nhập hàng | Theo dõi tồn kho, đơn nhập hàng (PO), quản lý sản phẩm & danh mục |
+| **Dan CFO** (`dan_cfo`) | Tài chính & Chỉ số điều hành | Báo cáo doanh thu, đề xuất tài chính, tổng hợp hợp đồng & bảng lương nhân sự |
+| **Dan Ops** (`dan_ops`) | Vận hành | Quản lý đơn hàng, theo dõi sự cố vận hành, điều khiển trạng thái agent & workflow |
+| **Dan CSKH** (`dan_cskh`) | Chăm sóc khách hàng | Quản lý khách hàng, hỗ trợ đơn hàng, theo dõi đánh giá khách hàng, sự cố & lịch nhắc |
 
 ---
 
-## 🗄️ Cấu Hình Môi Trường (.env) & Database
+## Các Năng Lực Chính
 
-### File cấu hình mẫu cho `dan-api` (`.env`):
-```env
-PORT=3000
-NODE_ENV=production
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=dan_ai
-DB_USER=dan_ai_user
-DB_PASSWORD=your_secure_password
+### Trợ Lý AI Đa Kênh
+- Hỗ trợ tương tác đồng bộ qua **Discord**, **Telegram** và **Web Chat** trong `dan-manager`.
+- Tự động phân loại yêu cầu (hỏi đáp thông thường, tra cứu web, ghi nhớ, đặt lịch, tra cứu ERP, tạo/sửa/xóa ERP, điều khiển agent) để gọi đúng công cụ cần thiết.
+- Hỗ trợ nhiều nhà cung cấp AI (NVIDIA NIM, Gemini, Claude, ChatGPT, DeepSeek, Kimi, Cloudflare AI, vLLM, Ollama) kèm cơ chế tự động chuyển đổi nhà cung cấp và tự động chuyển sang API key dự phòng khi gặp giới hạn lưu lượng hoặc lỗi dịch vụ.
 
-SESSION_SECRET=your_32_characters_random_secret
-COOKIE_SECURE=false
+### Vận Hành E-commerce & ERP
+- **Tra cứu & Báo cáo:** Truy xuất dữ liệu thời gian thực về doanh thu, sản phẩm, danh mục, tồn kho, khách hàng, đơn hàng, đơn nhập hàng, đề xuất tài chính, nhân sự, đánh giá khách hàng và sự cố vận hành.
+- **Tạo, Sửa, Xóa (CRUD Cốt Lõi):** Cho phép người dùng có quyền thực hiện tạo mới, cập nhật và xóa mềm **Sản phẩm**, **Danh mục sản phẩm**, **Khách hàng** và **Đơn hàng** trực tiếp qua hội thoại.
+- **Thông báo đơn hàng mới tức thời:** Khi có đơn hàng mới phát sinh từ bất kỳ nguồn nào (website bán hàng, trang quản trị hoặc tạo qua Đần AI), hệ thống tự động gửi thông báo (chống trùng lặp) về kênh Discord đã cấu hình.
 
-# AI API Keys
-GEMINI_KEY=your_gemini_api_key
-ANTHROPIC_KEY=your_claude_api_key
-OPENAI_KEY=your_openai_api_key
+### Bảo Mật, Phân Quyền & Kiểm Soát An Toàn
+- **Phân quyền theo vai trò (RBAC):** Áp dụng thống nhất trên cả Discord, Telegram và Web Chat:
+  - **CEO:** Toàn quyền đọc và tạo/sửa/xóa trên toàn bộ dữ liệu ERP và cả 5 agent.
+  - **Thành viên được ủy quyền theo phạm vi:** Chỉ được thao tác trên đúng agent và tài nguyên ERP thuộc phạm vi được cấp.
+  - **Người dùng thông thường:** Chỉ sử dụng hỏi đáp chung và tìm kiếm công khai; toàn bộ dữ liệu nội bộ và lệnh thay đổi dữ liệu đều bị chặn.
+- **Xác nhận 2 bước:** Mọi lệnh làm thay đổi dữ liệu (điều khiển agent và thao tác Tạo / Sửa / Xóa trên Sản phẩm, Danh mục, Khách hàng, Đơn hàng) đều sinh mã xác nhận dùng một lần có thời hạn ngắn trước khi thực thi.
+- **Bảo vệ thông tin bí mật:** Hệ thống tự động chặn việc lưu mật khẩu, token hoặc API key vào bộ nhớ hội thoại ngay từ tầng máy chủ.
 
-# OpenClaw Connection
-OPENCLAW_URL=http://127.0.0.1:4000
-OPENCLAW_SECRET=your_openclaw_secret
-```
+---
 
-### Tự Động Khởi Tạo Dữ Liệu (Seed Database):
-Dữ liệu được tự động migration và seed khi ứng dụng khởi chạy lần đầu:
-# Chạy thủ công khi cần nạp dữ liệu nội dung câu hỏi:
-node src/database/seeders/content/index.js
-# Hoặc chạy lẻ từng tệp seeder:
-node src/database/seeders/content/seed-tech-learning.js
-node src/database/seeders/content/seed-tech-fundamentals.js
-```
+## Triển Khai & Đảm Bảo Chất Lượng
+
+- **Triển khai tự động:** Toàn bộ dịch vụ quản lý trên nhánh `main`; quy trình CI/CD tự nhận diện thư mục dịch vụ có thay đổi để chỉ triển khai lại đúng dịch vụ liên quan.
+- **Kiểm thử:** Kết hợp kiểm thử đơn vị (unit tests), kiểm tra build giao diện và bộ kịch bản kiểm thử tự động quy mô lớn (1.000 kịch bản) bao phủ vận hành ERP, CRUD 2 bước và kiểm soát bảo mật RBAC.
+- **Tiêu chuẩn kiến trúc:** Phát triển theo hướng OOP/SOLID mô-đun hóa, tách biệt rõ trách nhiệm giữa các lớp dịch vụ, dùng enum đóng băng cho hằng số dùng chung, tách riêng nội dung văn bản/prompt và giữ tính độc lập giữa các dịch vụ.
