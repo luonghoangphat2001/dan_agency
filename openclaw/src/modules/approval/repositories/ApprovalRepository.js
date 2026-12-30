@@ -37,6 +37,33 @@ class ApprovalRepository {
     return rows[0] || null;
   }
 
+  /**
+   * Lists approvals that still wait for a decision, oldest first.
+   * @param {{ now: Date, limit: number }} options
+   * @returns {Promise<object[]>}
+   */
+  async listPending({ now, limit }) {
+    if (!Number.isInteger(limit) || limit < 1) {
+      throw new TypeError('limit must be a positive integer');
+    }
+    // MySQL 8.0 rejects a numeric bind value for LIMIT in prepared statements,
+    // so the validated integer is written into the statement.
+    const [rows] = await this.executor.execute(
+      `SELECT ar.approval_id, ar.workflow_id, ar.action_id, ar.status,
+              ar.decision_version, ar.risk_level, ar.permission_scope,
+              ar.request_snapshot, ar.requested_by, ar.requested_at, ar.expires_at,
+              wa.action_name, w.assigned_agent_id
+       FROM approval_requests ar
+       INNER JOIN workflow_actions wa ON wa.action_id = ar.action_id
+       INNER JOIN workflows w ON w.workflow_id = ar.workflow_id
+       WHERE ar.status = '${ApprovalStatus.PENDING}' AND ar.expires_at > ?
+       ORDER BY ar.requested_at ASC
+       LIMIT ${limit}`,
+      [now],
+    );
+    return rows;
+  }
+
   async decidePending(approvalId, {
     status,
     expectedVersion,

@@ -79,6 +79,7 @@ class ApprovalDecisionService {
         details: {
           reason: command.reason || null,
           decisionVersion: command.decisionVersion,
+          actorAccount: command.actorAccount || null,
         },
       });
       if (this.decisionJournalFactory) {
@@ -126,6 +127,9 @@ class ApprovalDecisionService {
     }
     if (command.reason && String(command.reason).length > 2000) {
       throw new AppError('reason must not exceed 2000 characters', 400);
+    }
+    if (command.actorAccount && String(command.actorAccount).length > 255) {
+      throw new AppError('actorAccount must not exceed 255 characters', 400);
     }
   }
 

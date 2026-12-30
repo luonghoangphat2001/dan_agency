@@ -24,6 +24,7 @@ const AutomateService = require('@modules/web/services/automate/automate.service
 const FetchService = require('@modules/web/services/fetch/fetch.service');
 const ApprovalDecisionService = require('@modules/approval/services/decisions/approval-decision.service');
 const ApprovalAggregateService = require('@modules/approval/services/decisions/approval-aggregate.service');
+const ApprovalInboxService = require('@modules/approval/services/decisions/approval-inbox.service');
 const IntakeService = require('@modules/operator/services/event/intake.service');
 const OperatorControlService = require('@modules/operator/services/control/operator-control.service');
 const ReplayService = require('@modules/operator/services/event/replay.service');
@@ -80,18 +81,19 @@ function createControllers({
   const automateService = new AutomateService(config.stagehand);
   const fetchService = new FetchService();
 
-  const decisionJournalService = new DecisionJournalPolicy({ decisionJournalRepository: operatorRepository });
+  const decisionJournalService = new DecisionJournalPolicy({ repository: operatorRepository });
   const approvalDecisionService = new ApprovalDecisionService({
     transactionManager,
     approvalRepositoryFactory: (conn) => new ApprovalRepository(conn),
     auditRepositoryFactory: (conn) => new OperatorRepository(conn),
     allowedApproverIds: ['ceo', 'cfo', 'coo', 'system', 'operator', 'admin'],
-    decisionJournalFactory: (conn) => new DecisionJournalPolicy({ decisionJournalRepository: new OperatorRepository(conn) }),
+    decisionJournalFactory: (conn) => new DecisionJournalPolicy({ repository: new OperatorRepository(conn) }),
     approvalRepository,
     auditRepository: operatorRepository,
     decisionJournalService,
   });
   const bulkApprovalService = new ApprovalAggregateService({ approvalRepository });
+  const approvalInboxService = new ApprovalInboxService({ approvalRepository });
 
   const eventIntakeService = new IntakeService({
     eventRepository: operatorRepository,
@@ -242,7 +244,7 @@ function createControllers({
 
   // 3. Controllers
   const webController = new WebController({ searchService, crawlService, automateService, fetchService });
-  const approvalController = new ApprovalController(approvalDecisionService, bulkApprovalService);
+  const approvalController = new ApprovalController(approvalDecisionService, bulkApprovalService, approvalInboxService);
   const ceoController = new CeoController(ceoCommandDispatcher, ceoExceptionInboxService);
   const operatorController = new OperatorController(eventIntakeService, operatorControlService, eventReplayService);
   const dashboardController = new DashboardController(dashboardReadModelService, metricsRegistry, capabilityRegistry, agentLifecycleService);

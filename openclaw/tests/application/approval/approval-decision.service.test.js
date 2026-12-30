@@ -79,6 +79,17 @@ describe('ApprovalDecisionService', () => {
     }));
   });
 
+  test('keeps the account behind an approver role in the audit event', async () => {
+    const { service, audit } = createHarness();
+
+    await service.decide({ ...approveCommand, actorAccount: 'dan' });
+
+    expect(audit.append).toHaveBeenCalledWith(expect.objectContaining({
+      actorId: 'ceo-123',
+      details: { reason: 'Checked', decisionVersion: 1, actorAccount: 'dan' },
+    }));
+  });
+
   test('stores rejection without producing a consumable approval', async () => {
     const { service, audit } = createHarness();
 

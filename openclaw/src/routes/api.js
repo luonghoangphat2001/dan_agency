@@ -7,6 +7,7 @@
 
 const { Router } = require('express');
 const authMiddleware = require('@middleware/auth.middleware');
+const { asyncHandler } = require('@middleware/error.middleware');
 const WebhookVerificationMiddleware = require('@middleware/webhook-verification.middleware');
 const SignaturePolicy = require('@shared/policy/signature.policy');
 const validateSearch = require('@validations/search.validation');
@@ -111,7 +112,10 @@ function createApiRouter(controllers = {}) {
   const approvalController = resolveController(controllers, ['approval']);
   if (approvalController) {
     const approvalsRouter = Router();
-    approvalsRouter.post('/:approvalId/decision', approvalController.decide.bind(approvalController));
+    // Express 4 does not forward rejected promises, so rejected decisions need asyncHandler
+    // to reach the error middleware instead of leaving the caller without a response.
+    approvalsRouter.get('/', asyncHandler((req, res) => approvalController.list(req, res)));
+    approvalsRouter.post('/:approvalId/decision', asyncHandler((req, res) => approvalController.decide(req, res)));
     orchestratorRouter.use('/approvals', approvalsRouter);
   }
 

@@ -13,13 +13,30 @@ class ApprovalController extends BaseController {
   /**
    * constructor - Executes constructor.
    * @param {*} service - Input parameter.
+   * @param {*} bulkService - Input parameter.
+   * @param {*} inboxService - Input parameter.
    * @returns {*} Result of operation.
    */
-  constructor(service, bulkService = null) {
+  constructor(service, bulkService = null, inboxService = null) {
     super();
     this.service = service;
     this.approvalService = service;
     this.bulkService = bulkService;
+    this.inboxService = inboxService;
+  }
+
+  /**
+   * list - Asynchronously executes list.
+   * @param {import('express').Request} req - Express request object.
+   * @param {import('express').Response} res - Express response object.
+   * @returns {*} Promise resolving result.
+   */
+  async list(req, res) {
+    const items = await this.inboxService.list({
+      status: req.query?.status,
+      limit: req.query?.limit,
+    });
+    return this.ok(res, { count: items.length, items });
   }
 
   /**
@@ -35,6 +52,7 @@ class ApprovalController extends BaseController {
       decision: req.body?.decision,
       decisionVersion: req.body?.decisionVersion,
       actorId,
+      actorAccount: req.body?.actorAccount,
       reason: req.body?.reason,
     });
     return this.ok(res, { approval });
