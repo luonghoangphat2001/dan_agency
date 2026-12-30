@@ -146,12 +146,21 @@ class DashboardController extends BaseController {
     const action = method === 'POST' ? 'create' : (method === 'PUT' ? 'update' : 'delete');
     const idempotencyKey = req.headers['idempotency-key'] || req.headers['x-idempotency-key'] || null;
 
-    const result = await this.readModelService.mutateCompanyResource(resource, action, {
-      id,
-      payload: req.body || {},
-      idempotencyKey,
-    });
-    return this.ok(res, result);
+    try {
+      const result = await this.readModelService.mutateCompanyResource(resource, action, {
+        id,
+        payload: req.body || {},
+        idempotencyKey,
+      });
+      return this.ok(res, result);
+    } catch (err) {
+      const status = Number(err?.status || err?.statusCode || err?.response?.status || 500);
+      const message = err?.response?.data?.error || err?.response?.data?.message || err?.message || 'Company mutation failed';
+      return res.status(status >= 400 && status < 600 ? status : 500).json({
+        ok: false,
+        error: message,
+      });
+    }
   }
 
   async updateRuntimeConfig(req, res) {

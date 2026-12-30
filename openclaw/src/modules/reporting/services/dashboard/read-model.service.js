@@ -155,17 +155,11 @@ class ReadModelService {
       ? `/api/v1/storefront/agents/${resource}`
       : `/api/v1/storefront/agents/${resource}/${encodeURIComponent(String(id))}`;
 
-    const headers = {};
-    if (idempotencyKey) {
-      headers['X-Event-Id'] = String(idempotencyKey);
-      headers['Idempotency-Key'] = String(idempotencyKey);
-    }
-
     return this.ssotClient.request({
       method,
       path,
-      body: action === 'delete' && (!payload || Object.keys(payload).length === 0) ? undefined : payload,
-      headers,
+      data: action === 'delete' && (!payload || Object.keys(payload).length === 0) ? undefined : payload,
+      idempotencyKey: idempotencyKey ? String(idempotencyKey) : undefined,
       timeoutMs: 8000,
     });
   }

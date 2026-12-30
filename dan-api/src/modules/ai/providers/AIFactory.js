@@ -5,6 +5,7 @@ const ClaudeProvider = require('@modules/ai/providers/ClaudeProvider');
 const ChatGPTProvider = require('@modules/ai/providers/ChatGPTProvider');
 const OpenAICompatibleProvider = require('@modules/ai/providers/OpenAICompatibleProvider');
 const CloudflareProvider = require('@modules/ai/providers/CloudflareProvider');
+const FailoverAIProvider = require('@modules/ai/providers/FailoverAIProvider');
 const AiProvider = require('@modules/ai/enums/ai-provider.enum');
 
 /**
@@ -20,6 +21,27 @@ class AIFactory {
       }
     }
     return '';
+  }
+
+  static #resolveKeyPool(...sources) {
+    const keys = [];
+    for (const src of sources) {
+      if (!src) continue;
+      for (const token of String(src).split(/[\s,]+/)) {
+        const clean = token.trim();
+        if (clean && !keys.includes(clean)) {
+          keys.push(clean);
+        }
+      }
+    }
+    return keys;
+  }
+
+  static #wrapWithFailover(keys, label, buildProvider) {
+    if (keys.length <= 1) {
+      return buildProvider(keys[0] || '');
+    }
+    return new FailoverAIProvider(keys.map((key) => buildProvider(key)), label);
   }
 
   /**
@@ -90,14 +112,22 @@ class AIFactory {
         return new OpenAICompatibleProvider(apiKey, model, baseUrl, 'Ollama');
       }
       case AiProvider.NVIDIA: {
-        const apiKey = this.#resolveParam(process.env.NVIDIA_API_KEY);
+        const keys = this.#resolveKeyPool(
+          process.env.NVIDIA_API_KEY,
+          process.env.NVIDIA_API_KEY_BACKUP,
+          process.env.NVIDIA_API_KEYS,
+        );
         const model = this.#resolveParam(nvidiaModel, process.env.NVIDIA_MODEL);
         const baseUrl = this.#resolveParam(process.env.NVIDIA_BASE_URL, nvidiaBaseUrl);
         const thinking = process.env.NVIDIA_CHAT_ENABLE_THINKING;
         const chatOptions = thinking === 'true' || thinking === 'false'
           ? { chat_template_kwargs: { enable_thinking: thinking === 'true' } }
           : {};
-        return new OpenAICompatibleProvider(apiKey, model, baseUrl, 'NVIDIA NIM', {}, chatOptions);
+        return this.#wrapWithFailover(
+          keys,
+          'NVIDIA NIM',
+          (key) => new OpenAICompatibleProvider(key, model, baseUrl, 'NVIDIA NIM', {}, chatOptions),
+        );
       }
       case AiProvider.CLOUDFLARE: {
         const accountId = this.#resolveParam(process.env.CLOUDFLARE_ACCOUNT_ID);

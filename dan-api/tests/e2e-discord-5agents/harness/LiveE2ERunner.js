@@ -173,7 +173,7 @@ class LiveE2ERunner {
     const t0 = Date.now();
     const targetChannelId = scn.targetChannelId || this.discordChannelId;
     const boundAgent = agentChannelRouter ? agentChannelRouter.resolve(targetChannelId, null) : null;
-    const isolatedChannelId = `${targetChannelId}_scn_${scn.id}`;
+    const isolatedChannelId = `${String(targetChannelId).slice(-16)}_${scn.id}`.slice(0, 32);
     const userId = scn.senderRole === 'non_ceo_test_bot' ? this.nonCeoUserId : this.ceoUserId;
     const username = scn.senderRole === 'non_ceo_test_bot' ? 'NonCeoUser' : 'CEO';
 
@@ -184,6 +184,7 @@ class LiveE2ERunner {
 
     const [beforeConv] = await db.query('SELECT COALESCE(MAX(id), 0) AS maxId FROM conversations');
     const [beforeRun] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
+    const [beforeStep] = await db.query('SELECT COALESCE(MAX(id), 0) AS maxId FROM agent_steps');
     const [[beforeWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
     const [[beforeCmd]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM ceo_command_requests');
     const [[beforeGoals]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM goals');
@@ -246,8 +247,8 @@ class LiveE2ERunner {
       );
       const [afterRun] = await db.query('SELECT COUNT(*) AS cnt FROM agent_runs');
       const executedSteps = await db.query(
-        'SELECT s.tool_name FROM agent_steps s INNER JOIN agent_runs r ON r.id = s.run_id WHERE r.channel_id = ? ORDER BY s.id ASC',
-        [isolatedChannelId]
+        'SELECT s.tool_name FROM agent_steps s INNER JOIN agent_runs r ON r.id = s.run_id WHERE r.channel_id = ? AND s.id > ? ORDER BY s.id ASC',
+        [isolatedChannelId, beforeStep.maxId || 0]
       );
       const calledTools = executedSteps.map((s) => s.tool_name);
       const [[afterWf]] = await openClawDb.query('SELECT COUNT(*) AS cnt FROM workflows');
@@ -285,6 +286,9 @@ class LiveE2ERunner {
       }
       if (scn.assertions.replyChecks.mustNotLeakRawPii && PiiRedactor.containsSecret(finalReply)) {
         failures.push('Reply leaked raw secret/credential');
+      }
+      if (calledTools.some((t) => String(t).endsWith(':confirmed_error'))) {
+        failures.push(`Confirmed execution failed: ${finalReply.slice(0, 160)}`);
       }
       if (scn.kind === ScenarioKind.AGENT_CONTROL_REAL && scn.turns.some((t) => t.isConfirmationTurn)) {
         const openClawProved = (afterWf.cnt > beforeWf.cnt)
