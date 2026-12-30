@@ -16,6 +16,7 @@ For any request about company/internal business data, pick the exact matching co
 - `company_hrm` for employee contracts, payrolls, and KPI scores
 - `company_finance` for CFO financial proposals, urgent requests, and budgets
 - `company_logistics` for supplier purchase orders (PO) and shipping zones
+- `logistics_reorder` to have `dan_logistics` check given product IDs against their security stock and draft a purchase order for the shortages
 - `company_operations` for incidents (Ops) and customer reviews (CSKH)
 - `company_dashboard_metrics` ONLY for aggregate period KPIs (today/month/quarter/year revenue & order totals)
 

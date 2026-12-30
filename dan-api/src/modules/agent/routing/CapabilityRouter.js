@@ -32,6 +32,7 @@ const DEFAULT_CAPABILITIES = Object.freeze({
       AiToolName.COMPANY_CATEGORY_MANAGE,
       AiToolName.COMPANY_CUSTOMER_MANAGE,
       AiToolName.COMPANY_ORDER_MANAGE,
+      AiToolName.LOGISTICS_REORDER,
     ],
     mutating: true,
   },

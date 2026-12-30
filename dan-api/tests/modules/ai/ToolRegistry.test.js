@@ -24,6 +24,7 @@ const EXPECTED_NAMES = [
   'company_category_manage',
   'company_customer_manage',
   'company_order_manage',
+  'logistics_reorder',
   'schedule_manage',
   'agent_status',
   'agent_lifecycle_control',

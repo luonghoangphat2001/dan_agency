@@ -33,6 +33,7 @@ const AiToolName = Object.freeze({
   AGENT_TASK_ASSIGN: 'agent_task_assign',
   AGENT_GOAL_CREATE: 'agent_goal_create',
   AGENT_WORKFLOW_CONTROL: 'agent_workflow_control',
+  LOGISTICS_REORDER: 'logistics_reorder',
   SCHEDULE_MANAGE: 'schedule_manage',
 });
 

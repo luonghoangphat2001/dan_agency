@@ -120,6 +120,16 @@ class OpenClawService {
     );
   }
 
+  /**
+   * Runs dan_logistics: drafts a purchase order for the products below their security stock.
+   * @param {{ requestId: string, productIds: string[], supplierName: string, expectedDeliveryDate: string }} request
+   */
+  async reorderStock({ requestId, productIds, supplierName, expectedDeliveryDate }) {
+    return this.#post('/orchestrator/v1/agents/logistics/reorder', {
+      requestId, productIds, supplierName, expectedDeliveryDate,
+    });
+  }
+
   async getDashboardOverview() {
     return this.#get('/orchestrator/v1/dashboard/overview');
   }

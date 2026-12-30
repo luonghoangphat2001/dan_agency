@@ -79,6 +79,12 @@
     "status": "Lọc theo trạng thái PO.",
     "search": "Số PO hoặc tên nhà cung cấp."
   },
+  "logistics_reorder": {
+    "description": "Cho dan_logistics so tồn kho của các sản phẩm với mức tồn an toàn và lập bản nháp đơn nhập hàng cho phần thiếu. Lệnh ghi bắt buộc CEO xác nhận 2 bước.",
+    "productIds": "Danh sách ID số của sản phẩm cần kiểm tra, ví dụ [\"31\", \"32\"]. Không tự đoán; thiếu thì hỏi lại người dùng.",
+    "supplierName": "Tên nhà cung cấp.",
+    "expectedDeliveryDate": "Ngày giao dự kiến, định dạng YYYY-MM-DD."
+  },
   "company_operations": {
     "description": "Tra cứu Vận hành (Ops) & Chăm sóc khách hàng (CSKH): danh sách sự cố đang mở, đánh giá khách hàng, điểm sao trung bình và phản hồi tiêu cực.",
     "section": "Phần cần xem: all, incidents, hoặc reviews.",

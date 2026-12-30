@@ -31,6 +31,7 @@ const AgentChannelConfig = Object.freeze({
     allowedTools: Object.freeze([
       'company_inventory',
       'company_logistics',
+      'logistics_reorder',
       'agent_status',
       'agent_task_assign',
       'agent_goal_create',

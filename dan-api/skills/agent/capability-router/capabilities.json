@@ -18,7 +18,8 @@
       "company_product_manage",
       "company_category_manage",
       "company_customer_manage",
-      "company_order_manage"
+      "company_order_manage",
+      "logistics_reorder"
     ],
     "mutating": true
   },

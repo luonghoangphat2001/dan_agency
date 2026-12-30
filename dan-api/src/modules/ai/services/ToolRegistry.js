@@ -259,6 +259,19 @@ class ToolRegistry {
         },
         required: [],
       },
+      logistics_reorder: {
+        description: localization.t('tools.logistics_reorder.description'),
+        properties: {
+          productIds: {
+            type: 'array',
+            description: localization.t('tools.logistics_reorder.productIds'),
+            items: { type: 'string' },
+          },
+          supplierName: { type: 'string', description: localization.t('tools.logistics_reorder.supplierName') },
+          expectedDeliveryDate: { type: 'string', description: localization.t('tools.logistics_reorder.expectedDeliveryDate') },
+        },
+        required: ['productIds', 'supplierName', 'expectedDeliveryDate'],
+      },
       company_operations: {
         description: localization.t('tools.company_operations.description'),
         properties: {
