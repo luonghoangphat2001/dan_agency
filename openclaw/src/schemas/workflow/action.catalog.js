@@ -87,6 +87,7 @@ const ECOMMERCE_ACTIONS = Object.freeze([
     endpoint: '/inventory/{product_id}',
     permission: 'inventory.read',
     receipt: READ_RECEIPT,
+    availability: 'implemented',
   }),
   defineAction({
     name: 'finance.summary.read',
@@ -108,6 +109,7 @@ const ECOMMERCE_ACTIONS = Object.freeze([
     endpoint: '/purchase-orders/drafts',
     permission: 'purchase_order_draft.create',
     receipt: WRITE_RECEIPT,
+    availability: 'implemented',
   }),
   defineAction({
     name: 'finance.refund.execute',

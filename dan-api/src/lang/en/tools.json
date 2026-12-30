@@ -79,6 +79,12 @@
     "status": "Filter by PO status.",
     "search": "PO number or supplier name."
   },
+  "logistics_reorder": {
+    "description": "Have dan_logistics check the given products against their security stock and draft a purchase order for the shortages. Write command: the CEO must confirm it in 2 steps.",
+    "productIds": "Numeric product IDs to check, e.g. [\"31\", \"32\"]. Do not guess them; ask the user when they are missing.",
+    "supplierName": "Supplier name.",
+    "expectedDeliveryDate": "Expected delivery date in YYYY-MM-DD format."
+  },
   "company_operations": {
     "description": "Inspect Operations & Customer Support (CSKH): open incidents, customer reviews, average rating, and negative feedback.",
     "section": "Section to inspect: all, incidents, or reviews.",

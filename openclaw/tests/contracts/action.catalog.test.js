@@ -19,10 +19,15 @@ describe('EcommerceActionCatalog', () => {
           successStatuses: expect.any(Array),
           requiredFields: expect.any(Array),
         },
-        availability: 'planned',
+        availability: expect.stringMatching(/^(planned|implemented)$/),
         catalogVersion: ACTION_CATALOG_VERSION,
       });
     });
+  });
+
+  it('marks only the actions that the backend serves as implemented', () => {
+    expect(actionCatalog.list().filter(({ availability }) => availability === 'implemented').map(({ name }) => name))
+      .toEqual(['inventory.read', 'inventory.purchase_order_draft.create']);
   });
 
   it('requires an auditable receipt for every write action', () => {

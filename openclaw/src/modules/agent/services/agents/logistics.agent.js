@@ -5,6 +5,7 @@
 
 const BaseProposalAgent = require('@modules/agent/services/agents/base-proposal.agent');
 const ReorderService = require('@modules/agent/services/agents/logistics/reorder.service');
+const AppError = require('@utils/errors/app.error');
 const localization = require('@lang');
 
 /**
@@ -45,6 +46,14 @@ class LogisticsAgent extends BaseProposalAgent {
     );
     const inventoryItems = inventoryResults.map((result) => result.data);
     const analysis = this.reorderService.calculate(inventoryItems);
+    // Without a cost the total would be too low and could slip under the approval threshold.
+    const withoutCost = analysis.shortages.filter((item) => !(item.unit_cost > 0));
+    if (withoutCost.length > 0) {
+      throw new AppError('Unit cost is missing for products that need restock', 422, {
+        code: 'unit_cost_missing',
+        product_ids: withoutCost.map((item) => item.product_id),
+      });
+    }
     const actionPayload = {
       supplier_name: supplierName,
       total_amount: analysis.total_amount,

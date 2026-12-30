@@ -14,6 +14,7 @@ const LogisticsAgentSpec = Object.freeze({
     AiToolName.COMPANY_CATEGORIES,
     AiToolName.COMPANY_INVENTORY,
     AiToolName.COMPANY_LOGISTICS,
+    AiToolName.LOGISTICS_REORDER,
     AiToolName.COMPANY_PRODUCT_MANAGE,
     AiToolName.COMPANY_CATEGORY_MANAGE,
     AiToolName.AGENT_STATUS,

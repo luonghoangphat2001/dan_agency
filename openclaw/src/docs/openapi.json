@@ -236,6 +236,39 @@
         }
       }
     },
+    "/orchestrator/v1/agents/logistics/reorder": {
+      "post": {
+        "summary": "Run dan_logistics: draft a purchase order for products below their security stock",
+        "tags": ["Agents"],
+        "security": [{ "BearerAuth": [] }, { "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["requestId", "productIds", "supplierName", "expectedDeliveryDate"],
+                "properties": {
+                  "requestId": { "type": "string", "maxLength": 128, "description": "Sending the same request again returns the first draft" },
+                  "productIds": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "type": "string" } },
+                  "supplierName": { "type": "string", "maxLength": 255 },
+                  "expectedDeliveryDate": { "type": "string", "format": "date" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Draft created, or no product needs restock" },
+          "400": { "description": "Invalid request" },
+          "404": { "description": "Product not found" },
+          "409": { "description": "The agent is not active, or the total needs an approval first" },
+          "422": { "description": "A product has no unit cost, or the backend refused the draft" },
+          "502": { "description": "The ecommerce backend is unavailable" },
+          "503": { "description": "The ecommerce backend is not configured" }
+        }
+      }
+    },
     "/orchestrator/v1/control/status": {
       "get": {
         "summary": "Xem trạng thái Autonomy Control của hệ thống",

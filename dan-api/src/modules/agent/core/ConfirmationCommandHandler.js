@@ -7,8 +7,9 @@ const {
   canAccessErpResource,
 } = require('@modules/agent/enums/erp-scope.enum');
 
-const CONFIRM_COMMAND_REGEX = /^(?:xác\s*nhận|xac\s*nhan|confirm)\s+(ACT-[A-Z0-9]{4,12})\b/i;
-const CANCEL_COMMAND_REGEX = /^(?:hủy|huy|cancel)\s+(ACT-[A-Z0-9]{4,12})\b/i;
+// The prompt tells users to write "đần xác nhận …". Bots strip that name, the web chat does not.
+const CONFIRM_COMMAND_REGEX = /^(?:đần\s+)?(?:xác\s*nhận|xac\s*nhan|confirm)\s+(ACT-[A-Z0-9]{4,12})\b/i;
+const CANCEL_COMMAND_REGEX = /^(?:đần\s+)?(?:hủy|huy|cancel)\s+(ACT-[A-Z0-9]{4,12})\b/i;
 
 const ERP_ACTION_LABEL = Object.freeze({
   create: 'Tạo mới',
@@ -21,6 +22,14 @@ const ERP_RESOURCE_LABEL = Object.freeze({
   categories: 'danh mục sản phẩm',
   customers: 'khách hàng',
   orders: 'đơn hàng',
+});
+
+/** Refusals of dan_logistics that the user can act on. */
+const REORDER_REFUSALS = Object.freeze({
+  action_approval_required: 'tổng tiền từ 500.000 VND trở lên phải được CEO duyệt trước, nên chưa lập bản nháp',
+  unit_cost_missing: 'có sản phẩm thiếu hàng nhưng chưa nhập giá vốn, nên không tính được tổng tiền',
+  agent_not_active: 'agent `dan_logistics` đang không hoạt động',
+  ssot_resource_not_found: 'có ID sản phẩm không tồn tại',
 });
 
 /**
@@ -69,6 +78,8 @@ class ConfirmationCommandHandler {
         const detail = this.#formatErpSummaryDetail(resource, args.action, args.payload || {});
         return `${actLabel} ${resLabel}${target}${detail ? ` (${detail})` : ''}`;
       }
+      case AiToolName.LOGISTICS_REORDER:
+        return `Kiểm tra tồn kho sản phẩm ${args.productIds.join(', ')} và lập bản nháp đơn nhập từ **${args.supplierName}** cho phần thiếu (giao ${args.expectedDeliveryDate})`;
       default:
         return `${toolName}(${JSON.stringify(args)})`;
     }
@@ -168,6 +179,37 @@ class ConfirmationCommandHandler {
       });
       return `❌ Thực thi lệnh \`${entry.toolName}\` thất bại: ${err.message}`;
     }
+  }
+
+  async #executeReorder(args, requestId) {
+    let result;
+    try {
+      result = await this.#openClaw.reorderStock({ requestId, ...args });
+    } catch (err) {
+      const reason = REORDER_REFUSALS[err.code];
+      if (!reason) throw err;
+      return { ok: false, code: err.code, replyText: `❌ Chưa lập được bản nháp đơn nhập: ${reason}.` };
+    }
+
+    if (result.status === 'no_shortage') {
+      return {
+        ok: true,
+        data: result,
+        replyText: '✅ Các sản phẩm đã chọn đều đạt mức tồn an toàn, không cần nhập thêm nên không lập bản nháp.',
+      };
+    }
+
+    const money = (value) => `${Number(value).toLocaleString('vi-VN')} VND`;
+    const lines = result.proposal.evidence.map((item) =>
+      `• Sản phẩm \`${item.product_id}\`: tồn ${item.quantity}, mức an toàn ${item.security_stock}, đề xuất nhập **${item.reorder_quantity}** (${money(item.estimated_cost)})`
+    );
+    const total = result.proposal.requested_actions[0].payload.total_amount;
+    const number = result.receipt.resource_number || result.receipt.resource_id;
+    return {
+      ok: true,
+      data: result,
+      replyText: `✅ Đã lập bản nháp đơn nhập \`${number}\` từ **${args.supplierName}**.\n${lines.join('\n')}\nTổng dự kiến: **${money(total)}**. Bản nháp chưa phải đơn đặt hàng, cần người kiểm tra trên Dashboard.`,
+    };
   }
 
   async #executeConfirmedAction(entry, context) {
@@ -290,6 +332,10 @@ class ConfirmationCommandHandler {
         data: res,
         replyText: `✅ ${actLabel} ${resLabel}${namePart}${ref ? ` (\`${ref}\`)` : ''}${totalPart} thành công.`,
       };
+    }
+
+    if (toolName === AiToolName.LOGISTICS_REORDER) {
+      return this.#executeReorder(args, idempotencyKey);
     }
 
     return { ok: false, replyText: `❌ Không hỗ trợ thực thi công cụ \`${toolName}\`.` };

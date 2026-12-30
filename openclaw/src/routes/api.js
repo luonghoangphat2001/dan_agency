@@ -15,6 +15,7 @@ const validateFetch = require('@validations/fetch.validation');
 const validateCrawl = require('@validations/crawl.validation');
 const validateAutomate = require('@validations/automate.validation');
 const validateEventIntake = require('@validations/event-intake.validation');
+const validateLogisticsReorder = require('@validations/logistics-reorder.validation');
 const env = require('@config');
 const { getSwaggerHtml, getOpenApiSpec } = require('@docs/swaggerUi');
 
@@ -117,6 +118,16 @@ function createApiRouter(controllers = {}) {
     approvalsRouter.get('/', asyncHandler((req, res) => approvalController.list(req, res)));
     approvalsRouter.post('/:approvalId/decision', asyncHandler((req, res) => approvalController.decide(req, res)));
     orchestratorRouter.use('/approvals', approvalsRouter);
+  }
+
+  // Domain Agents Router Group
+  const logisticsController = resolveController(controllers, ['logistics']);
+  if (logisticsController) {
+    orchestratorRouter.post(
+      '/agents/logistics/reorder',
+      validateLogisticsReorder,
+      asyncHandler((req, res) => logisticsController.reorder(req, res)),
+    );
   }
 
   // Operator Control Router Group

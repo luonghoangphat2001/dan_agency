@@ -13,6 +13,7 @@ const ActionDispatcher = require('@modules/agent/core/ActionDispatcher');
 const CompanyErpExecutor = require('@modules/agent/executors/CompanyErpExecutor');
 const CompanyErpWriteExecutor = require('@modules/agent/executors/CompanyErpWriteExecutor');
 const AgentControlExecutor = require('@modules/agent/executors/AgentControlExecutor');
+const LogisticsReorderExecutor = require('@modules/agent/executors/LogisticsReorderExecutor');
 const ScheduleExecutor = require('@modules/agent/executors/ScheduleExecutor');
 const WebExecutor = require('@modules/agent/executors/WebExecutor');
 const MemoryExecutor = require('@modules/agent/executors/MemoryExecutor');
@@ -67,6 +68,10 @@ class AgentLoop {
       }),
       new AgentControlExecutor({
         openClawService,
+        confirmationService,
+        confirmationHandler: this.#confirmationHandler,
+      }),
+      new LogisticsReorderExecutor({
         confirmationService,
         confirmationHandler: this.#confirmationHandler,
       }),

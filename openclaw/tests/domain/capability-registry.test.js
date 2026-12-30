@@ -33,7 +33,8 @@ describe('CapabilityRegistry', () => {
       permission: 'order_status.update',
       available: true,
     }).map(({ id }) => id)).toEqual(['dan_ops']);
-    expect(registry.query({ kind: 'tool', available: true })).toEqual([]);
+    expect(registry.query({ kind: 'tool', available: true }).map(({ id }) => id))
+      .toEqual(['inventory.read', 'inventory.purchase_order_draft.create']);
   });
 
   test('rejects duplicate or incomplete registrations', () => {

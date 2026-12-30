@@ -106,6 +106,19 @@ class AgentRepository {
 
   // --- Runtime State Methods ---
   /**
+   * getLifecycleState - Reads the lifecycle state of an agent without locking the row.
+   * @param {string} agentId
+   * @returns {Promise<string|null>} null when the agent has no runtime state yet.
+   */
+  async getLifecycleState(agentId) {
+    const [rows] = await this.executor.execute(
+      'SELECT lifecycle_state FROM agent_runtime_states WHERE agent_id = ? LIMIT 1',
+      [agentId],
+    );
+    return rows[0]?.lifecycle_state ?? null;
+  }
+
+  /**
    * findForUpdate - Asynchronously executes find for update.
    * @param {*} agentId - Input parameter.
    * @returns {*} Promise resolving result.
