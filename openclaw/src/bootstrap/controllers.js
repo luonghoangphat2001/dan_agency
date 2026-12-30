@@ -32,6 +32,10 @@ const CommandDispatcherService = require('@modules/ceo/services/command/command-
 const ExceptionInboxService = require('@modules/ceo/services/exception/exception-inbox.service');
 const ReadModelService = require('@modules/reporting/services/dashboard/read-model.service');
 const SsotClient = require('@modules/platform/notification/adapter/ssot.client');
+const ResilientSsotClient = require('@modules/platform/notification/adapter/resilient-ssot.client');
+const SsotReadAdapter = require('@modules/platform/notification/adapter/ssot-read.adapter');
+const SsotWriteAdapter = require('@modules/platform/notification/adapter/ssot-write.adapter');
+const LogisticsReorderService = require('@modules/agent/services/agents/logistics/logistics-reorder.service');
 const DecisionJournalPolicy = require('@modules/ceo/policy/decision-journal.policy');
 const agentRegistry = require('@modules/agent/services/agents/agent-registry');
 
@@ -41,6 +45,7 @@ const ApprovalController = require('@modules/approval/controllers/ApprovalContro
 const CeoController = require('@modules/ceo/controllers/CeoController');
 const OperatorController = require('@modules/operator/controllers/OperatorController');
 const DashboardController = require('@modules/reporting/controllers/DashboardController');
+const LogisticsController = require('@modules/agent/controllers/LogisticsController');
 const WorkspaceController = require('@modules/workspace/controllers/WorkspaceController');
 const CeoPlannerController = require('@modules/ceo/controllers/CeoPlannerController');
 const WorkspaceService = require('@modules/workspace/services/WorkspaceService');
@@ -213,6 +218,14 @@ function createControllers({
   const ssotClient = config.ecommerceApi?.baseUrl && config.ecommerceApi?.agentToken
     ? new SsotClient({ config: config.ecommerceApi })
     : null;
+  const agentSsotClient = ssotClient ? new ResilientSsotClient({ client: ssotClient }) : null;
+  const logisticsReorderService = agentSsotClient
+    ? new LogisticsReorderService({
+      readAdapter: new SsotReadAdapter({ client: agentSsotClient }),
+      writeAdapter: new SsotWriteAdapter({ client: agentSsotClient }),
+      agentRepository,
+    })
+    : null;
 
   const dashboardReadModelService = new ReadModelService({
     dashboardRepository: dashboardReadRepository,
@@ -248,6 +261,7 @@ function createControllers({
   const ceoController = new CeoController(ceoCommandDispatcher, ceoExceptionInboxService);
   const operatorController = new OperatorController(eventIntakeService, operatorControlService, eventReplayService);
   const dashboardController = new DashboardController(dashboardReadModelService, metricsRegistry, capabilityRegistry, agentLifecycleService);
+  const logisticsController = new LogisticsController(logisticsReorderService);
   const workspaceController = new WorkspaceController(new WorkspaceService());
   const ceoPlannerController = new CeoPlannerController({
     plannerService: new CeoStrategicPlannerService(),
@@ -277,6 +291,7 @@ function createControllers({
     dashboard: dashboardController,
     metrics: dashboardController,
     capability: dashboardController,
+    logistics: logisticsController,
     workspace: workspaceController,
   };
 }

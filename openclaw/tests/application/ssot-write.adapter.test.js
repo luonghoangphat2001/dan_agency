@@ -136,14 +136,14 @@ describe('SsotWriteAdapter', () => {
     const client = { request: jest.fn() };
     const adapter = new SsotWriteAdapter({ client });
 
-    await expect(adapter.createPurchaseOrderDraft({
-      supplier_name: 'Supplier A',
-      total_amount: 100000,
-      expected_delivery_date: '2026-08-01',
+    await expect(adapter.executeRefund({
+      order_id: 1,
+      amount: 100000,
+      reason: 'Damaged item',
     }, {
       actionId: 'act_1',
       idempotencyKey,
-      grantedPermissions: ['purchase_order_draft.create'],
+      grantedPermissions: ['refund.execute'],
     })).rejects.toMatchObject({ statusCode: 503 });
   });
 });

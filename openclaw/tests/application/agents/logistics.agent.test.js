@@ -80,6 +80,24 @@ describe('dan_logistics', () => {
     expect(fixture.writeAdapter.createPurchaseOrderDraft).not.toHaveBeenCalled();
   });
 
+  it('refuses to draft when a product that needs restock has no cost', async () => {
+    const fixture = createAgent({
+      1: { product_id: 1, qty: 0, security_stock: 5, unit_cost: null },
+      2: { product_id: 2, qty: 0, security_stock: 5, unit_cost: 1000 },
+    });
+
+    await expect(fixture.agent.execute({
+      workflowId: 'wf_1',
+      productIds: [1, 2],
+      supplierName: 'Supplier A',
+      expectedDeliveryDate: '2026-08-01',
+    })).rejects.toMatchObject({
+      statusCode: 422,
+      details: { code: 'unit_cost_missing', product_ids: [1] },
+    });
+    expect(fixture.writeAdapter.createPurchaseOrderDraft).not.toHaveBeenCalled();
+  });
+
   it('forwards approval proof to the guarded adapter for high-value drafts', async () => {
     const fixture = createAgent({
       1: { product_id: 1, qty: 0, security_stock: 100, unit_cost: 10000 },
