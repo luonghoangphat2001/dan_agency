@@ -26,11 +26,4 @@ module.exports = async function initializePerformanceIndexes(db, helpers) {
   // 6. Tối ưu tra cứu tác vụ nền theo user
   await helpers.addIndexIfMissing('agent_tasks', 'idx_user_created', ['user_id', 'created_at']);
   await helpers.addIndexIfMissing('agent_orchestration_runs', 'idx_user_created', ['user_id', 'created_at']);
-
-  // 7. Đồng bộ enum role của bảng users cho các database đã khởi tạo từ trước
-  try {
-    await db.query("ALTER TABLE users MODIFY COLUMN role ENUM('admin','user','student') NOT NULL DEFAULT 'user'");
-  } catch (_err) {
-    // Bỏ qua nếu bảng chưa tồn tại hoặc quyền hạn hạn chế
-  }
 };
