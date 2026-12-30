@@ -222,6 +222,15 @@
     "inbox_title": "CEO Exception Inbox",
     "inbox_pending": "Pending",
     "inbox_empty": "Zero exception items requiring CEO approval.",
+    "approval_approved": "Approval recorded.",
+    "approval_rejected": "Rejection recorded.",
+    "approval_errors": {
+      "approval_not_found": "This request was not found.",
+      "approval_replay_blocked": "This request was already decided.",
+      "approval_expired": "This request has expired.",
+      "approval_decision_conflict": "This request has just changed. Review it before you decide.",
+      "openclaw_unavailable": "OpenClaw cannot be reached. Try again later."
+    },
     "approve": "Approve",
     "reject": "Reject"
   },

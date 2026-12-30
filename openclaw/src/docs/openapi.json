@@ -185,6 +185,57 @@
         }
       }
     },
+    "/orchestrator/v1/approvals": {
+      "get": {
+        "summary": "List approvals waiting for a CEO decision",
+        "tags": ["Approvals"],
+        "security": [{ "BearerAuth": [] }, { "ApiKeyAuth": [] }],
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["pending"], "default": "pending" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 } }
+        ],
+        "responses": {
+          "200": { "description": "Pending approvals that have not expired, oldest first" },
+          "400": { "description": "Unsupported status or limit" }
+        }
+      }
+    },
+    "/orchestrator/v1/approvals/{approvalId}/decision": {
+      "post": {
+        "summary": "Approve or reject a pending approval",
+        "tags": ["Approvals"],
+        "security": [{ "BearerAuth": [] }, { "ApiKeyAuth": [] }],
+        "parameters": [
+          { "name": "approvalId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["decision", "decisionVersion", "actorId"],
+                "properties": {
+                  "decision": { "type": "string", "enum": ["approve", "reject"] },
+                  "decisionVersion": { "type": "integer", "minimum": 1 },
+                  "actorId": { "type": "string" },
+                  "actorAccount": { "type": "string", "maxLength": 255, "description": "Account that took the decision; kept in the audit event" },
+                  "reason": { "type": "string", "maxLength": 2000 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Decision recorded" },
+          "400": { "description": "Invalid decision, version or reason" },
+          "403": { "description": "Actor is not allowed to approve" },
+          "404": { "description": "Approval not found" },
+          "409": { "description": "Approval already decided, or decided with an outdated version" },
+          "410": { "description": "Approval has expired" }
+        }
+      }
+    },
     "/orchestrator/v1/control/status": {
       "get": {
         "summary": "Xem trạng thái Autonomy Control của hệ thống",

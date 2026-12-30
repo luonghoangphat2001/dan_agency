@@ -29,8 +29,8 @@ class AgentController {
       return response.status(400).json({ ok: false, error: localization.t('agent.errors.prompt_required') });
     }
 
-    const userId = request.user?.id ? String(request.user.id) : (request.headers['x-user-id'] || 'web_user');
-    const username = request.user?.username || 'Web User';
+    const userId = String(request.user.userId);
+    const { username } = request.user;
     const platform = 'web';
 
     // 1. SSE Streaming Mode

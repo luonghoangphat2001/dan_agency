@@ -131,7 +131,20 @@
             </span>
           </div>
 
-          <div v-if="exceptions.length === 0" class="text-center py-6 text-slate-500 text-sm">
+          <p
+            v-if="approvalNotice"
+            :role="approvalNotice.isError ? 'alert' : 'status'"
+            class="p-3 rounded-lg border text-sm"
+            :class="approvalNotice.isError ? 'bg-red-950/40 border-red-800 text-red-300' : 'bg-emerald-950/40 border-emerald-800 text-emerald-300'"
+          >
+            {{ approvalNotice.text }}
+          </p>
+
+          <div v-if="inboxError" role="alert" class="text-center py-6 text-red-300 text-sm">
+            {{ inboxError }}
+          </div>
+
+          <div v-else-if="exceptions.length === 0" class="text-center py-6 text-slate-500 text-sm">
             {{ $translate('manager.ceo_cockpit.inbox_empty') }}
           </div>
 
@@ -142,25 +155,32 @@
               class="p-4 bg-slate-900/80 border border-slate-700/80 rounded-xl space-y-3"
             >
               <div class="flex justify-between items-start">
-                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-900/50 text-red-300 border border-red-800">
+                <span class="text-xs font-semibold uppercase px-2 py-0.5 rounded bg-red-900/50 text-red-300 border border-red-800">
                   {{ item.severity }}
                 </span>
                 <span class="text-[11px] text-slate-400 font-mono">{{ item.source }}</span>
               </div>
               <h3 class="font-medium text-sm text-slate-100">{{ item.title }}</h3>
-              <p class="text-xs text-slate-300">{{ item.description }}</p>
+              <dl class="text-xs text-slate-300 space-y-1">
+                <div v-for="(value, name) in item.details" :key="name" class="flex gap-2">
+                  <dt class="text-slate-400">{{ name }}</dt>
+                  <dd class="font-mono break-all">{{ value }}</dd>
+                </div>
+              </dl>
 
               <!-- 1-Click Approval Controls -->
               <div class="flex gap-2 pt-2 border-t border-slate-800">
                 <button
-                  @click="handleApproval(item.id, 'APPROVED')"
-                  class="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold rounded-lg transition-all"
+                  @click="handleApproval(item, ApprovalDecision.APPROVE)"
+                  :disabled="isDeciding"
+                  class="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-xs font-semibold rounded-lg transition-all"
                 >
                   <i class="fas fa-check"></i> {{ $translate('manager.ceo_cockpit.approve') }}
                 </button>
                 <button
-                  @click="handleApproval(item.id, 'REJECTED')"
-                  class="flex-1 py-1.5 bg-rose-600 hover:bg-rose-500 text-xs font-semibold rounded-lg transition-all"
+                  @click="handleApproval(item, ApprovalDecision.REJECT)"
+                  :disabled="isDeciding"
+                  class="flex-1 py-1.5 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-xs font-semibold rounded-lg transition-all"
                 >
                   <i class="fas fa-times"></i> {{ $translate('manager.ceo_cockpit.reject') }}
                 </button>
@@ -176,21 +196,31 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { api } from '@/api/request';
+import { decideApproval, getExceptionInbox } from '@/api/ceo';
+import { ApprovalDecision } from '@/enums/approval-decision.enum';
+import { translate } from '@/lang';
+
+const APPROVAL_NOTICE_KEYS = {
+  [ApprovalDecision.APPROVE]: 'manager.ceo_cockpit.approval_approved',
+  [ApprovalDecision.REJECT]: 'manager.ceo_cockpit.approval_rejected',
+};
 
 const loading = ref(false);
 const userDirective = ref('');
 const thoughtTrace = ref([]);
 const finalReport = ref('');
 const exceptions = ref([]);
+const inboxError = ref('');
+const approvalNotice = ref(null);
+const isDeciding = ref(false);
 
 const fetchDailyBrief = async () => {
   loading.value = true;
   try {
-    const responsePayload = await api.get('/ceo/daily-brief?notify=false');
-    const responseData = responsePayload?.data;
-    if (responseData?.orchestration) {
-      thoughtTrace.value = responseData.orchestration.plan_steps || [];
-      finalReport.value = responseData.orchestration.final_synthesis || '';
+    const { orchestration } = await api.get('/ceo/daily-brief?notify=false');
+    if (orchestration) {
+      thoughtTrace.value = orchestration.plan_steps || [];
+      finalReport.value = orchestration.final_synthesis || '';
     }
   } catch (error) {
     console.error('Failed to fetch daily brief:', error);
@@ -203,15 +233,12 @@ const triggerOrchestration = async () => {
   if (!userDirective.value) return;
   loading.value = true;
   try {
-    const responsePayload = await api.post('/ceo/orchestrate', {
+    const orchestration = await api.post('/ceo/orchestrate', {
       prompt: userDirective.value,
       executiveRole: 'ceo'
     });
-    const responseData = responsePayload?.data;
-    if (responseData) {
-      thoughtTrace.value = responseData.plan_steps || [];
-      finalReport.value = responseData.final_synthesis || '';
-    }
+    thoughtTrace.value = orchestration.plan_steps || [];
+    finalReport.value = orchestration.final_synthesis || '';
   } catch (error) {
     console.error('Failed to run orchestration:', error);
   } finally {
@@ -219,22 +246,41 @@ const triggerOrchestration = async () => {
   }
 };
 
+/**
+ * Text for a failed approval request: a translation for the codes OpenClaw is known to
+ * return, otherwise the message sent by the server.
+ */
+const describeApprovalError = (error) => {
+  const errorKey = `manager.ceo_cockpit.approval_errors.${error.code}`;
+  const errorText = translate(errorKey);
+  return errorText === errorKey ? error.message : errorText;
+};
+
 const fetchExceptions = async () => {
   try {
-    const responsePayload = await api.get('/ceo/exception-inbox');
-    exceptions.value = responsePayload?.data?.exceptions || [];
+    const { exceptions: pendingItems } = await getExceptionInbox();
+    exceptions.value = pendingItems;
+    inboxError.value = '';
   } catch (error) {
     console.error('Failed to fetch exception inbox:', error);
+    exceptions.value = [];
+    inboxError.value = describeApprovalError(error);
   }
 };
 
-const handleApproval = async (approvalId, decision) => {
+const handleApproval = async (item, decision) => {
+  isDeciding.value = true;
+  approvalNotice.value = null;
   try {
-    await api.post('/ceo/approval', { approvalId, decision });
-    exceptions.value = exceptions.value.filter(exceptionItem => exceptionItem.id !== approvalId);
+    await decideApproval({ approvalId: item.id, decision, decisionVersion: item.decisionVersion });
+    approvalNotice.value = { isError: false, text: translate(APPROVAL_NOTICE_KEYS[decision]) };
   } catch (error) {
     console.error('Failed to process approval:', error);
+    approvalNotice.value = { isError: true, text: describeApprovalError(error) };
   }
+  // Reload in both cases: a refused decision usually means the list on screen is outdated.
+  await fetchExceptions();
+  isDeciding.value = false;
 };
 
 onMounted(() => {

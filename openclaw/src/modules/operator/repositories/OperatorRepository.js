@@ -3,7 +3,9 @@
  */
 "use strict";
 
+const crypto = require('crypto');
 const { OutboxStatus } = require('@shared/enums');
+const { stableSerialize } = require('@schemas/events/correlation');
 
 /**
  * OperatorRepository

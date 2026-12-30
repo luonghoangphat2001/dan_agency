@@ -70,6 +70,36 @@ describe('database repository layer', () => {
     expect(executor.execute.mock.calls[0][1]).toContain('{"order":1}');
   });
 
+  it('chains every audit event to the previous one of the same correlation', async () => {
+    const executor = {
+      execute: jest.fn()
+        .mockResolvedValueOnce([[{ entry_hash: 'a'.repeat(64) }]])
+        .mockResolvedValueOnce([{ affectedRows: 1 }]),
+    };
+    const repository = new MysqlOperatorRepository(executor);
+
+    const receipt = await repository.append({
+      auditId: 'aud_1',
+      occurredAt: new Date('2026-07-25T08:00:00Z'),
+      correlationId: 'cor_1',
+      approvalId: 'apr_1',
+      actorType: 'ceo',
+      actorId: 'ceo',
+      auditType: 'approval_consumed',
+      outcome: 'success',
+      details: { decisionVersion: 1 },
+    });
+
+    expect(receipt).toEqual({
+      auditId: 'aud_1',
+      previousHash: 'a'.repeat(64),
+      entryHash: expect.stringMatching(/^[0-9a-f]{64}$/),
+    });
+    const [sql, values] = executor.execute.mock.calls[1];
+    expect(sql).toContain('INSERT INTO audit_events');
+    expect(values.slice(-2)).toEqual([receipt.previousHash, receipt.entryHash]);
+  });
+
   it('performs workflow transitions with optimistic version matching', async () => {
     const executor = {
       execute: jest.fn()
