@@ -45,6 +45,8 @@ api.interceptors.response.use(
     if (responseError?.response?.data?.error) {
       errorFeedbackMessage = responseError.response.data.error;
     }
-    return Promise.reject(new Error(errorFeedbackMessage));
+    const requestError = new Error(errorFeedbackMessage);
+    requestError.code = responseError?.response?.data?.code;
+    return Promise.reject(requestError);
   }
 );

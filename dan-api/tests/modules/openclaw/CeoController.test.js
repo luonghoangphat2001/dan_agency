@@ -1,6 +1,7 @@
 'use strict';
 
 const CeoController = require('@modules/openclaw/controllers/CeoController');
+const OpenClawRequestError = require('@modules/openclaw/errors/OpenClawRequestError');
 
 describe('CeoController', () => {
   let mockDailyBriefService;
@@ -29,7 +30,18 @@ describe('CeoController', () => {
 
     mockOpenClawService = {
       listApprovals: jest.fn().mockResolvedValue({
-        items: [{ id: 'app_1', title: 'Approval 1', status: 'pending' }],
+        count: 1,
+        items: [{
+          approvalId: 'app_1',
+          actionName: 'refund.request',
+          agentId: 'dan_cskh',
+          status: 'pending',
+          decisionVersion: 2,
+          riskLevel: 'high',
+          requestedAt: '2026-07-25T07:00:00.000Z',
+          expiresAt: '2026-07-25T09:00:00.000Z',
+          requestSnapshot: { orderId: 7, amount: 900000 },
+        }],
       }),
       decideApproval: jest.fn().mockResolvedValue({
         approval: { approval_id: 'app_1', status: 'consumed' },
@@ -89,45 +101,111 @@ describe('CeoController', () => {
     expect(res.jsonData.success).toBe(true);
   });
 
-  test('getExceptionInbox returns items from openClawService if available', async () => {
-    const req = { user: { id: 'ceo_dan' } };
-    const next = jest.fn();
-
-    await controller.getExceptionInbox(req, res, next);
-
-    expect(mockOpenClawService.listApprovals).toHaveBeenCalledWith({ status: 'pending', limit: 20 });
-    expect(res.statusCode).toBe(200);
-    expect(res.jsonData.exceptions).toHaveLength(1);
-    expect(res.jsonData.count).toBe(1);
-  });
-
-  test('processApproval validates payload and forwards to openClawService', async () => {
-    const req = {
-      user: { id: 'ceo_dan' },
-      body: { approvalId: 'app_1', decision: 'approve', reason: 'Verified KPI' },
+  describe('CEO approvals', () => {
+    const ceo = { userId: 1, username: 'dan', role: 'ceo' };
+    const approveBody = {
+      approvalId: 'app_1', decision: 'approve', decisionVersion: 2, reason: 'Verified KPI',
     };
-    const next = jest.fn();
 
-    await controller.processApproval(req, res, next);
+    test('getExceptionInbox returns the pending approvals with the version to decide on', async () => {
+      const next = jest.fn();
 
-    expect(mockOpenClawService.decideApproval).toHaveBeenCalledWith('app_1', {
-      decision: 'approve',
-      actorId: 'ceo_dan',
-      reason: 'Verified KPI',
+      await controller.getExceptionInbox({ user: ceo }, res, next);
+
+      expect(mockOpenClawService.listApprovals).toHaveBeenCalledWith({ status: 'pending', limit: 20 });
+      expect(res.statusCode).toBe(200);
+      expect(res.jsonData.count).toBe(1);
+      expect(res.jsonData.exceptions).toEqual([{
+        id: 'app_1',
+        decisionVersion: 2,
+        source: 'dan_cskh',
+        severity: 'high',
+        title: 'refund.request',
+        details: { orderId: 7, amount: 900000 },
+        status: 'pending',
+        createdAt: '2026-07-25T07:00:00.000Z',
+        expiresAt: '2026-07-25T09:00:00.000Z',
+      }]);
+      expect(next).not.toHaveBeenCalled();
     });
-    expect(res.statusCode).toBe(200);
-    expect(res.jsonData.status).toBe('PROCESSED');
-    expect(res.jsonData.approvalId).toBe('app_1');
-  });
 
-  test('processApproval returns badRequest when required fields are missing', async () => {
-    const req = { user: { id: 'ceo_dan' }, body: { reason: 'No decision given' } };
-    const next = jest.fn();
+    test('getExceptionInbox returns an empty list instead of sample data', async () => {
+      mockOpenClawService.listApprovals.mockResolvedValue({ count: 0, items: [] });
 
-    await controller.processApproval(req, res, next);
+      await controller.getExceptionInbox({ user: ceo }, res, jest.fn());
 
-    expect(res.statusCode).toBe(400);
-    expect(res.jsonData.error).toBe('approvalId and decision are required.');
+      expect(res.statusCode).toBe(200);
+      expect(res.jsonData.exceptions).toEqual([]);
+      expect(res.jsonData.count).toBe(0);
+    });
+
+    test('getExceptionInbox reports an unreachable OpenClaw instead of an empty list', async () => {
+      mockOpenClawService.listApprovals.mockRejectedValue(
+        new OpenClawRequestError('connect ECONNREFUSED', { statusCode: 502, code: 'openclaw_unavailable' })
+      );
+
+      await controller.getExceptionInbox({ user: ceo }, res, jest.fn());
+
+      expect(res.statusCode).toBe(502);
+      expect(res.jsonData).toMatchObject({ success: false, code: 'openclaw_unavailable' });
+    });
+
+    test('processApproval forwards the decision, its version and the approver', async () => {
+      await controller.processApproval({ user: ceo, body: approveBody }, res, jest.fn());
+
+      expect(mockOpenClawService.decideApproval).toHaveBeenCalledWith('app_1', {
+        decision: 'approve',
+        decisionVersion: 2,
+        actorId: 'ceo',
+        actorAccount: 'dan',
+        reason: 'Verified KPI',
+      });
+      expect(res.statusCode).toBe(200);
+      expect(res.jsonData.status).toBe('PROCESSED');
+      expect(res.jsonData.approvalId).toBe('app_1');
+    });
+
+    test('processApproval reports the refusal of OpenClaw instead of PROCESSED', async () => {
+      mockOpenClawService.decideApproval.mockRejectedValue(
+        new OpenClawRequestError('Approval was already decided', {
+          statusCode: 409, code: 'approval_replay_blocked',
+        })
+      );
+
+      await controller.processApproval({ user: ceo, body: approveBody }, res, jest.fn());
+
+      expect(res.statusCode).toBe(409);
+      expect(res.jsonData).toEqual({
+        success: false,
+        ok: false,
+        error: 'Approval was already decided',
+        code: 'approval_replay_blocked',
+      });
+    });
+
+    test.each([
+      ['decision is missing', { reason: 'No decision given' }, 'INVALID_PAYLOAD'],
+      ['decision is not approve or reject', { ...approveBody, decision: 'APPROVED' }, 'INVALID_DECISION'],
+      ['decisionVersion is missing', { ...approveBody, decisionVersion: undefined }, 'INVALID_DECISION_VERSION'],
+      ['decisionVersion is not an integer', { ...approveBody, decisionVersion: '2' }, 'INVALID_DECISION_VERSION'],
+    ])('processApproval returns badRequest when %s', async (_case, body, code) => {
+      await controller.processApproval({ user: ceo, body }, res, jest.fn());
+
+      expect(res.statusCode).toBe(400);
+      expect(res.jsonData.code).toBe(code);
+      expect(mockOpenClawService.decideApproval).not.toHaveBeenCalled();
+    });
+
+    test('unexpected errors still go to the error handler', async () => {
+      const failure = new TypeError('unexpected');
+      const next = jest.fn();
+      mockOpenClawService.decideApproval.mockRejectedValue(failure);
+
+      await controller.processApproval({ user: ceo, body: approveBody }, res, next);
+
+      expect(next).toHaveBeenCalledWith(failure);
+      expect(res.jsonData).toBeNull();
+    });
   });
 
   test('updateUserAccess validates Discord ID and updates role + allowedAgents', async () => {

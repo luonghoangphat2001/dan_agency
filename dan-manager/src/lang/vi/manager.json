@@ -222,6 +222,15 @@
     "inbox_title": "Hộp thư Ngoại lệ CEO",
     "inbox_pending": "Đang chờ",
     "inbox_empty": "Không có ngoại lệ nào cần CEO phê duyệt.",
+    "approval_approved": "Đã ghi nhận phê duyệt.",
+    "approval_rejected": "Đã ghi nhận từ chối.",
+    "approval_errors": {
+      "approval_not_found": "Không tìm thấy yêu cầu này.",
+      "approval_replay_blocked": "Yêu cầu này đã được xử lý trước đó.",
+      "approval_expired": "Yêu cầu này đã hết hạn.",
+      "approval_decision_conflict": "Yêu cầu vừa thay đổi. Hãy xem lại rồi quyết định.",
+      "openclaw_unavailable": "Không liên lạc được với OpenClaw. Hãy thử lại sau."
+    },
     "approve": "Phê duyệt",
     "reject": "Từ chối"
   },

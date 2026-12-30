@@ -6,7 +6,10 @@ const ApiResponse = require('@utils/ApiResponse');
 const UserRole = require('@modules/auth/enums/user-role.enum');
 const AgentId = require('@modules/agent/enums/agent-id.enum');
 const AgentRegistry = require('@modules/agent/core/AgentRegistry');
+const ApprovalDecision = require('@modules/openclaw/enums/approval-decision.enum');
+const OpenClawRequestError = require('@modules/openclaw/errors/OpenClawRequestError');
 
+const EXCEPTION_INBOX_LIMIT = 20;
 const DISCORD_SNOWFLAKE_REGEX = /^\d{15,22}$/;
 
 const DOMAIN_CONFIG_KEYS = Object.freeze({
@@ -97,66 +100,55 @@ class CeoController {
   /**
    * Fetches Exception Inbox items for CEO approval.
    */
-  async getExceptionInbox(request, response, nextFunction) {
+  async getExceptionInbox(_request, response, nextFunction) {
     try {
-      if (this.#openClawService && typeof this.#openClawService.listApprovals === 'function') {
-        const liveApprovals = await this.#openClawService.listApprovals({ status: 'pending', limit: 20 });
-        if (liveApprovals?.items?.length) {
-          return ApiResponse.success(response, {
-            exceptions: liveApprovals.items,
-            count: liveApprovals.items.length,
-          });
-        }
-      }
-
-      const exceptions = [
-        {
-          id: 'exp_101',
-          source: 'OpenClaw Scraper',
-          severity: 'HIGH',
-          title: 'Competitor Pricing Anomaly Detected',
-          description: 'Detected 15% discount on target course. Recommend automated price match.',
-          status: 'PENDING_APPROVAL',
-          createdAt: new Date().toISOString(),
-        },
-        {
-          id: 'exp_102',
-          source: 'Agent Dan CFO',
-          severity: 'MEDIUM',
-          title: 'API Cost Threshold Warning',
-          description: 'Local Ollama routing saved $450 today. Switch remainder 10% batch jobs to Ollama?',
-          status: 'PENDING_APPROVAL',
-          createdAt: new Date().toISOString(),
-        },
-      ];
+      const { items } = await this.#openClawService.listApprovals({
+        status: 'pending',
+        limit: EXCEPTION_INBOX_LIMIT,
+      });
+      const exceptions = items.map((approval) => ({
+        id: approval.approvalId,
+        decisionVersion: approval.decisionVersion,
+        source: approval.agentId,
+        severity: approval.riskLevel,
+        title: approval.actionName,
+        details: approval.requestSnapshot,
+        status: approval.status,
+        createdAt: approval.requestedAt,
+        expiresAt: approval.expiresAt,
+      }));
       return ApiResponse.success(response, { exceptions, count: exceptions.length });
     } catch (error) {
-      nextFunction(error);
+      return this.#respondWithOpenClawError(error, response, nextFunction);
     }
   }
 
   /**
    * Handles 1-Click Approval/Rejection for CEO.
+   * OpenClaw owns the approval, so the request only succeeds once OpenClaw has recorded it.
    */
   async processApproval(request, response, nextFunction) {
     try {
-      const { approvalId, decision, reason } = request.body;
+      const { approvalId, decision, decisionVersion, reason } = request.body;
       if (!approvalId || !decision) {
         return ApiResponse.badRequest(response, 'approvalId and decision are required.', 'INVALID_PAYLOAD');
       }
-
-      let clawResult = null;
-      if (this.#openClawService && typeof this.#openClawService.decideApproval === 'function') {
-        try {
-          clawResult = await this.#openClawService.decideApproval(approvalId, {
-            decision,
-            actorId: request.user?.id || 'ceo',
-            reason: reason || null,
-          });
-        } catch (clawErr) {
-          console.warn('[CeoController] OpenClaw decideApproval non-fatal fallback:', clawErr.message);
-        }
+      const allowedDecisions = Object.values(ApprovalDecision);
+      if (!allowedDecisions.includes(decision)) {
+        return ApiResponse.badRequest(response, `decision must be one of: ${allowedDecisions.join(', ')}.`, 'INVALID_DECISION');
       }
+      if (!Number.isInteger(decisionVersion) || decisionVersion < 1) {
+        return ApiResponse.badRequest(response, 'decisionVersion must be a positive integer.', 'INVALID_DECISION_VERSION');
+      }
+
+      const clawResult = await this.#openClawService.decideApproval(approvalId, {
+        decision,
+        decisionVersion,
+        // OpenClaw authorizes approvers by role name; the account is kept in its audit log.
+        actorId: request.user.role,
+        actorAccount: request.user.username,
+        reason: reason || null,
+      });
 
       return ApiResponse.success(response, {
         approvalId,
@@ -165,11 +157,21 @@ class CeoController {
         processedAt: new Date().toISOString(),
         status: 'PROCESSED',
         openClaw: clawResult,
-        message: `Approval '${approvalId}' set to '${decision}' by CEO.`,
+        message: `Approval '${approvalId}' set to '${decision}' by ${request.user.username}.`,
       });
     } catch (error) {
-      nextFunction(error);
+      return this.#respondWithOpenClawError(error, response, nextFunction);
     }
+  }
+
+  /**
+   * Reports why OpenClaw did not carry out a request; anything else is an internal error.
+   */
+  #respondWithOpenClawError(error, response, nextFunction) {
+    if (error instanceof OpenClawRequestError) {
+      return ApiResponse.error(response, error.message, error.statusCode, error.code);
+    }
+    return nextFunction(error);
   }
 
   #readDomains() {

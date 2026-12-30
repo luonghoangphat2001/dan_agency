@@ -2,6 +2,10 @@
 
 const axios = require('axios');
 const localization = require('@lang');
+const OpenClawRequestError = require('@modules/openclaw/errors/OpenClawRequestError');
+
+/** The caller did nothing wrong: OpenClaw is down, misconfigured or failing. */
+const OPENCLAW_UNAVAILABLE = Object.freeze({ statusCode: 502, code: 'openclaw_unavailable' });
 
 /**
  * HTTP client wrapper for the OpenClaw microservice.
@@ -78,16 +82,27 @@ class OpenClawService {
     return this.#post('/automate', { url, steps });
   }
 
+  /**
+   * Lists the approvals that wait for a CEO decision.
+   * @param {{ status: string, limit: number }} query
+   * @returns {Promise<{ count: number, items: Array<object> }>}
+   */
+  async listApprovals({ status, limit }) {
+    const query = new URLSearchParams({ status, limit: String(limit) });
+    return this.#get(`/orchestrator/v1/approvals?${query.toString()}`);
+  }
+
   async decideApproval(approvalId, {
     decision,
     decisionVersion,
     actorId,
+    actorAccount,
     reason = null,
   }) {
     if (!approvalId) throw new TypeError('approvalId is required');
     return this.#post(
       `/orchestrator/v1/approvals/${encodeURIComponent(approvalId)}/decision`,
-      { decision, decisionVersion, actorId, reason }
+      { decision, decisionVersion, actorId, actorAccount, reason }
     );
   }
 
@@ -272,15 +287,21 @@ class OpenClawService {
         const status = err.response.status;
         if (status === 401 || status === 403) {
           console.error(`[OpenClaw] auth failed (${status}) | OPENCLAW_SECRET không khớp — kiểm tra cấu hình env của OpenClaw`, err.response.data || err.message);
-          throw new Error('OpenClaw auth failed (403)');
+          throw new OpenClawRequestError('OpenClaw auth failed (403)', OPENCLAW_UNAVAILABLE);
         }
         const msg = err.response.data?.error || err.message;
         console.error(`[OpenClaw] error | method=${method} status=${status} err="${msg}"`, err.response.data || err.message);
-        throw new Error(msg);
+        if (status >= 500) {
+          throw new OpenClawRequestError(msg, OPENCLAW_UNAVAILABLE);
+        }
+        throw new OpenClawRequestError(msg, {
+          statusCode: status,
+          code: err.response.data?.details?.code,
+        });
       }
       // network error (ECONNREFUSED, timeout, etc.)
       console.error(`[OpenClaw] error | method=${method}`, err);
-      throw err;
+      throw new OpenClawRequestError(err.message, OPENCLAW_UNAVAILABLE);
     }
   }
 }
