@@ -4,8 +4,8 @@
 'use strict';
 
 const ORDER_TRANSITIONS = Object.freeze({
-  pending: Object.freeze(['AgentProfileRegistry', 'cancelled']),
-  AgentProfileRegistry: Object.freeze(['processing', 'cancelled']),
+  pending: Object.freeze(['new', 'processing', 'cancelled']),
+  new: Object.freeze(['processing', 'cancelled']),
   processing: Object.freeze(['delivering', 'cancelled']),
   delivering: Object.freeze(['completed', 'cancelled']),
   completed: Object.freeze(['refunded']),
@@ -15,7 +15,7 @@ const ORDER_TRANSITIONS = Object.freeze({
 
 const DEFAULT_SLA_MINUTES = Object.freeze({
   pending: 5,
-  AgentProfileRegistry: 10,
+  new: 10,
   processing: 30,
   delivering: 60,
 });

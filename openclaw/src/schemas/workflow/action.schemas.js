@@ -28,7 +28,7 @@ const ACTION_REQUEST_SCHEMAS = Object.freeze({
     ...pagination,
     status: {
       type: "string",
-      enum: ["pending", "AgentProfileRegistry", "processing", "delivering", "completed", "cancelled", "refunded"],
+      enum: ["pending", "new", "processing", "delivering", "completed", "cancelled", "refunded"],
     },
   }),
   "order.read": schema("order.read", { order_id: id }, ["order_id"]),
@@ -63,7 +63,7 @@ const ACTION_REQUEST_SCHEMAS = Object.freeze({
     order_id: id,
     target_status: {
       type: "string",
-      enum: ["pending", "AgentProfileRegistry", "processing", "delivering", "completed", "cancelled", "refunded"],
+      enum: ["pending", "new", "processing", "delivering", "completed", "cancelled", "refunded"],
     },
     reason: { type: "string", maxLength: 1000 },
   }, ["order_id", "target_status"]),
