@@ -36,6 +36,8 @@ const ResilientSsotClient = require('@modules/platform/notification/adapter/resi
 const SsotReadAdapter = require('@modules/platform/notification/adapter/ssot-read.adapter');
 const SsotWriteAdapter = require('@modules/platform/notification/adapter/ssot-write.adapter');
 const LogisticsReorderService = require('@modules/agent/services/agents/logistics/logistics-reorder.service');
+const OpsOrderService = require('@modules/agent/services/agents/ops/ops-order.service');
+const createOpsReadAdapter = require('@modules/agent/services/agents/ops/ops-read.adapter');
 const DecisionJournalPolicy = require('@modules/ceo/policy/decision-journal.policy');
 const agentRegistry = require('@modules/agent/services/agents/agent-registry');
 
@@ -46,6 +48,7 @@ const CeoController = require('@modules/ceo/controllers/CeoController');
 const OperatorController = require('@modules/operator/controllers/OperatorController');
 const DashboardController = require('@modules/reporting/controllers/DashboardController');
 const LogisticsController = require('@modules/agent/controllers/LogisticsController');
+const OpsController = require('@modules/agent/controllers/OpsController');
 const WorkspaceController = require('@modules/workspace/controllers/WorkspaceController');
 const CeoPlannerController = require('@modules/ceo/controllers/CeoPlannerController');
 const WorkspaceService = require('@modules/workspace/services/WorkspaceService');
@@ -226,6 +229,20 @@ function createControllers({
       agentRepository,
     })
     : null;
+  const opsClient = config.ecommerceApi?.baseUrl && config.ecommerceApi?.opsAgentCode && config.ecommerceApi?.opsAgentToken
+    ? new ResilientSsotClient({
+      client: new SsotClient({
+        config: {
+          baseUrl: config.ecommerceApi.baseUrl,
+          agentCode: config.ecommerceApi.opsAgentCode,
+          agentToken: config.ecommerceApi.opsAgentToken,
+        },
+      }),
+    })
+    : null;
+  const opsOrderService = opsClient
+    ? new OpsOrderService({ readAdapter: createOpsReadAdapter(opsClient), agentRepository })
+    : null;
 
   const dashboardReadModelService = new ReadModelService({
     dashboardRepository: dashboardReadRepository,
@@ -292,6 +309,7 @@ function createControllers({
     metrics: dashboardController,
     capability: dashboardController,
     logistics: logisticsController,
+    ops: new OpsController(opsOrderService),
     workspace: workspaceController,
   };
 }

@@ -65,6 +65,7 @@ const AgentChannelConfig = Object.freeze({
     displayName: 'Dan Ops',
     allowedTools: Object.freeze([
       'company_orders',
+      'ops_order_analyze',
       'company_operations',
       'agent_status',
       'agent_lifecycle_control',

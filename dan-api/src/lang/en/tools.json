@@ -64,6 +64,10 @@
     "status": "Filter by order status (new, processing, shipped, delivered, cancelled).",
     "search": "Order number to search."
   },
+  "ops_order_analyze": {
+    "description": "Read the status and SLA analysis of one order by its internal numeric ID through dan_ops. Read-only; never changes orders. Do not guess missing IDs.",
+    "orderId": "Internal numeric order ID, not an order number or phone number."
+  },
   "company_hrm": {
     "description": "Inspect HRM data: employee contracts, monthly payrolls, and employee KPI performance scores.",
     "section": "Section to inspect: all, contracts, or payrolls.",

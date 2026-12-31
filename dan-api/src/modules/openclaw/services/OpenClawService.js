@@ -130,6 +130,13 @@ class OpenClawService {
     });
   }
 
+  async analyzeOpsOrder(orderId) {
+    if (!/^[1-9]\d{0,18}$/.test(String(orderId))) {
+      throw new TypeError('Invalid order id');
+    }
+    return this.#get(`/orchestrator/v1/agents/ops/orders/${encodeURIComponent(String(orderId))}`);
+  }
+
   async getDashboardOverview() {
     return this.#get('/orchestrator/v1/dashboard/overview');
   }

@@ -1,6 +1,7 @@
 'use strict';
 
 const localization = require('@lang');
+const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
 
 /**
  * Static tool definitions for OpenClaw endpoints in each AI provider's native format.
@@ -231,6 +232,13 @@ class ToolRegistry {
         },
         required: [],
       },
+      ops_order_analyze: {
+        description: localization.t('tools.ops_order_analyze.description'),
+        properties: {
+          orderId: { type: 'string', description: localization.t('tools.ops_order_analyze.orderId') },
+        },
+        required: ['orderId'],
+      },
       company_hrm: {
         description: localization.t('tools.company_hrm.description'),
         properties: {
@@ -394,8 +402,8 @@ class ToolRegistry {
    * Tool definitions for Gemini (functionDeclarations format).
    * @returns {Array<{name: string, description: string, parameters: object}>}
    */
-  static forGemini() {
-    return Object.entries(ToolRegistry.#PARAMS).map(([name, spec]) => ({
+  static forGemini(allowedToolNames = null) {
+    return ToolRegistry.#entries(allowedToolNames).map(([name, spec]) => ({
       name,
       description: spec.description,
       parameters: {
@@ -429,8 +437,8 @@ class ToolRegistry {
    * Tool definitions for Claude (tools format).
    * @returns {Array<{name: string, description: string, input_schema: object}>}
    */
-  static forClaude() {
-    return Object.entries(ToolRegistry.#PARAMS).map(([name, spec]) => ({
+  static forClaude(allowedToolNames = null) {
+    return ToolRegistry.#entries(allowedToolNames).map(([name, spec]) => ({
       name,
       description: spec.description,
       input_schema: {
@@ -450,8 +458,8 @@ class ToolRegistry {
    * Tool definitions for ChatGPT (tools format with type: "function").
    * @returns {Array<{type: "function", function: object}>}
    */
-  static forChatGPT() {
-    return Object.entries(ToolRegistry.#PARAMS).map(([name, spec]) => ({
+  static forChatGPT(allowedToolNames = null) {
+    return ToolRegistry.#entries(allowedToolNames).map(([name, spec]) => ({
       type: 'function',
       function: {
         name,
@@ -468,6 +476,13 @@ class ToolRegistry {
         },
       },
     }));
+  }
+
+  static #entries(allowedToolNames) {
+    return Object.entries(ToolRegistry.#PARAMS).filter(([name]) => (
+      name !== AiToolName.OPS_ORDER_ANALYZE
+      || (Array.isArray(allowedToolNames) && allowedToolNames.includes(name))
+    ));
   }
 }
 
