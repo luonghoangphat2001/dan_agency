@@ -4,6 +4,8 @@ const localization = require('@lang');
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
 const ActionExecutor = require('@modules/agent/interfaces/ActionExecutor');
 const { canAccessErpResource } = require('@modules/agent/enums/erp-scope.enum');
+const ReviewPolicy = require('@modules/agent/agents/cskh/services/ReviewPolicy');
+const { CskhLookupStatus, CskhReviewSentiment } = require('@modules/agent/agents/cskh/enums/cskh-review-policy.enum');
 
 const SUPPORTED_TOOLS = Object.freeze([
   AiToolName.COMPANY_DASHBOARD_METRICS,
@@ -39,14 +41,28 @@ class CompanyErpExecutor extends ActionExecutor {
     const resource = toolName === AiToolName.COMPANY_DASHBOARD_METRICS
       ? 'metrics'
       : toolName.replace(/^company_/, '');
-    if (!context?.authorizedOperator && !canAccessErpResource(context, resource)) {
+    if (!canAccessErpResource(context, resource)) {
       return JSON.stringify({
         ok: false,
         code: 'permission_denied',
         message: 'Company operational data is restricted to authorized CEO or agent coordinators.',
       });
     }
-    return this.#openClaw.getCompanyResource(resource, args);
+    if (resource !== 'operations') return this.#openClaw.getCompanyResource(resource, args);
+
+    const exactId = ReviewPolicy.feedbackId(context?.latestPrompt)
+      || (/^\d+$/.test(String(args?.feedbackId ?? '')) ? String(args.feedbackId) : null);
+    const query = exactId ? { section: 'reviews' } : { ...args };
+    if (!exactId && ReviewPolicy.reviewReadIntent(context?.latestPrompt)) {
+      query.section = 'reviews';
+      if (ReviewPolicy.isNegativeReviewIntent(context?.latestPrompt)) {
+        query.sentiment = CskhReviewSentiment.NEGATIVE;
+      }
+    }
+    delete query.feedbackId;
+    const response = await this.#openClaw.getCompanyResource(resource, query);
+    if (response?.ok === false || !response) return response;
+    return ReviewPolicy.sanitizeOperations(response, { ...query, feedbackId: exactId });
   }
 
   format(toolName, data) {
@@ -185,6 +201,15 @@ class CompanyErpExecutor extends ActionExecutor {
   }
 
   #formatOperations(payload) {
+    if (payload.lookup && payload.feedbackId) {
+      if (payload.lookup !== CskhLookupStatus.FOUND) {
+        return localization.t(`cskh_review.${payload.lookup}`, { id: payload.feedbackId });
+      }
+      return [
+        localization.t('cskh_review.found', { id: payload.feedbackId }),
+        this.#formatReview(payload.reviews[0]),
+      ].join('\n');
+    }
     const s = payload.summary || {};
     const incidents = payload.incidents || [];
     const reviews = payload.reviews || [];
@@ -197,11 +222,24 @@ class CompanyErpExecutor extends ActionExecutor {
       ).join('\n'));
     }
     if (reviews.length) {
-      parts.push('**Đánh giá khách hàng:**\n' + reviews.slice(0, 5).map((r) =>
-        `• ⭐${r.rating}/5 (${r.sentiment}) **${r.customer_name}**: ${String(r.content || '').slice(0, 90)}`
-      ).join('\n'));
+      parts.push(
+        localization.t('cskh_review.review_header')
+        + '\n'
+        + reviews.map((r) => this.#formatReview(r)).join('\n')
+      );
     }
     return parts.join('\n\n');
+  }
+
+  #formatReview(review) {
+    const safe = ReviewPolicy.projectReview(review);
+    const resultKey = safe.severe === null ? 'unknown' : (safe.severe ? 'severe' : 'normal');
+    return localization.t('cskh_review.review_line', {
+      id: safe.id ?? 'N/A',
+      rating: safe.rating ?? 'N/A',
+      sentiment: safe.sentiment ?? 'N/A',
+      result: localization.t(`cskh_review.${resultKey}`),
+    });
   }
 }
 

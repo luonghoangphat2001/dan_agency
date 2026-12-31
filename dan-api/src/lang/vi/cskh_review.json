@@ -1,0 +1,12 @@
+{
+  "policy": "Chính sách CSKH (chỉ mô phỏng, không thực thi): phản hồi có sentiment negative HOẶC rating ≤ 2 được đề xuất voucher 50.000 VND; các trường hợp khác không đề xuất voucher. Chưa gửi phản hồi hay cấp voucher.",
+  "case_result": "• Ca {index}: {rating}/5 ({sentiment}) — {result}",
+  "severe": "Nghiêm trọng; đề xuất voucher 50.000 VND, chuyển CSKH xem xét",
+  "normal": "Thông thường; không đề xuất voucher",
+  "unknown": "Chưa đủ dữ liệu để đánh giá",
+  "review_line": "• #{id} | ⭐ {rating}/5 ({sentiment}) — {result}",
+  "review_header": "**Đánh giá khách hàng (đã ẩn thông tin cá nhân):**",
+  "not_found": "Không tìm thấy phản hồi có ID #{id} (customer_feedback_not_found).",
+  "incomplete": "Chưa thể xác minh ID #{id}: API trả danh sách không đầy đủ. Không kết luận phản hồi không tồn tại.",
+  "found": "**Phản hồi #{id}:**"
+}
