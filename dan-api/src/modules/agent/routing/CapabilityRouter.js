@@ -62,6 +62,11 @@ const DEFAULT_CAPABILITIES = Object.freeze({
 
 const AGENT_CONTROL_INTENT_REGEX = /(?:^|[\s,.;:!?])(?:giao\s*việc|giao\s*viec|tạo\s*mục\s*tiêu|tao\s*muc\s*tieu|đặt\s*kpi|dat\s*kpi|tạm\s*dừng\s*(?:agent|workflow)|tam\s*dung\s*(?:agent|workflow)|kích\s*hoạt\s*lại\s*agent|kich\s*hoat\s*lai\s*agent|tiếp\s*tục\s*(?:agent|workflow)|tiep\s*tuc\s*(?:agent|workflow)|pause\s+(?:agent|workflow)|resume\s+(?:agent|workflow)|assign\s+task|create\s+goal)(?=$|[\s,.;:!?])/i;
 const SCHEDULE_MANAGE_INTENT_REGEX = /(?:^|[\s,.;:!?])(?:đặt\s*lịch|dat\s*lich|tạo\s*lịch\s*nhắc|tao\s*lich\s*nhac|lịch\s*nhắc|lich\s*nhac|nhắc\s*(?:tao|mình|tôi|anh|em)|nhac\s*(?:tao|minh|toi)|xóa\s*lịch|xoa\s*lich|xem\s*lịch\s*nhắc|xem\s*lich\s*nhac|huỷ\s*lịch|huy\s*lich)(?=$|[\s,.;:!?])/i;
+const ERP_WRITE_VERB_REGEX = /(?:^|[\s,.;:!?])(?:tạo|tao|thêm|them|sửa|sua|cập\s*nhật|cap\s*nhat|đổi|doi|xóa|xoá|xoa|hủy|huỷ|huy|create|add|update|edit|delete|remove)(?=$|[\s,.;:!?])/i;
+const ERP_ORDER_ENTITY_REGEX = /(?:đơn\s*hàng|don\s*hang|\border\b)/i;
+const ERP_CUSTOMER_ENTITY_REGEX = /(?:khách\s*hàng|khach\s*hang|\bcustomer\b)/i;
+const ERP_CATEGORY_ENTITY_REGEX = /(?:danh\s*mục|danh\s*muc|\bcategory\b|\bcategories\b)/i;
+const ERP_PRODUCT_ENTITY_REGEX = /(?:sản\s*phẩm|san\s*pham|\bproduct\b|\bsku\b)/i;
 const OPS_READ_INTENT_REGEX = /(?:kiểm\s*tra|kiem\s*tra|xem|báo\s*cáo|bao\s*cao|liệt\s*kê|liet\s*ke|check|list|report)/i;
 const OPS_TARGET_REGEX = /(?:sự\s*cố|su\s*co|incident|damaged|late\s*delivery|late_delivery|hàng\s*hỏng|hang\s*hong|giao\s*muộn|giao\s*muon)/i;
 const EXPLICIT_WEB_SEARCH_REGEX = /(?:\b(?:search|research|look\s+up)\b.{0,80}\b(?:web|internet|online|google)\b|\b(?:web|internet|online)\s+search\b|tìm\s+(?:trên\s+)?(?:web|mạng|internet|google)|tim\s+(?:tren\s+)?(?:web|mang|internet|google))/i;
@@ -130,6 +135,22 @@ class CapabilityRouter {
     }
     if (ReviewPolicy.reviewReadIntent(prompt)) {
       return [AiToolName.COMPANY_OPERATIONS];
+    }
+
+    // Deterministic fast-path for explicit ERP CRUD write intents (order > customer > category > product)
+    if (ERP_WRITE_VERB_REGEX.test(prompt) && !EXPLICIT_WEB_SEARCH_REGEX.test(prompt)) {
+      if (ERP_ORDER_ENTITY_REGEX.test(prompt)) {
+        return [AiToolName.COMPANY_ORDER_MANAGE];
+      }
+      if (ERP_CUSTOMER_ENTITY_REGEX.test(prompt)) {
+        return [AiToolName.COMPANY_CUSTOMER_MANAGE];
+      }
+      if (ERP_CATEGORY_ENTITY_REGEX.test(prompt)) {
+        return [AiToolName.COMPANY_CATEGORY_MANAGE];
+      }
+      if (ERP_PRODUCT_ENTITY_REGEX.test(prompt)) {
+        return [AiToolName.COMPANY_PRODUCT_MANAGE];
+      }
     }
 
     try {

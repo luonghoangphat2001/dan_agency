@@ -14,6 +14,7 @@ const ActionDispatcher = require('@modules/agent/core/ActionDispatcher');
 const CompanyErpExecutor = require('@modules/agent/executors/CompanyErpExecutor');
 const OpsOrderExecutor = require('@modules/agent/executors/OpsOrderExecutor');
 const CompanyErpWriteExecutor = require('@modules/agent/executors/CompanyErpWriteExecutor');
+const { ERP_WRITE_TOOL_RESOURCE, canAccessErpResource } = require('@modules/agent/enums/erp-scope.enum');
 const AgentControlExecutor = require('@modules/agent/executors/AgentControlExecutor');
 const LogisticsReorderExecutor = require('@modules/agent/executors/LogisticsReorderExecutor');
 const ScheduleExecutor = require('@modules/agent/executors/ScheduleExecutor');
@@ -130,6 +131,24 @@ class AgentLoop {
     const allowedToolNames = await this.#capabilityRouter.resolveAllowedTools(
       this.#provider, messages, forcedTools, context?.boundAgentId,
     );
+
+    // Deterministic 0ms RBAC guard for explicit ERP CRUD write intents (never forwards unauthorized writes to LLM)
+    if (Array.isArray(allowedToolNames) && allowedToolNames.length === 1) {
+      const writeTool = allowedToolNames[0];
+      const resource = ERP_WRITE_TOOL_RESOURCE[writeTool];
+      if (resource && !canAccessErpResource(enrichedContext, resource)) {
+        const denyReply = '🔒 Bạn không có quyền thực hiện thao tác này. Dữ liệu vận hành nội bộ và lệnh điều phối agent chỉ dành cho CEO hoặc thành viên được cấp quyền cho agent tương ứng.';
+        await this.#tracer.recordStep({
+          toolName: writeTool,
+          toolInput: { prompt: latestPrompt },
+          toolOutput: JSON.stringify({ ok: false, code: 'permission_denied', resource }),
+          durationMs: 0,
+        });
+        await this.#tracer.complete('success', denyReply, 0, 0);
+        return { text: denyReply, tokensIn: 0, tokensOut: 0, runId: this.#tracer.runId };
+      }
+    }
+
     const mutatingTools = this.#capabilityRouter.getMutatingTools();
     if (context?.boundAgentId === AgentId.OPS) mutatingTools.push(AiToolName.OPS_ORDER_ANALYZE);
 
