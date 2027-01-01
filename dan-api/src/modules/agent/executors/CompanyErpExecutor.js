@@ -55,7 +55,9 @@ class CompanyErpExecutor extends ActionExecutor {
     const query = exactId ? { section: 'reviews' } : { ...args };
     if (!exactId && ReviewPolicy.reviewReadIntent(context?.latestPrompt)) {
       query.section = 'reviews';
-      if (ReviewPolicy.isNegativeReviewIntent(context?.latestPrompt)) {
+      if (ReviewPolicy.isReviewSummaryIntent(context.latestPrompt)) {
+        delete query.sentiment;
+      } else if (ReviewPolicy.isNegativeReviewIntent(context.latestPrompt)) {
         query.sentiment = CskhReviewSentiment.NEGATIVE;
       }
     }
