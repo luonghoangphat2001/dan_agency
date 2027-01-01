@@ -275,6 +275,7 @@ class ToolRegistry {
       company_operations: {
         description: localization.t('tools.company_operations.description'),
         properties: {
+          feedbackId: { type: 'string', description: localization.t('tools.company_operations.feedbackId') },
           section: {
             type: 'string',
             description: localization.t('tools.company_operations.section'),

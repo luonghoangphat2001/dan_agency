@@ -1,0 +1,12 @@
+{
+  "policy": "Customer support policy (simulation only, no actions): negative sentiment OR rating ≤ 2 warrants a proposed 50,000 VND voucher; otherwise no voucher is proposed. No reply or voucher has been sent.",
+  "case_result": "• Case {index}: {rating}/5 ({sentiment}) — {result}",
+  "severe": "Severe; propose a 50,000 VND voucher and refer to customer support",
+  "normal": "Normal; no voucher proposed",
+  "unknown": "Insufficient information to assess",
+  "review_line": "• #{id} | ⭐ {rating}/5 ({sentiment}) — {result}",
+  "review_header": "**Customer reviews (personal data omitted):**",
+  "not_found": "Feedback ID #{id} not found (customer_feedback_not_found).",
+  "incomplete": "Cannot verify ID #{id}: the API returned an incomplete list. Absence is not confirmed.",
+  "found": "**Feedback #{id}:**"
+}

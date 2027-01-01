@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const AiResponseFormat = require('@modules/ai/enums/ai-response-format.enum');
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
+const ReviewPolicy = require('@modules/agent/agents/cskh/services/ReviewPolicy');
 
 const DEFAULT_ROUTING_PROMPT =
   'Classify this request as JSON only. Choose exactly one capability: '
@@ -89,6 +90,9 @@ class CapabilityRouter {
   async resolveAllowedTools(provider, messages, forcedTools = null) {
     const routedTools = await this.#routeCapability(provider, messages);
     if (!Array.isArray(forcedTools)) return routedTools;
+    if (routedTools?.length === 1 && routedTools[0] === AiToolName.COMPANY_OPERATIONS) {
+      return routedTools.filter((tool) => forcedTools.includes(tool));
+    }
     if (!Array.isArray(routedTools) || routedTools.length === 0) return forcedTools;
     const intersection = routedTools.filter((tool) => forcedTools.includes(tool));
     return intersection.length > 0 ? intersection : forcedTools;
@@ -114,6 +118,9 @@ class CapabilityRouter {
     }
     if (SCHEDULE_MANAGE_INTENT_REGEX.test(prompt) && this.#capabilityMap.schedule_manage) {
       return this.#capabilityMap.schedule_manage.tools;
+    }
+    if (ReviewPolicy.reviewReadIntent(prompt)) {
+      return [AiToolName.COMPANY_OPERATIONS];
     }
 
     try {

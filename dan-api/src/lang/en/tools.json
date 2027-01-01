@@ -86,6 +86,7 @@
     "expectedDeliveryDate": "Expected delivery date in YYYY-MM-DD format."
   },
   "company_operations": {
+    "feedbackId": "Numeric ID of one specific customer feedback; omit for general lists.",
     "description": "Inspect Operations & Customer Support (CSKH): open incidents, customer reviews, average rating, and negative feedback.",
     "section": "Section to inspect: all, incidents, or reviews.",
     "status": "Filter incident status.",
