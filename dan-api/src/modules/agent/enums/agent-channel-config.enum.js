@@ -65,7 +65,7 @@ const AgentChannelConfig = Object.freeze({
     displayName: 'Dan Ops',
     allowedTools: Object.freeze([
       'company_orders',
-      'ops_order_analyze',
+      // 'ops_order_analyze', // FIXME: Disabled until backend ops API is deployed and ops credentials configured
       'company_operations',
       'agent_status',
       'agent_lifecycle_control',
