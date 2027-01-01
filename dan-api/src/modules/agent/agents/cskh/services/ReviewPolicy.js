@@ -42,6 +42,16 @@ function reviewReadIntent(prompt) {
   return Boolean(feedbackId(text)) || (READ_ACTION_REGEX.test(text) && REVIEW_TARGET_REGEX.test(text));
 }
 
+function isReviewSummaryIntent(prompt) {
+  const text = String(prompt || '').normalize('NFD').replace(/\p{M}/gu, '')
+    .toLowerCase().replace(/đ/g, 'd').replace(/\s+/g, ' ');
+  if (/\b(khong loc|moi sentiment|all sentiments|unfiltered|without filtering)\b/.test(text)) return true;
+  // Remove the negative metric before looking for a separate overall metric.
+  const overall = /\b(tong so|diem trung binh|diem tb|tong quan|overall|total|average rating|all customer reviews)\b/;
+  const metric = /\b(so|ty le|ti le|phan tram|count|number|percentage) (luong |of )?(danh gia |phan hoi |reviews? |feedback )?(khach hang )?(tieu cuc|negative)\b|\bnegative (review )?count\b/;
+  return metric.test(text) && overall.test(text.replace(metric, ''));
+}
+
 function isNegativeReviewIntent(prompt) {
   return NEGATIVE_FILTER_REGEX.test(String(prompt || ''));
 }
@@ -135,6 +145,7 @@ module.exports = {
   evaluate,
   feedbackId,
   reviewReadIntent,
+  isReviewSummaryIntent,
   isNegativeReviewIntent,
   policyReply,
   projectReview,
