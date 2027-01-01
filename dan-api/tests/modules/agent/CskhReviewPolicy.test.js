@@ -25,6 +25,34 @@ const fixture = {
 };
 
 describe('CSKH ReviewPolicy, PII Protection & Scoped ERP Routing', () => {
+  test.each([
+    ['đần CEO, thống kê đánh giá khách hàng gồm tổng số, điểm trung bình, số tiêu cực.', {}],
+    ['Thống kê đánh giá khách hàng: tổng số, điểm trung bình và số đánh giá tiêu cực', { sentiment: 'negative' }],
+    ['bao cao danh gia khach hang: tong so review, diem TB, so tieu cuc', { sentiment: 'negative' }],
+    ['Report all customer reviews including negative count', { sentiment: 'negative' }],
+    ['Báo cáo toàn bộ đánh giá khách hàng, mọi sentiment, không lọc', { sentiment: 'positive' }],
+  ])('keeps aggregate metrics unfiltered for %s', async (latestPrompt, args) => {
+    const getCompanyResource = jest.fn().mockResolvedValue(fixture);
+    const executor = new CompanyErpExecutor({ getCompanyResource });
+    const result = await executor.execute(TOOL, args, { ...cskhContext, latestPrompt });
+    expect(getCompanyResource).toHaveBeenCalledWith('operations', { section: 'reviews' });
+    expect(result.reviews.map(review => review.id)).toEqual(['11', '12']);
+    expect(result.summary).toEqual(fixture.data.summary);
+  });
+
+  test.each([
+    'Thống kê tổng số và điểm trung bình của các đánh giá tiêu cực',
+    'Liệt kê toàn bộ đánh giá tiêu cực',
+    'Thống kê tổng số đánh giá tiêu cực',
+    'Xem đánh giá khách hàng tiêu cực',
+  ])('preserves a negative-only request for %s', async latestPrompt => {
+    const getCompanyResource = jest.fn().mockResolvedValue(fixture);
+    const executor = new CompanyErpExecutor({ getCompanyResource });
+    const result = await executor.execute(TOOL, {}, { ...cskhContext, latestPrompt });
+    expect(getCompanyResource).toHaveBeenCalledWith('operations', { section: 'reviews', sentiment: 'negative' });
+    expect(result.reviews.map(review => review.id)).toEqual(['12']);
+  });
+
   test('exposes frozen CSKH review policy enums', () => {
     expect(Object.isFrozen(CskhReviewSentiment)).toBe(true);
     expect(Object.isFrozen(CskhLookupStatus)).toBe(true);
