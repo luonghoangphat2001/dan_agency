@@ -2,6 +2,7 @@
 
 const localization = require('@lang');
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
+const AgentId = require('@modules/agent/enums/agent-id.enum');
 const WebFallback = require('@modules/agent/enums/agent-web-fallback.enum');
 const PiiRedactor = require('@utils/PiiRedactor');
 const PendingConfirmationService = require('@modules/ai/services/PendingConfirmationService');
@@ -11,6 +12,7 @@ const AgentRunTracer = require('@modules/agent/core/AgentRunTracer');
 const ConfirmationCommandHandler = require('@modules/agent/core/ConfirmationCommandHandler');
 const ActionDispatcher = require('@modules/agent/core/ActionDispatcher');
 const CompanyErpExecutor = require('@modules/agent/executors/CompanyErpExecutor');
+const OpsOrderExecutor = require('@modules/agent/executors/OpsOrderExecutor');
 const CompanyErpWriteExecutor = require('@modules/agent/executors/CompanyErpWriteExecutor');
 const AgentControlExecutor = require('@modules/agent/executors/AgentControlExecutor');
 const LogisticsReorderExecutor = require('@modules/agent/executors/LogisticsReorderExecutor');
@@ -63,6 +65,7 @@ class AgentLoop {
       new WebExecutor(openClawService),
       new MemoryExecutor(insightRepo),
       new CompanyErpExecutor(openClawService),
+      new OpsOrderExecutor(openClawService),
       new CompanyErpWriteExecutor({
         confirmationService,
         confirmationHandler: this.#confirmationHandler,
@@ -124,8 +127,11 @@ class AgentLoop {
     let searchOnly = true;
 
     const forcedTools = Array.isArray(context?.forcedAllowedToolNames) ? context.forcedAllowedToolNames : null;
-    const allowedToolNames = await this.#capabilityRouter.resolveAllowedTools(this.#provider, messages, forcedTools);
+    const allowedToolNames = await this.#capabilityRouter.resolveAllowedTools(
+      this.#provider, messages, forcedTools, context?.boundAgentId,
+    );
     const mutatingTools = this.#capabilityRouter.getMutatingTools();
+    if (context?.boundAgentId === AgentId.OPS) mutatingTools.push(AiToolName.OPS_ORDER_ANALYZE);
 
     const exactFeedbackId = ReviewPolicy.feedbackId(latestPrompt);
     if (

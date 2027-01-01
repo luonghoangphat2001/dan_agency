@@ -63,7 +63,7 @@ class GeminiProvider extends AIProvider {
     const ToolRegistry = require('@modules/ai/services/ToolRegistry');
     const allowed = options.allowedToolNames;
     const restricted = Array.isArray(allowed);
-    const toolDefs = ToolRegistry.forGemini().filter((tool) => !restricted || allowed.includes(tool.name));
+    const toolDefs = ToolRegistry.forGemini(allowed).filter((tool) => !restricted || allowed.includes(tool.name));
 
     const model = this.#client.getGenerativeModel({
       model: modelName,

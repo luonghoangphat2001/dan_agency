@@ -19,7 +19,9 @@
   },
   "ops": {
     "sla_exceeded_summary": "Đơn :orderId vượt SLA :overMinutes phút",
-    "sla_within_summary": "Đơn :orderId trong SLA"
+    "sla_exceeded_under_minute_summary": "Đơn :orderId vượt SLA dưới 1 phút",
+    "sla_within_summary": "Đơn :orderId trong SLA",
+    "sla_unknown_summary": "Không thể xác định SLA của đơn :orderId"
   },
   "skills": {
     "prompt_header": "[CÁC KỸ NĂNG NGHIỆP VỤ (SKILLS) KHẢ DỤNG]:",

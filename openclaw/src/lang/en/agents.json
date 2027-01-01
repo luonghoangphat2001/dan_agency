@@ -19,7 +19,9 @@
   },
   "ops": {
     "sla_exceeded_summary": "Order :orderId exceeded SLA by :overMinutes minutes",
-    "sla_within_summary": "Order :orderId within SLA"
+    "sla_exceeded_under_minute_summary": "Order :orderId exceeded SLA by less than 1 minute",
+    "sla_within_summary": "Order :orderId within SLA",
+    "sla_unknown_summary": "Unable to determine SLA for order :orderId"
   },
   "skills": {
     "prompt_header": "[AVAILABLE DOMAIN SKILLS (SKILL.md)]:",

@@ -64,6 +64,10 @@
     "status": "Lọc theo trạng thái đơn (new, processing, shipped, delivered, cancelled).",
     "search": "Mã đơn hàng cần tìm."
   },
+  "ops_order_analyze": {
+    "description": "Đọc trạng thái và phân tích SLA của một đơn bằng ID số nội bộ qua dan_ops. Chỉ đọc; không thay đổi đơn. Dùng khi người dùng cung cấp ID đơn cụ thể; không tự đoán ID.",
+    "orderId": "ID số nội bộ của đơn hàng, không phải mã đơn hoặc số điện thoại."
+  },
   "company_hrm": {
     "description": "Tra cứu dữ liệu Nhân sự (HRM): hợp đồng lao động, bảng lương theo tháng, điểm đánh giá hiệu suất KPI nhân viên.",
     "section": "Phần cần xem: all, contracts, hoặc payrolls.",

@@ -54,7 +54,7 @@ class ClaudeProvider extends AIProvider {
     const ToolRegistry  = require('@modules/ai/services/ToolRegistry');
     const allowed = options.allowedToolNames;
     const restricted = Array.isArray(allowed);
-    const claudeTools   = ToolRegistry.forClaude().filter((tool) => !restricted || allowed.includes(tool.name));
+    const claudeTools   = ToolRegistry.forClaude(allowed).filter((tool) => !restricted || allowed.includes(tool.name));
 
     // Convert standard agent messages to Claude format
     const claudeMessages = [];

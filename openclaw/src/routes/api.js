@@ -129,6 +129,23 @@ function createApiRouter(controllers = {}) {
       asyncHandler((req, res) => logisticsController.reorder(req, res)),
     );
   }
+  const opsController = resolveController(controllers, ['ops']);
+  if (opsController) {
+    orchestratorRouter.get(
+      '/agents/ops/orders/:orderId',
+      (req, res, next) => {
+        const bearer = req.headers.authorization;
+        const serviceToken = typeof bearer === 'string' && bearer.startsWith('Bearer ')
+          ? bearer.slice(7).trim()
+          : '';
+        if (!env.apiSecret || (serviceToken !== env.apiSecret && req.headers['x-api-key'] !== env.apiSecret)) {
+          return res.status(403).json({ success: false, ok: false, code: 'service_auth_required' });
+        }
+        return next();
+      },
+      asyncHandler((req, res) => opsController.analyzeOrder(req, res)),
+    );
+  }
 
   // Operator Control Router Group
   const opController = resolveController(controllers, ['operator', 'operatorControl']);

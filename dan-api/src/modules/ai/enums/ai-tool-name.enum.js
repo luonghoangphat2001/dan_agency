@@ -19,6 +19,7 @@ const AiToolName = Object.freeze({
   COMPANY_CUSTOMERS: 'company_customers',
   COMPANY_INVENTORY: 'company_inventory',
   COMPANY_ORDERS: 'company_orders',
+  OPS_ORDER_ANALYZE: 'ops_order_analyze',
   COMPANY_HRM: 'company_hrm',
   COMPANY_FINANCE: 'company_finance',
   COMPANY_LOGISTICS: 'company_logistics',

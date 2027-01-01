@@ -8,6 +8,8 @@ class EcommerceConfig {
     this.baseUrl = reader.requireUrl('ECOMMERCE_API_URL');
     this.agentCode = reader.requireString('ECOMMERCE_AGENT_CODE');
     this.agentToken = reader.getOptionalString('ECOMMERCE_AGENT_TOKEN', '');
+    this.opsAgentCode = reader.getOptionalString('ECOMMERCE_OPS_AGENT_CODE', '');
+    this.opsAgentToken = reader.getOptionalString('ECOMMERCE_OPS_AGENT_TOKEN', '');
     this.webhookKeysJson = reader.requireString('ECOMMERCE_WEBHOOK_KEYS_JSON');
     Object.freeze(this);
   }

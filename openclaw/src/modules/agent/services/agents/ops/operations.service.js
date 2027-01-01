@@ -44,20 +44,46 @@ class OperationsService {
     const thresholdMinutes = this.slaMinutes[order.status];
     if (!thresholdMinutes) {
       return Object.freeze({
-        overdue: false,
-        elapsed_minutes: 0,
+        overdue: null,
+        elapsed_minutes: null,
         threshold_minutes: null,
+        warning: 'No SLA threshold for order status',
       });
     }
-    const stateStartedAt = new Date(
-      order.status_updated_at || order.updated_at || order.created_at,
-    );
-    const elapsedMinutes = Math.max(
-      Math.floor((now.getTime() - stateStartedAt.getTime()) / 60000),
-      0,
-    );
+
+    const statusDate = order.status_updated_at;
+    if (!statusDate) {
+      return Object.freeze({
+        overdue: null,
+        elapsed_minutes: null,
+        threshold_minutes: thresholdMinutes,
+        warning: 'Missing status timestamp for SLA calculation',
+      });
+    }
+
+    const stateStartedAt = new Date(statusDate);
+    if (Number.isNaN(stateStartedAt.getTime())) {
+      return Object.freeze({
+        overdue: null,
+        elapsed_minutes: null,
+        threshold_minutes: thresholdMinutes,
+        warning: `Invalid date format: ${statusDate}`,
+      });
+    }
+
+    if (stateStartedAt.getTime() > now.getTime()) {
+      return Object.freeze({
+        overdue: null,
+        elapsed_minutes: null,
+        threshold_minutes: thresholdMinutes,
+        warning: 'Status timestamp is in the future',
+      });
+    }
+
+    const elapsedMs = now.getTime() - stateStartedAt.getTime();
+    const elapsedMinutes = Math.floor(elapsedMs / 60000);
     return Object.freeze({
-      overdue: elapsedMinutes > thresholdMinutes,
+      overdue: elapsedMs > thresholdMinutes * 60000,
       elapsed_minutes: elapsedMinutes,
       threshold_minutes: thresholdMinutes,
     });

@@ -59,7 +59,7 @@ class OpenAICompatibleProvider extends AIProvider {
     const ToolRegistry = require('@modules/ai/services/ToolRegistry');
     const allowed = options.allowedToolNames;
     const restricted = Array.isArray(allowed);
-    const openaiTools  = ToolRegistry.forChatGPT().filter((tool) => !restricted || allowed.includes(tool.function.name));
+    const openaiTools  = ToolRegistry.forChatGPT(allowed).filter((tool) => !restricted || allowed.includes(tool.function.name));
 
     const openaiMessages = [{ role: 'system', content: systemPrompt }];
     for (const msg of agentMessages) {
