@@ -26,6 +26,9 @@ on:
 permissions:
   contents: read
 
+env:
+  KEEP_VERSIONS: 5
+
 concurrency:
   group: deploy-dan-ai-main
   cancel-in-progress: false
@@ -114,9 +117,38 @@ jobs:
           scp -P "$SSH_PORT" -o BatchMode=yes release.tar.gz "$SSH_USER@$SSH_HOST:/srv/playerhub/incoming/api-${GITHUB_SHA}.tar.gz"
       - name: Deploy and check health
         run: |
-          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "/usr/local/bin/playerhub-deploy api ${GITHUB_SHA} /srv/playerhub/incoming/api-${GITHUB_SHA}.tar.gz"
+          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "DOCKER_BUILDKIT=1 KEEP_VERSIONS=${KEEP_VERSIONS} /usr/local/bin/playerhub-deploy api ${GITHUB_SHA} /srv/playerhub/incoming/api-${GITHUB_SHA}.tar.gz"
       - name: Verify public endpoint
         run: curl -fsS --retry 5 --retry-delay 5 --max-time 30 https://api.playerhub.io.vn/api/health > /dev/null
+      - name: Prune old versions on VPS
+        run: |
+          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" bash -s -- api "${KEEP_VERSIONS}" <<'EOF'
+          set -euo pipefail
+          svc=$1
+          keep=$2
+          base=/srv/playerhub
+          active_target=$(readlink -f "$base/releases/current-$svc" 2>/dev/null || true)
+          while IFS= read -r dir; do
+            [[ -n "$dir" ]] || continue
+            [[ -n "$active_target" && "$(readlink -f "$dir" 2>/dev/null || true)" == "$active_target" ]] && continue
+            rm -rf "$dir"
+          done < <(ls -1dt "$base/releases/$svc"/* 2>/dev/null | tail -n +"$((keep + 1))" || true)
+          active_id=$(docker image inspect "playerhub-$svc:active" --format '{{.Id}}' 2>/dev/null || true)
+          while IFS=$'\t' read -r _ tag _; do
+            [[ -n "$tag" && "$tag" != "active" && "$tag" != "<none>" ]] || continue
+            full_id=$(docker image inspect "playerhub-$svc:$tag" --format '{{.Id}}' 2>/dev/null || true)
+            [[ -n "$active_id" && "$full_id" == "$active_id" ]] && continue
+            docker rmi "playerhub-$svc:$tag" >/dev/null 2>&1 || true
+          done < <(
+            { docker images "playerhub-$svc" --format '{{.CreatedAt}}\t{{.Tag}}\t{{.ID}}' 2>/dev/null \
+              | awk -F'\t' '$2 != "active" && $2 != "<none>"' \
+              | sort -r \
+              | tail -n +"$((keep + 1))"; } || true
+          )
+          find "$base/incoming" -maxdepth 1 -type f -name "${svc}-*.tar.gz" -mmin +60 -delete 2>/dev/null || true
+          docker image prune -f >/dev/null 2>&1 || true
+          docker builder prune --filter "until=24h" -f >/dev/null 2>&1 || true
+          EOF
 
   deploy-aichat:
     name: Deploy dan-manager (aichat)
@@ -160,9 +192,26 @@ jobs:
           scp -P "$SSH_PORT" -o BatchMode=yes release.tar.gz "$SSH_USER@$SSH_HOST:/srv/playerhub/incoming/aichat-${GITHUB_SHA}.tar.gz"
       - name: Deploy and check health
         run: |
-          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "/usr/local/bin/playerhub-deploy aichat ${GITHUB_SHA} /srv/playerhub/incoming/aichat-${GITHUB_SHA}.tar.gz"
+          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "KEEP_VERSIONS=${KEEP_VERSIONS} /usr/local/bin/playerhub-deploy aichat ${GITHUB_SHA} /srv/playerhub/incoming/aichat-${GITHUB_SHA}.tar.gz"
       - name: Verify public endpoint
         run: curl -fsS --retry 5 --retry-delay 5 --max-time 30 https://aichat.playerhub.io.vn/ > /dev/null
+      - name: Prune old versions on VPS
+        run: |
+          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" bash -s -- aichat "${KEEP_VERSIONS}" "${GITHUB_SHA}" <<'EOF'
+          set -euo pipefail
+          svc=$1
+          keep=$2
+          sha=$3
+          base=/srv/playerhub
+          active_target=$(readlink -f "$base/$svc" 2>/dev/null || true)
+          while IFS= read -r dir; do
+            [[ -n "$dir" ]] || continue
+            [[ -n "$active_target" && "$(readlink -f "$dir" 2>/dev/null || true)" == "$active_target" ]] && continue
+            rm -rf "$dir"
+          done < <(ls -1dt "$base/releases/$svc"/* 2>/dev/null | tail -n +"$((keep + 1))" || true)
+          rm -f "$base/incoming/${svc}-${sha}.tar.gz" || true
+          find "$base/incoming" -maxdepth 1 -type f -name "${svc}-*.tar.gz" -mmin +60 -delete 2>/dev/null || true
+          EOF
 
   deploy-openclaw:
     name: Deploy openclaw
@@ -193,9 +242,38 @@ jobs:
           scp -P "$SSH_PORT" -o BatchMode=yes release.tar.gz "$SSH_USER@$SSH_HOST:/srv/playerhub/incoming/openclaw-${GITHUB_SHA}.tar.gz"
       - name: Deploy and check health
         run: |
-          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "/usr/local/bin/playerhub-deploy openclaw ${GITHUB_SHA} /srv/playerhub/incoming/openclaw-${GITHUB_SHA}.tar.gz"
+          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "DOCKER_BUILDKIT=1 KEEP_VERSIONS=${KEEP_VERSIONS} /usr/local/bin/playerhub-deploy openclaw ${GITHUB_SHA} /srv/playerhub/incoming/openclaw-${GITHUB_SHA}.tar.gz"
       - name: Verify public endpoint
         run: curl -fsS --retry 5 --retry-delay 5 --max-time 30 https://openclaw.playerhub.io.vn/health > /dev/null
+      - name: Prune old versions on VPS
+        run: |
+          ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" bash -s -- openclaw "${KEEP_VERSIONS}" <<'EOF'
+          set -euo pipefail
+          svc=$1
+          keep=$2
+          base=/srv/playerhub
+          active_target=$(readlink -f "$base/releases/current-$svc" 2>/dev/null || true)
+          while IFS= read -r dir; do
+            [[ -n "$dir" ]] || continue
+            [[ -n "$active_target" && "$(readlink -f "$dir" 2>/dev/null || true)" == "$active_target" ]] && continue
+            rm -rf "$dir"
+          done < <(ls -1dt "$base/releases/$svc"/* 2>/dev/null | tail -n +"$((keep + 1))" || true)
+          active_id=$(docker image inspect "playerhub-$svc:active" --format '{{.Id}}' 2>/dev/null || true)
+          while IFS=$'\t' read -r _ tag _; do
+            [[ -n "$tag" && "$tag" != "active" && "$tag" != "<none>" ]] || continue
+            full_id=$(docker image inspect "playerhub-$svc:$tag" --format '{{.Id}}' 2>/dev/null || true)
+            [[ -n "$active_id" && "$full_id" == "$active_id" ]] && continue
+            docker rmi "playerhub-$svc:$tag" >/dev/null 2>&1 || true
+          done < <(
+            { docker images "playerhub-$svc" --format '{{.CreatedAt}}\t{{.Tag}}\t{{.ID}}' 2>/dev/null \
+              | awk -F'\t' '$2 != "active" && $2 != "<none>"' \
+              | sort -r \
+              | tail -n +"$((keep + 1))"; } || true
+          )
+          find "$base/incoming" -maxdepth 1 -type f -name "${svc}-*.tar.gz" -mmin +60 -delete 2>/dev/null || true
+          docker image prune -f >/dev/null 2>&1 || true
+          docker builder prune --filter "until=24h" -f >/dev/null 2>&1 || true
+          EOF
 
   deploy-learning:
     name: Deploy dan-learning
