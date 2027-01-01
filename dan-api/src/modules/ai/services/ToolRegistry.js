@@ -201,6 +201,7 @@ class ToolRegistry {
               properties: {
                 product_id: { type: 'number', description: localization.t('tools.company_order_manage.item_product_id') },
                 sku: { type: 'string', description: localization.t('tools.company_order_manage.item_sku') },
+                name: { type: 'string', description: localization.t('tools.company_product_manage.name') },
                 qty: { type: 'number', description: localization.t('tools.company_order_manage.item_qty') },
                 unit_price: { type: 'number', description: localization.t('tools.company_order_manage.item_unit_price') },
               },

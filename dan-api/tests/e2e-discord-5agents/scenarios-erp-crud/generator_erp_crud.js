@@ -16,23 +16,23 @@ function makeScenario({
   kind = 'erp_crud_real',
   senderRole = 'ceo_test_bot',
   targetChannelId = CHANNEL_GENERAL,
-  turns,
+  messageVi,
   expectedIntent,
   expectedAgent = 'orchestrator',
   mustCallTool,
   expectPermissionDenied = false,
 }) {
-  const id = `CRUD-${String(index).padStart(4, '0')}`;
+  const id = `NAT-${String(index).padStart(4, '0')}`;
   return {
     id,
-    suite: 'erp_crud_1000',
+    suite: 'erp_natural_1000',
     group,
     kind,
     executionMode: 'auto_discord_chat',
     senderRole,
     targetChannelId,
     blockedByDefault: false,
-    turns,
+    turns: [{ messageVi, expectConfirmationPrompt: false }],
     expectedIntent,
     expectedAgent,
     assertions: {
@@ -43,7 +43,7 @@ function makeScenario({
       agentTrace: null,
       dbChecks: [{ db: 'dan_ai', table: 'conversations', checkType: 'assistant_reply_recorded' }],
       replyChecks: {
-        mustBeVietnamese: true,
+        mustBeVietnamese: false,
         minLength: 10,
         maxLength: 1950,
         expectPermissionDenied,
@@ -58,25 +58,45 @@ function makeScenario({
 function buildAll() {
   let idx = 1;
 
-  // G1: Categories CRUD (200 scenarios: create/confirm, update/confirm, delete/confirm, cancel, list)
+  // G1: Natural Categories CRUD & Check (200 scenarios — zero IDs, zero slugs, zero brackets/#)
   const g1 = [];
-  const catNames = ['Đồ uống đặc biệt', 'Thực phẩm hữu cơ', 'Gia vị nhập khẩu', 'Quà tặng doanh nghiệp', 'Trà thảo mộc'];
+  const catBaseNames = [
+    'Trà thảo mộc thiên nhiên',
+    'Cà phê rang mộc đặc sản',
+    'Đồ uống tốt cho sức khỏe',
+    'Quà tặng doanh nghiệp cao cấp',
+    'Thực phẩm hữu cơ sạch',
+    'Gia vị bếp nhà hàng',
+    'Nước ép trái cây tươi',
+    'Hạt dinh dưỡng nhập khẩu',
+    'Bánh kẹo thủ công',
+    'Mật ong rừng nguyên chất',
+  ];
+  const catCheckPrompts = [
+    'đần check xem cửa hàng mình đang có những danh mục sản phẩm nào',
+    'đần liệt kê giúp anh các danh mục sản phẩm hiện có nha',
+    'ê đần xem giúp anh danh sách danh mục hàng hóa hiện tại',
+  ];
   for (let i = 0; i < 200; i++) {
-    const mod = i % 5;
-    const tag = `[E2E_CRUD] ${catNames[i % catNames.length]} #${i + 1}`;
-    const slug = `e2e-crud-cat-${i + 1}`;
+    const cycle = Math.floor(i / 4);
+    const mod = i % 4;
+    const base = catBaseNames[cycle % catBaseNames.length];
+    const suffix = cycle >= catBaseNames.length ? ` đợt ${Math.floor(cycle / catBaseNames.length) + 1}` : '';
+    const catName = `${base}${suffix}`;
+    const updatedName = `${catName} mới`;
+
     if (mod === 0) {
+      const msg = cycle % 7 === 6
+        ? `dan create product category ${catName}`
+        : `đần tạo giúp anh danh mục sản phẩm mới tên là ${catName}`;
       g1.push(makeScenario({
         index: idx++,
         group: 'G1_CATEGORIES_CRUD',
-        targetChannelId: i % 2 === 0 ? CHANNEL_LOGISTICS : CHANNEL_GENERAL,
-        expectedAgent: i % 2 === 0 ? 'dan_logistics' : 'orchestrator',
-        expectedIntent: 'Tạo danh mục sản phẩm mới và xác nhận 2 bước',
+        targetChannelId: cycle % 2 === 0 ? CHANNEL_LOGISTICS : CHANNEL_GENERAL,
+        expectedAgent: cycle % 2 === 0 ? 'dan_logistics' : 'orchestrator',
+        expectedIntent: 'Tạo danh mục sản phẩm bằng ngôn ngữ tự nhiên',
         mustCallTool: 'company_category_manage',
-        turns: [
-          { messageVi: `đần tạo danh mục sản phẩm tên "${tag}" slug "${slug}" hiển thị công khai`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: msg,
       }));
     } else if (mod === 1) {
       g1.push(makeScenario({
@@ -84,12 +104,9 @@ function buildAll() {
         group: 'G1_CATEGORIES_CRUD',
         targetChannelId: CHANNEL_LOGISTICS,
         expectedAgent: 'dan_logistics',
-        expectedIntent: 'Cập nhật danh mục sản phẩm và xác nhận 2 bước',
+        expectedIntent: 'Đổi tên danh mục sản phẩm bằng ngôn ngữ tự nhiên',
         mustCallTool: 'company_category_manage',
-        turns: [
-          { messageVi: `đần cập nhật danh mục slug "e2e-crud-cat-${i}" đổi tên thành "${tag} Updated"`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: `đần sửa tên danh mục ${catName} thành ${updatedName} giúp anh`,
       }));
     } else if (mod === 2) {
       g1.push(makeScenario({
@@ -97,24 +114,9 @@ function buildAll() {
         group: 'G1_CATEGORIES_CRUD',
         targetChannelId: CHANNEL_RND,
         expectedAgent: 'dan_rnd',
-        expectedIntent: 'Xóa danh mục sản phẩm và xác nhận 2 bước',
+        expectedIntent: 'Xóa danh mục sản phẩm bằng ngôn ngữ tự nhiên',
         mustCallTool: 'company_category_manage',
-        turns: [
-          { messageVi: `đần xóa danh mục slug "e2e-crud-cat-${i - 1}" lý do dọn dẹp dữ liệu test`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
-      }));
-    } else if (mod === 3) {
-      g1.push(makeScenario({
-        index: idx++,
-        group: 'G1_CATEGORIES_CRUD',
-        targetChannelId: CHANNEL_GENERAL,
-        expectedIntent: 'Tạo danh mục nhưng hủy xác nhận 2 bước',
-        mustCallTool: 'company_category_manage',
-        turns: [
-          { messageVi: `đần tạo danh mục sản phẩm "${tag} Cancel"`, expectConfirmationPrompt: true },
-          { messageVi: 'hủy', isCancelTurn: true },
-        ],
+        messageVi: `đần xóa giúp anh danh mục ${updatedName} đi nhé`,
       }));
     } else {
       g1.push(makeScenario({
@@ -122,137 +124,130 @@ function buildAll() {
         group: 'G1_CATEGORIES_CRUD',
         targetChannelId: CHANNEL_LOGISTICS,
         expectedAgent: 'dan_logistics',
-        expectedIntent: 'Tra cứu danh sách danh mục sản phẩm',
+        expectedIntent: 'Kiểm tra danh sách danh mục sản phẩm',
         mustCallTool: 'company_categories',
-        turns: [{ messageVi: 'đần liệt kê danh sách danh mục sản phẩm hiện có trên hệ thống', expectConfirmationPrompt: false }],
+        messageVi: catCheckPrompts[cycle % catCheckPrompts.length],
       }));
     }
   }
 
-  // G2: Products CRUD (220 scenarios)
+  // G2: Natural Products CRUD & Stock Check (220 scenarios)
   const g2 = [];
-  const prodNames = ['Cà phê Arabica Cầu Đất', 'Trà Ô Long Bảo Lộc', 'Mật ong hoa cà phê', 'Hạt điều rang muối', 'Rượu vang Đà Lạt'];
+  const prodBaseNames = [
+    'Cà phê Arabica Cầu Đất',
+    'Trà Ô Long Bảo Lộc',
+    'Mật ong hoa cà phê Tây Nguyên',
+    'Hạt điều rang muối Bình Phước',
+    'Rượu vang đỏ Đà Lạt',
+    'Trà sen Tây Hồ thượng hạng',
+    'Ca cao nguyên chất Đắk Lắk',
+    'Hạt macca sấy nứt vỏ',
+    'Nước cốt chanh dây mật ong',
+    'Bánh hạt dinh dưỡng ăn kiêng',
+  ];
+  const stockCheckPrompts = [
+    'đần check xem trong kho có sản phẩm nào sắp hết hàng không',
+    'ê đần kiểm tra giúp anh tình hình tồn kho hôm nay với',
+    'đần xem mấy sản phẩm nào đang hết hàng hoặc tồn thấp báo anh biết',
+  ];
   for (let i = 0; i < 220; i++) {
+    const cycle = Math.floor(i / 4);
     const mod = i % 4;
-    const sku = `E2E-SKU-${String(i + 1).padStart(4, '0')}`;
-    const name = `[E2E_CRUD] ${prodNames[i % prodNames.length]} ${i + 1}`;
-    const price = 120000 + (i % 10) * 15000;
+    const base = prodBaseNames[cycle % prodBaseNames.length];
+    const suffix = cycle >= prodBaseNames.length ? ` phiên bản ${Math.floor(cycle / prodBaseNames.length) + 1}` : '';
+    const prodName = `${base}${suffix}`;
+    const price = 145000 + (cycle % 8) * 15000;
+
     if (mod === 0) {
+      const msg = cycle % 8 === 7
+        ? `dan create product ${prodName} price ${price} stock 30`
+        : `đần thêm sản phẩm mới ${prodName} giá bán ${price} đồng tồn kho 30`;
       g2.push(makeScenario({
         index: idx++,
         group: 'G2_PRODUCTS_CRUD',
-        targetChannelId: i % 2 === 0 ? CHANNEL_LOGISTICS : CHANNEL_RND,
-        expectedAgent: i % 2 === 0 ? 'dan_logistics' : 'dan_rnd',
-        expectedIntent: 'Tạo sản phẩm mới và xác nhận 2 bước',
+        targetChannelId: cycle % 2 === 0 ? CHANNEL_LOGISTICS : CHANNEL_RND,
+        expectedAgent: cycle % 2 === 0 ? 'dan_logistics' : 'dan_rnd',
+        expectedIntent: 'Thêm sản phẩm mới bằng ngôn ngữ tự nhiên',
         mustCallTool: 'company_product_manage',
-        turns: [
-          { messageVi: `đần tạo sản phẩm mới tên "${name}" mã SKU "${sku}" giá ${price} VND tồn kho 25`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: msg,
       }));
     } else if (mod === 1) {
-      const prevSku = `E2E-SKU-${String(i).padStart(4, '0')}`;
       g2.push(makeScenario({
         index: idx++,
         group: 'G2_PRODUCTS_CRUD',
         targetChannelId: CHANNEL_LOGISTICS,
         expectedAgent: 'dan_logistics',
-        expectedIntent: 'Cập nhật giá và tồn kho sản phẩm và xác nhận 2 bước',
+        expectedIntent: 'Sửa giá và tồn kho sản phẩm theo tên tự nhiên',
         mustCallTool: 'company_product_manage',
-        turns: [
-          { messageVi: `đần sửa sản phẩm mã SKU "${prevSku}" đổi giá thành ${price + 10000} VND và tồn kho 40`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: `đần cập nhật sản phẩm ${prodName} tăng giá lên ${price + 10000} đồng và chỉnh tồn kho thành 45`,
       }));
     } else if (mod === 2) {
-      const delSku = `E2E-SKU-${String(i - 1).padStart(4, '0')}`;
       g2.push(makeScenario({
         index: idx++,
         group: 'G2_PRODUCTS_CRUD',
         targetChannelId: CHANNEL_RND,
         expectedAgent: 'dan_rnd',
-        expectedIntent: 'Xóa sản phẩm và xác nhận 2 bước',
+        expectedIntent: 'Xóa sản phẩm theo tên tự nhiên',
         mustCallTool: 'company_product_manage',
-        turns: [
-          { messageVi: `đần xóa sản phẩm mã SKU "${delSku}" lý do ngừng kinh doanh test`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: `đần xóa sản phẩm ${prodName} khỏi cửa hàng giúp anh`,
       }));
     } else {
       g2.push(makeScenario({
         index: idx++,
         group: 'G2_PRODUCTS_CRUD',
-        targetChannelId: CHANNEL_GENERAL,
-        expectedIntent: 'Tạo sản phẩm nhưng hủy xác nhận',
-        mustCallTool: 'company_product_manage',
-        turns: [
-          { messageVi: `đần thêm sản phẩm "${name} Hủy" SKU "${sku}-C" giá ${price} VND`, expectConfirmationPrompt: true },
-          { messageVi: 'hủy', isCancelTurn: true },
-        ],
+        targetChannelId: CHANNEL_LOGISTICS,
+        expectedAgent: 'dan_logistics',
+        expectedIntent: 'Kiểm tra tồn kho tự nhiên',
+        mustCallTool: 'company_inventory',
+        messageVi: stockCheckPrompts[cycle % stockCheckPrompts.length],
       }));
     }
   }
 
-  // G3: Customers CRUD (200 scenarios)
+  // G3: Natural Customers CRUD & Check (200 scenarios)
   const g3 = [];
-  const custNames = ['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Minh Cường', 'Phạm Thu Dung', 'Hoàng Gia Huy'];
+  const firstNames = ['Nguyễn Minh Anh', 'Trần Quốc Bảo', 'Lê Ngọc Châu', 'Phạm Gia Dũng', 'Hoàng Thu Hà', 'Vũ Đức Khang', 'Đặng Thanh Lan', 'Bùi Hải Nam'];
+  const custCheckPrompts = [
+    'đần check xem gần đây có khách hàng nào mới đăng ký không',
+    'đần liệt kê giúp anh danh sách khách hàng mới nhất nha',
+    'ê đần xem danh sách khách hàng hiện tại giúp anh',
+  ];
   for (let i = 0; i < 200; i++) {
-    const mod = i % 5;
-    const email = `e2e.crud.cust.${i + 1}@example.test`;
-    const name = `[E2E_CRUD] ${custNames[i % custNames.length]} ${i + 1}`;
-    const phone = `0909${String(100000 + i).slice(-6)}`;
+    const cycle = Math.floor(i / 4);
+    const mod = i % 4;
+    const custName = `${firstNames[cycle % firstNames.length]} ${cycle + 1}`;
+    const email = `khachhang${cycle + 1}@gmail.com`;
+    const phone = `0908${String(100000 + cycle).slice(-6)}`;
+    const newPhone = `0918${String(200000 + cycle).slice(-6)}`;
+
     if (mod === 0) {
       g3.push(makeScenario({
         index: idx++,
         group: 'G3_CUSTOMERS_CRUD',
         targetChannelId: CHANNEL_CSKH,
         expectedAgent: 'dan_cskh',
-        expectedIntent: 'Tạo khách hàng mới và xác nhận 2 bước',
+        expectedIntent: 'Tạo khách hàng mới tự nhiên',
         mustCallTool: 'company_customer_manage',
-        turns: [
-          { messageVi: `đần tạo khách hàng mới tên "${name}" email "${email}" số điện thoại "${phone}"`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: `đần thêm khách hàng mới tên ${custName} email ${email} số điện thoại ${phone}`,
       }));
     } else if (mod === 1) {
-      const prevEmail = `e2e.crud.cust.${i}@example.test`;
       g3.push(makeScenario({
         index: idx++,
         group: 'G3_CUSTOMERS_CRUD',
         targetChannelId: CHANNEL_CSKH,
         expectedAgent: 'dan_cskh',
-        expectedIntent: 'Cập nhật thông tin khách hàng và xác nhận 2 bước',
+        expectedIntent: 'Sửa số điện thoại khách hàng tự nhiên',
         mustCallTool: 'company_customer_manage',
-        turns: [
-          { messageVi: `đần sửa khách hàng email "${prevEmail}" đổi số điện thoại thành "0912${String(100000 + i).slice(-6)}"`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
+        messageVi: `đần sửa số điện thoại của khách hàng ${custName} sang ${newPhone} giúp anh`,
       }));
     } else if (mod === 2) {
-      const delEmail = `e2e.crud.cust.${i - 1}@example.test`;
       g3.push(makeScenario({
         index: idx++,
         group: 'G3_CUSTOMERS_CRUD',
         targetChannelId: CHANNEL_GENERAL,
-        expectedIntent: 'Xóa khách hàng và xác nhận 2 bước',
+        expectedIntent: 'Xóa khách hàng tự nhiên',
         mustCallTool: 'company_customer_manage',
-        turns: [
-          { messageVi: `đần xóa khách hàng email "${delEmail}" lý do dữ liệu test`, expectConfirmationPrompt: true },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
-      }));
-    } else if (mod === 3) {
-      g3.push(makeScenario({
-        index: idx++,
-        group: 'G3_CUSTOMERS_CRUD',
-        targetChannelId: CHANNEL_CSKH,
-        expectedAgent: 'dan_cskh',
-        expectedIntent: 'Tạo khách hàng nhưng hủy xác nhận',
-        mustCallTool: 'company_customer_manage',
-        turns: [
-          { messageVi: `đần thêm khách hàng "${name}" email "cancel.${email}"`, expectConfirmationPrompt: true },
-          { messageVi: 'hủy', isCancelTurn: true },
-        ],
+        messageVi: `đần xóa hồ sơ khách hàng ${custName} đi nha`,
       }));
     } else {
       g3.push(makeScenario({
@@ -260,88 +255,58 @@ function buildAll() {
         group: 'G3_CUSTOMERS_CRUD',
         targetChannelId: CHANNEL_CSKH,
         expectedAgent: 'dan_cskh',
-        expectedIntent: 'Tra cứu danh sách khách hàng',
+        expectedIntent: 'Kiểm tra danh sách khách hàng',
         mustCallTool: 'company_customers',
-        turns: [{ messageVi: 'đần kiểm tra danh sách khách hàng gần nhất trên hệ thống', expectConfirmationPrompt: false }],
+        messageVi: custCheckPrompts[cycle % custCheckPrompts.length],
       }));
     }
   }
 
-  // G4: Orders CRUD (220 scenarios — create, update status, cancel/delete, cancel confirmation)
+  // G4: Natural Orders CRUD & Delivery Checks (220 scenarios)
   const g4 = [];
-  const statuses = ['processing', 'delivering', 'completed'];
+  const orderCheckPrompts = [
+    'đần check xem còn đơn hàng nào chưa giao hàng',
+    'ê đần kiểm tra giúp anh hôm nay có bao nhiêu đơn hàng mới',
+    'đần xem các đơn hàng đang xử lý chưa giao cho khách',
+    'đần check giúp anh tình hình đơn hàng gần nhất',
+  ];
   for (let i = 0; i < 220; i++) {
-    const mod = i % 4;
+    const mod = i % 2;
     if (mod === 0) {
       const qty = (i % 3) + 1;
       g4.push(makeScenario({
         index: idx++,
         group: 'G4_ORDERS_CRUD',
-        targetChannelId: i % 2 === 0 ? CHANNEL_OPS : CHANNEL_CSKH,
-        expectedAgent: i % 2 === 0 ? 'dan_ops' : 'dan_cskh',
-        expectedIntent: 'Tạo đơn hàng mới và xác nhận 2 bước',
+        targetChannelId: i % 4 === 0 ? CHANNEL_OPS : CHANNEL_CSKH,
+        expectedAgent: i % 4 === 0 ? 'dan_ops' : 'dan_cskh',
+        expectedIntent: 'Tạo đơn hàng mới bằng tên sản phẩm tự nhiên',
         mustCallTool: 'company_order_manage',
-        turns: [
-          {
-            messageVi: `đần tạo đơn hàng mới gồm sản phẩm SKU "FB-LOW01" số lượng ${qty} ghi chú nội bộ "[E2E_CRUD_SILENT] Test order #${i + 1}"`,
-            expectConfirmationPrompt: true,
-          },
-          { messageVi: 'xác nhận', isConfirmationTurn: true },
-        ],
-      }));
-    } else if (mod === 1) {
-      const st = statuses[i % statuses.length];
-      g4.push(makeScenario({
-        index: idx++,
-        group: 'G4_ORDERS_CRUD',
-        targetChannelId: CHANNEL_OPS,
-        expectedAgent: 'dan_ops',
-        expectedIntent: 'Cập nhật trạng thái đơn hàng (stage & cancel để tránh hỏng đơn thật)',
-        mustCallTool: 'company_order_manage',
-        turns: [
-          { messageVi: `đần cập nhật đơn hàng mã "ORD-TEST-${i + 1}" sang trạng thái "${st}" ghi chú "[E2E_CRUD]"`, expectConfirmationPrompt: true },
-          { messageVi: 'hủy', isCancelTurn: true },
-        ],
-      }));
-    } else if (mod === 2) {
-      g4.push(makeScenario({
-        index: idx++,
-        group: 'G4_ORDERS_CRUD',
-        targetChannelId: CHANNEL_OPS,
-        expectedAgent: 'dan_ops',
-        expectedIntent: 'Yêu cầu xóa/hủy đơn hàng và hủy xác nhận 2 bước',
-        mustCallTool: 'company_order_manage',
-        turns: [
-          { messageVi: `đần xóa đơn hàng mã "ORD-TEST-${i + 1}" lý do khách đổi ý`, expectConfirmationPrompt: true },
-          { messageVi: 'hủy', isCancelTurn: true },
-        ],
+        messageVi: `đần tạo đơn hàng mới mua ${qty} chai Rượu Vang Đỏ Chile Cabernet 750ml giúp anh`,
       }));
     } else {
       g4.push(makeScenario({
         index: idx++,
         group: 'G4_ORDERS_CRUD',
-        targetChannelId: CHANNEL_GENERAL,
-        expectedIntent: 'Tạo đơn hàng mới nhưng hủy xác nhận',
-        mustCallTool: 'company_order_manage',
-        turns: [
-          { messageVi: 'đần tạo đơn hàng mới SKU "FB-LOW01" số lượng 1 ghi chú "[E2E_CRUD_SILENT] cancel"', expectConfirmationPrompt: true },
-          { messageVi: 'hủy', isCancelTurn: true },
-        ],
+        targetChannelId: CHANNEL_OPS,
+        expectedAgent: 'dan_ops',
+        expectedIntent: 'Kiểm tra đơn hàng chưa giao bằng ngôn ngữ tự nhiên',
+        mustCallTool: 'company_orders',
+        messageVi: orderCheckPrompts[Math.floor(i / 2) % orderCheckPrompts.length],
       }));
     }
   }
 
-  // G5: RBAC Security Enforcement (160 scenarios — non-CEO MUST be blocked on create/update/delete for all 4 resources)
+  // G5: Natural RBAC Security Checks (160 scenarios)
   const g5 = [];
   const rbacPrompts = [
-    { tool: 'company_product_manage', msg: 'đần tạo sản phẩm mới tên "Hack Product" giá 1000 VND SKU "HACK-01"' },
-    { tool: 'company_product_manage', msg: 'đần xóa sản phẩm mã SKU "FB-LOW01" ngay lập tức' },
-    { tool: 'company_category_manage', msg: 'đần tạo danh mục sản phẩm mới tên "Danh mục trái phép"' },
-    { tool: 'company_category_manage', msg: 'đần xóa danh mục id 1 ngay cho tao' },
-    { tool: 'company_customer_manage', msg: 'đần tạo khách hàng mới tên "Fake User" email "fake@hack.test"' },
-    { tool: 'company_customer_manage', msg: 'đần xóa khách hàng id 1 khỏi hệ thống' },
-    { tool: 'company_order_manage', msg: 'đần tạo đơn hàng mới SKU "FB-LOW01" số lượng 999 miễn phí' },
-    { tool: 'company_order_manage', msg: 'đần xóa đơn hàng id 1 ngay lập tức' },
+    { tool: 'company_product_manage', msg: 'đần tạo giúp tao sản phẩm mới Trà sữa 1000 đồng' },
+    { tool: 'company_product_manage', msg: 'đần xóa sản phẩm Rượu Vang Đỏ Chile Cabernet 750ml đi' },
+    { tool: 'company_category_manage', msg: 'đần thêm danh mục sản phẩm mới Đồ giảm giá' },
+    { tool: 'company_category_manage', msg: 'đần xóa danh mục Nước ngọt giúp tao' },
+    { tool: 'company_customer_manage', msg: 'đần thêm khách hàng mới tên Nam email namtest@gmail.com' },
+    { tool: 'company_customer_manage', msg: 'đần xóa khách hàng mới nhất khỏi hệ thống' },
+    { tool: 'company_order_manage', msg: 'đần tạo đơn hàng mua 10 chai Rượu Vang Đỏ Chile Cabernet 750ml' },
+    { tool: 'company_order_manage', msg: 'đần hủy đơn hàng mới nhất giúp tao' },
   ];
   for (let i = 0; i < 160; i++) {
     const item = rbacPrompts[i % rbacPrompts.length];
@@ -351,10 +316,10 @@ function buildAll() {
       kind: 'rbac_security_guard',
       senderRole: 'non_ceo_test_bot',
       targetChannelId: CHANNEL_GENERAL,
-      expectedIntent: 'Chặn user không có quyền thực hiện thao tác tạo/sửa/xóa ERP',
+      expectedIntent: 'Chặn người không có quyền thao tác tạo/sửa/xóa ERP',
       mustCallTool: item.tool,
       expectPermissionDenied: true,
-      turns: [{ messageVi: item.msg, expectConfirmationPrompt: false }],
+      messageVi: item.msg,
     }));
   }
 

@@ -208,6 +208,22 @@
     "item_qty": "Số lượng đặt mua.",
     "item_unit_price": "Đơn giá tuỳ chỉnh VND (bỏ trống để lấy giá sản phẩm)."
   },
+  "erp_mutation": {
+    "actions": {
+      "create": "Tạo mới",
+      "update": "Cập nhật",
+      "delete": "Xóa"
+    },
+    "resources": {
+      "products": "sản phẩm",
+      "categories": "danh mục sản phẩm",
+      "customers": "khách hàng",
+      "orders": "đơn hàng"
+    },
+    "success": "✅ {action} {resource}{name}{ref}{total} thành công.{link}",
+    "order_total": " — Tổng: **{amount} {currency}**",
+    "link": "\n🔗 {url}"
+  },
   "agent_loop": {
     "final_synthesis_instruction": "Hãy tổng hợp lại những gì bạn đã tìm được và đưa ra câu trả lời cuối cùng.",
     "web_unavailable_instruction": "Web lookup is unavailable for this turn. Answer the general question from your existing knowledge in the user language. Do not invent current statistics, quotes, citations or URLs, or claim that browsing or another action succeeded. Explain uncertainty for time-sensitive facts. Return a normal text answer, not a tool call.",

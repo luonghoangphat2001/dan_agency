@@ -208,6 +208,22 @@
     "item_qty": "Item quantity.",
     "item_unit_price": "Optional custom unit price in VND."
   },
+  "erp_mutation": {
+    "actions": {
+      "create": "Created",
+      "update": "Updated",
+      "delete": "Deleted"
+    },
+    "resources": {
+      "products": "product",
+      "categories": "product category",
+      "customers": "customer",
+      "orders": "order"
+    },
+    "success": "✅ {action} {resource}{name}{ref}{total} successfully.{link}",
+    "order_total": " — Total: **{amount} {currency}**",
+    "link": "\n🔗 {url}"
+  },
   "agent_loop": {
     "final_synthesis_instruction": "Synthesize what you have discovered and provide the final answer.",
     "web_unavailable_instruction": "Web lookup is unavailable for this turn. Answer the general question from your existing knowledge in the user language. Do not invent current statistics, quotes, citations or URLs, or claim that browsing or another action succeeded. Explain uncertainty for time-sensitive facts. Return a normal text answer, not a tool call.",

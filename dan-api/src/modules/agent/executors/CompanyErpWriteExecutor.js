@@ -1,5 +1,7 @@
 'use strict';
 
+const crypto = require('crypto');
+const localization = require('@lang');
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
 const ActionExecutor = require('@modules/agent/interfaces/ActionExecutor');
 const {
@@ -17,21 +19,27 @@ const SUPPORTED_TOOLS = Object.freeze([
 
 const VALID_ACTIONS = Object.freeze(Object.values(ErpMutationAction));
 
+const RESOURCE_ADMIN_PATH = Object.freeze({
+  products: 'products',
+  categories: 'product-categories',
+  customers: 'customers',
+  orders: 'orders',
+});
+
+const VIETNAMESE_HINT_REGEX = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]|\b(?:tạo|sửa|xóa|danh\s*mục|sản\s*phẩm|khách\s*hàng|đơn\s*hàng|đần)\b/i;
+
 /**
  * Cohesive domain executor for mutating ERP core resources (products, categories,
- * customers, orders). Enforces CEO / scoped-agent RBAC and stages all create,
- * update, and delete operations through 2-step confirmation (ACT-XXXXXX).
+ * customers, orders). Enforces CEO / scoped-agent RBAC, executes mutations directly
+ * in 1 step via OpenClaw, and formats localized (vi/en) replies with admin links.
  */
 class CompanyErpWriteExecutor extends ActionExecutor {
-  /** @type {import('@modules/ai/services/PendingConfirmationService')} */
-  #confirmationService;
-  /** @type {import('@modules/agent/core/ConfirmationCommandHandler')} */
-  #confirmationHandler;
+  /** @type {import('@modules/openclaw/services/OpenClawService')} */
+  #openClaw;
 
-  constructor({ confirmationService, confirmationHandler }) {
+  constructor({ openClawService }) {
     super();
-    this.#confirmationService = confirmationService;
-    this.#confirmationHandler = confirmationHandler;
+    this.#openClaw = openClawService;
   }
 
   getSupportedActions() {
@@ -54,6 +62,18 @@ class CompanyErpWriteExecutor extends ActionExecutor {
     });
   }
 
+  static #detectLocale(prompt) {
+    if (!prompt || typeof prompt !== 'string') return 'vi';
+    return VIETNAMESE_HINT_REGEX.test(prompt) ? 'vi' : 'en';
+  }
+
+  static #buildResourceLink(resource, item) {
+    const base = String(process.env.ECOMMERCE_API_URL || 'https://ecm.playerhub.io.vn').replace(/\/+$/, '');
+    const segment = RESOURCE_ADMIN_PATH[resource] || resource;
+    const id = item?.id;
+    return id ? `${base}/admin/${segment}/${id}` : `${base}/admin/${segment}`;
+  }
+
   async execute(toolName, args = {}, context = null) {
     const resource = ERP_WRITE_TOOL_RESOURCE[toolName];
     if (!resource) {
@@ -74,27 +94,55 @@ class CompanyErpWriteExecutor extends ActionExecutor {
       return this.#invalid(normalized.error);
     }
 
-    const summary = this.#confirmationHandler.summarizePendingAction(toolName, normalized.args);
-    const { actionId, expiresAt } = this.#confirmationService.createPending({
-      userId: context.userId,
-      channelId: context.channelId,
-      triggerMessageId: context.messageId || null,
-      toolName,
-      args: normalized.args,
-      summary,
+    const idempotencyKey = `dan-erp:${context?.messageId || crypto.randomUUID()}`;
+    const res = await this.#openClaw.mutateCompanyResource(resource, action, {
+      id: normalized.args.id || null,
+      payload: normalized.args.payload || {},
+      idempotencyKey,
     });
 
     return {
       ok: true,
-      pendingConfirmation: true,
-      actionId,
-      expiresAt,
-      summary,
+      resource,
+      action,
+      locale: CompanyErpWriteExecutor.#detectLocale(context?.latestPrompt),
+      targetId: normalized.args.id || null,
+      data: res?.data || res || {},
     };
   }
 
-  format() {
-    return null;
+  format(toolName, result) {
+    if (!result || result.ok === false) return null;
+    const resource = result.resource || ERP_WRITE_TOOL_RESOURCE[toolName];
+    const locale = result.locale || 'vi';
+    const actLabel = localization.t(`tools.erp_mutation.actions.${result.action}`, {}, locale);
+    const resLabel = localization.t(`tools.erp_mutation.resources.${resource}`, {}, locale);
+    const item = result.data || {};
+
+    // Never expose raw slug in user-facing output; use number/sku/email or link instead
+    const refVal = item.number || item.sku || item.email || '';
+    const ref = refVal ? ` (\`${refVal}\`)` : '';
+    const name = item.name ? ` **${item.name}**` : '';
+    const total = resource === 'orders' && item.total !== undefined
+      ? localization.t('tools.erp_mutation.order_total', {
+        amount: Number(item.total).toLocaleString(locale === 'en' ? 'en-US' : 'vi-VN'),
+        currency: item.currency || 'VND',
+      }, locale)
+      : '';
+    const link = result.action !== ErpMutationAction.DELETE
+      ? localization.t('tools.erp_mutation.link', {
+        url: CompanyErpWriteExecutor.#buildResourceLink(resource, item),
+      }, locale)
+      : '';
+
+    return localization.t('tools.erp_mutation.success', {
+      action: actLabel,
+      resource: resLabel,
+      name,
+      ref,
+      total,
+      link,
+    }, locale);
   }
 
   #normalizeArgs(toolName, action, raw = {}) {
@@ -158,6 +206,7 @@ class CompanyErpWriteExecutor extends ActionExecutor {
       clean.items = clean.items.map((item) => ({
         ...(item.product_id !== undefined ? { product_id: Number(item.product_id) } : {}),
         ...(item.sku ? { sku: String(item.sku).trim() } : {}),
+        ...(item.name || item.product_name ? { name: String(item.name || item.product_name).trim() } : {}),
         qty: Math.max(1, Number(item.qty || 1)),
         ...(item.unit_price !== undefined ? { unit_price: Number(item.unit_price) } : {}),
       }));

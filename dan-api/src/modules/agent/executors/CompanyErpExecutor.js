@@ -117,21 +117,25 @@ class CompanyErpExecutor extends ActionExecutor {
 
   #formatCategories(payload) {
     const items = payload.items || [];
+    const base = String(process.env.ECOMMERCE_API_URL || 'https://ecm.playerhub.io.vn').replace(/\/+$/, '');
     const header = `🗂️ **Danh mục sản phẩm** (Tổng: ${payload.summary?.total ?? items.length})`;
     if (!items.length) return `${header}\n\nKhông có danh mục nào phù hợp.`;
-    const lines = items.slice(0, 15).map((c) =>
-      `• **${c.name}** (#${c.id}, \`${c.slug}\`) — ${c.products_count ?? 0} SP ${c.is_visible ? '✅' : '🙈'}`
-    );
+    const lines = items.slice(0, 15).map((c) => {
+      const link = c.id ? ` — ${base}/admin/product-categories/${c.id}` : '';
+      return `• **${c.name}** — ${c.products_count ?? 0} SP ${c.is_visible ? '✅' : '🙈'}${link}`;
+    });
     return `${header}\n\n${lines.join('\n')}`;
   }
 
   #formatCustomers(payload) {
     const items = payload.items || [];
+    const base = String(process.env.ECOMMERCE_API_URL || 'https://ecm.playerhub.io.vn').replace(/\/+$/, '');
     const header = `👤 **Khách hàng** (Tổng: ${payload.summary?.total ?? items.length})`;
     if (!items.length) return `${header}\n\nKhông có khách hàng nào phù hợp.`;
     const lines = items.slice(0, 15).map((u) => {
       const contact = [u.phone, u.email].filter(Boolean).join(' | ');
-      return `• **${u.name}** (#${u.id}) — ${contact}`;
+      const link = u.id ? ` — ${base}/admin/customers/${u.id}` : '';
+      return `• **${u.name}** — ${contact}${link}`;
     });
     return `${header}\n\n${lines.join('\n')}`;
   }

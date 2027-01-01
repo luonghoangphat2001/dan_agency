@@ -42,6 +42,92 @@ class LiveE2ERunner {
     this.cooldownMs = Number(options.cooldownMs || process.env.E2E_COOLDOWN_MS || 2500);
     this.postToDiscord = String(options.postToDiscord ?? process.env.E2E_POST_DISCORD ?? 'true') === 'true';
     this.checkpointFile = path.join(REPORT_DIR, `run-${this.runId}.jsonl`);
+    this.ceoProfile = null;
+    this.channelWebhooks = new Map();
+  }
+
+  async resolveCeoDiscordProfile() {
+    if (this.ceoProfile) return this.ceoProfile;
+    const fallback = { username: 'Hoàng Phát', avatarUrl: null };
+    if (!process.env.DISCORD_TOKEN || !this.ceoUserId) {
+      this.ceoProfile = fallback;
+      return fallback;
+    }
+    try {
+      const base = (process.env.DISCORD_API_BASE_URL || 'https://discord.com/api/v10').replace(/\/$/, '');
+      const res = await axios.get(`${base}/users/${this.ceoUserId}`, {
+        headers: { Authorization: `Bot ${process.env.DISCORD_TOKEN}` },
+        timeout: 10000,
+      });
+      const u = res.data || {};
+      const displayName = u.global_name || u.username || 'Hoàng Phát';
+      const avatarUrl = u.avatar
+        ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png`
+        : null;
+      this.ceoProfile = { username: displayName, avatarUrl };
+    } catch (_) {
+      this.ceoProfile = fallback;
+    }
+    return this.ceoProfile;
+  }
+
+  async getOrCreateChannelWebhook(channelId) {
+    if (this.channelWebhooks.has(channelId)) return this.channelWebhooks.get(channelId);
+    if (!process.env.DISCORD_TOKEN) return null;
+    const base = (process.env.DISCORD_API_BASE_URL || 'https://discord.com/api/v10').replace(/\/$/, '');
+    const headers = { Authorization: `Bot ${process.env.DISCORD_TOKEN}` };
+    try {
+      const list = await axios.get(`${base}/channels/${channelId}/webhooks`, { headers, timeout: 10000 });
+      let hook = (list.data || []).find((w) => w.token && w.name === 'DanE2EUser');
+      if (!hook) {
+        const created = await axios.post(
+          `${base}/channels/${channelId}/webhooks`,
+          { name: 'DanE2EUser' },
+          { headers, timeout: 10000 }
+        );
+        hook = created.data;
+      }
+      const result = hook?.id && hook?.token ? { id: hook.id, token: hook.token } : null;
+      this.channelWebhooks.set(channelId, result);
+      return result;
+    } catch (_) {
+      this.channelWebhooks.set(channelId, null);
+      return null;
+    }
+  }
+
+  async postAsDiscordUser(channelId, content, { isCeo = true } = {}) {
+    if (!this.postToDiscord || !process.env.DISCORD_TOKEN) return null;
+    const hook = await this.getOrCreateChannelWebhook(channelId);
+    if (hook) {
+      const profile = isCeo
+        ? await this.resolveCeoDiscordProfile()
+        : { username: 'Nhân viên', avatarUrl: null };
+      const base = (process.env.DISCORD_API_BASE_URL || 'https://discord.com/api/v10').replace(/\/$/, '');
+      const truncated = content.length > 1950 ? content.slice(0, 1947) + '...' : content;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await axios.post(
+            `${base}/webhooks/${hook.id}/${hook.token}?wait=true`,
+            {
+              content: truncated,
+              username: profile.username,
+              ...(profile.avatarUrl ? { avatar_url: profile.avatarUrl } : {}),
+            },
+            { timeout: 15000 }
+          );
+          return res.data?.id || null;
+        } catch (err) {
+          if (err.response?.status === 429) {
+            const retryAfter = Number(err.response.data?.retry_after || 3) * 1000;
+            await new Promise((r) => setTimeout(r, retryAfter + 300));
+            continue;
+          }
+          break;
+        }
+      }
+    }
+    return this.postDiscordMessage(channelId, content);
   }
 
   loadScenarios() {
@@ -77,16 +163,20 @@ class LiveE2ERunner {
     fs.appendFileSync(this.checkpointFile, JSON.stringify(record) + '\n', 'utf8');
   }
 
-  async postDiscordMessage(channelId, content) {
+  async postDiscordMessage(channelId, content, replyToMessageId = null) {
     if (!this.postToDiscord || !process.env.DISCORD_TOKEN) return null;
     const base = (process.env.DISCORD_API_BASE_URL || 'https://discord.com/api/v10').replace(/\/$/, '');
     const truncated = content.length > 1950 ? content.slice(0, 1947) + '...' : content;
+    const body = { content: truncated };
+    if (replyToMessageId) {
+      body.message_reference = { message_id: String(replyToMessageId) };
+    }
 
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
         const res = await axios.post(
           `${base}/channels/${channelId}/messages`,
-          { content: truncated },
+          body,
           { headers: { Authorization: `Bot ${process.env.DISCORD_TOKEN}` }, timeout: 15000 }
         );
         return res.data?.id || null;
@@ -174,8 +264,9 @@ class LiveE2ERunner {
     const targetChannelId = scn.targetChannelId || this.discordChannelId;
     const boundAgent = agentChannelRouter ? agentChannelRouter.resolve(targetChannelId, null) : null;
     const isolatedChannelId = `${String(targetChannelId).slice(-16)}_${scn.id}`.slice(0, 32);
-    const userId = scn.senderRole === 'non_ceo_test_bot' ? this.nonCeoUserId : this.ceoUserId;
-    const username = scn.senderRole === 'non_ceo_test_bot' ? 'NonCeoUser' : 'CEO';
+    const isCeoSender = scn.senderRole !== 'non_ceo_test_bot';
+    const userId = isCeoSender ? this.ceoUserId : this.nonCeoUserId;
+    const username = isCeoSender ? 'Hoàng Phát' : 'NonCeoUser';
 
     // Isolate ai_memories for non-CEO or test runs so scenarios never leak across each other
     if (scn.senderRole === 'non_ceo_test_bot') {
@@ -212,10 +303,15 @@ class LiveE2ERunner {
           prompt = turn.isCancelTurn ? `hủy ${lastActionId}` : `xác nhận ${lastActionId}`;
         }
 
+        // 1. Send the natural user prompt to Discord FIRST as Hoàng Phát (1383017673843015730)
+        const promptMsgId = await this.postAsDiscordUser(targetChannelId, turn.messageVi, { isCeo: isCeoSender });
+        if (promptMsgId) discordMessageIds.push(promptMsgId);
+
+        // 2. Run Dan AI agentChat to produce the real reply
         const reply = await aiService.agentChat({
           channelId: isolatedChannelId,
           parentChannelId: targetChannelId,
-          messageId: `e2e_${scn.id}_t${i + 1}_${Date.now()}`,
+          messageId: promptMsgId || `e2e_${scn.id}_t${i + 1}_${Date.now()}`,
           userId,
           username,
           prompt,
@@ -229,15 +325,14 @@ class LiveE2ERunner {
         const actMatch = /ACT-[A-Z0-9]+/.exec(reply || '');
         if (actMatch) lastActionId = actMatch[0];
 
-        if (i === scn.turns.length - 1) {
-          const displayPrompt = turn.isConfirmationTurn ? `đần ${prompt}` : turn.messageVi;
-          const badgePrefix = boundAgent?.badge ? `${boundAgent.badge}\n` : '';
-          const msgId = await this.postDiscordMessage(
-            targetChannelId,
-            `${badgePrefix}**[${scn.id}]** \`${displayPrompt.slice(0, 120)}\`\n→ ${String(reply || '').slice(0, 1450)}`
-          );
-          if (msgId) discordMessageIds.push(msgId);
-        }
+        // 3. Post Dan's reply as a Discord reply referencing the prompt message
+        const badgePrefix = boundAgent?.badge ? `${boundAgent.badge}\n` : '';
+        const replyMsgId = await this.postDiscordMessage(
+          targetChannelId,
+          `${badgePrefix}${String(reply || '').slice(0, 1850)}`,
+          promptMsgId
+        );
+        if (replyMsgId) discordMessageIds.push(replyMsgId);
       }
 
       const finalReply = replies[replies.length - 1] || '';

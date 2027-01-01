@@ -2,42 +2,32 @@
 
 const AiToolName = require('@modules/ai/enums/ai-tool-name.enum');
 const AgentId = require('@modules/agent/enums/agent-id.enum');
-const PendingConfirmationService = require('@modules/ai/services/PendingConfirmationService');
-const ConfirmationCommandHandler = require('@modules/agent/core/ConfirmationCommandHandler');
 const CompanyErpWriteExecutor = require('@modules/agent/executors/CompanyErpWriteExecutor');
 
-describe('CompanyErpWriteExecutor & 2-step ERP CRUD confirmation', () => {
+describe('CompanyErpWriteExecutor (direct 1-step ERP CRUD & RBAC)', () => {
   const buildHarness = () => {
     const openClawService = {
       mutateCompanyResource: jest.fn().mockResolvedValue({
         ok: true,
         action: 'created',
-        data: { id: 101, name: 'Cà phê Arabica', sku: 'CF-01', number: 'ORD-20261229-ABCDE', total: 250000, currency: 'VND' },
+        data: { id: 101, name: 'Cà phê Arabica', sku: 'CF-01', number: 'ORD-20270101-ABCDE', total: 250000, currency: 'VND' },
       }),
     };
-    const confirmationService = new PendingConfirmationService();
-    const confirmationHandler = new ConfirmationCommandHandler({ openClawService, confirmationService });
-    const executor = new CompanyErpWriteExecutor({ confirmationService, confirmationHandler });
-    return { openClawService, confirmationService, confirmationHandler, executor };
+    const executor = new CompanyErpWriteExecutor({ openClawService });
+    return { openClawService, executor };
   };
 
-  test('allows CEO to stage and confirm create/update/delete across all 4 core resources', async () => {
-    const { openClawService, confirmationHandler, executor } = buildHarness();
+  test('executes create/update/delete directly in 1 step for CEO without ACT confirmation', async () => {
+    const { openClawService, executor } = buildHarness();
     const ceoCtx = { userId: '1', channelId: 'web_1', messageId: 'web-msg-1', isCeo: true, allowedAgentIds: ['*'] };
 
-    const pending = await executor.execute(
+    const result = await executor.execute(
       AiToolName.COMPANY_ORDER_MANAGE,
       { action: 'create', items: [{ sku: 'CF-01', qty: 2 }] },
       ceoCtx
     );
-    expect(pending.ok).toBe(true);
-    expect(pending.pendingConfirmation).toBe(true);
-    expect(pending.actionId).toMatch(/^ACT-/);
-
-    const reply = await confirmationHandler.tryHandle(`xác nhận ${pending.actionId}`, {
-      ...ceoCtx,
-      messageId: 'web-msg-2',
-    });
+    expect(result.ok).toBe(true);
+    expect(result.pendingConfirmation).toBeUndefined();
     expect(openClawService.mutateCompanyResource).toHaveBeenCalledWith(
       'orders',
       'create',
@@ -46,7 +36,27 @@ describe('CompanyErpWriteExecutor & 2-step ERP CRUD confirmation', () => {
         payload: { items: [{ sku: 'CF-01', qty: 2 }] },
       })
     );
-    expect(reply).toContain('thành công');
+    expect(executor.format(AiToolName.COMPANY_ORDER_MANAGE, result)).toContain('thành công');
+    expect(executor.format(AiToolName.COMPANY_ORDER_MANAGE, result)).toContain('https://ecm.playerhub.io.vn/admin/orders/101');
+  });
+
+  test('formats English reply with admin link and no raw slug when user writes in English', async () => {
+    const openClawService = {
+      mutateCompanyResource: jest.fn().mockResolvedValue({
+        ok: true,
+        action: 'created',
+        data: { id: 42, name: 'Organic Tea', slug: 'organic-tea' },
+      }),
+    };
+    const executor = new CompanyErpWriteExecutor({ openClawService });
+    const enCtx = { userId: '1', channelId: 'web_1', latestPrompt: 'create category Organic Tea', isCeo: true };
+
+    const res = await executor.execute(AiToolName.COMPANY_CATEGORY_MANAGE, { action: 'create', name: 'Organic Tea' }, enCtx);
+    const formatted = executor.format(AiToolName.COMPANY_CATEGORY_MANAGE, res);
+
+    expect(formatted).toContain('Created product category');
+    expect(formatted).toContain('https://ecm.playerhub.io.vn/admin/product-categories/42');
+    expect(formatted).not.toContain('organic-tea');
   });
 
   test('enforces department scope: dan_logistics can manage products/categories but not orders/customers', async () => {
@@ -65,7 +75,6 @@ describe('CompanyErpWriteExecutor & 2-step ERP CRUD confirmation', () => {
       logisticsCtx
     );
     expect(allowedProduct.ok).toBe(true);
-    expect(allowedProduct.pendingConfirmation).toBe(true);
 
     const allowedCategory = await executor.execute(
       AiToolName.COMPANY_CATEGORY_MANAGE,
@@ -73,7 +82,6 @@ describe('CompanyErpWriteExecutor & 2-step ERP CRUD confirmation', () => {
       logisticsCtx
     );
     expect(allowedCategory.ok).toBe(true);
-    expect(allowedCategory.pendingConfirmation).toBe(true);
 
     const deniedOrder = JSON.parse(await executor.execute(
       AiToolName.COMPANY_ORDER_MANAGE,
@@ -106,7 +114,6 @@ describe('CompanyErpWriteExecutor & 2-step ERP CRUD confirmation', () => {
       cskhCtx
     );
     expect(allowedCustomer.ok).toBe(true);
-    expect(allowedCustomer.pendingConfirmation).toBe(true);
 
     const deniedProduct = JSON.parse(await executor.execute(
       AiToolName.COMPANY_PRODUCT_MANAGE,

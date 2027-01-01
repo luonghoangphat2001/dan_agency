@@ -67,10 +67,7 @@ class AgentLoop {
       new MemoryExecutor(insightRepo),
       new CompanyErpExecutor(openClawService),
       new OpsOrderExecutor(openClawService),
-      new CompanyErpWriteExecutor({
-        confirmationService,
-        confirmationHandler: this.#confirmationHandler,
-      }),
+      new CompanyErpWriteExecutor({ openClawService }),
       new AgentControlExecutor({
         openClawService,
         confirmationService,
