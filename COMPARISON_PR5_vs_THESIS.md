@@ -3,7 +3,7 @@
 ## 📋 Google Docs Content (Thesis)
 
 ### Section 2.9.4 & 43: dan_ops – Giám sát SLA
-**Phụ trách**: Lưu Thành Phúc (Lu Thanh Phuc - 25810233)
+**Phụ trách**: Lưu Thành Phúc (Lu Thanh Phuc - 25810223)
 
 **Chức năng chính**:
 - Agent tính số phút đơn ở trạng thái hiện tại
