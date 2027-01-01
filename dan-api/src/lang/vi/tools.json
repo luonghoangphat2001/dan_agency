@@ -90,6 +90,7 @@
     "expectedDeliveryDate": "Ngày giao dự kiến, định dạng YYYY-MM-DD."
   },
   "company_operations": {
+    "feedbackId": "ID số của một phản hồi khách hàng cụ thể; không dùng khi liệt kê chung.",
     "description": "Tra cứu Vận hành (Ops) & Chăm sóc khách hàng (CSKH): danh sách sự cố đang mở, đánh giá khách hàng, điểm sao trung bình và phản hồi tiêu cực.",
     "section": "Phần cần xem: all, incidents, hoặc reviews.",
     "status": "Lọc trạng thái sự cố.",

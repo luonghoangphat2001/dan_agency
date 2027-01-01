@@ -19,6 +19,7 @@ const LogisticsReorderExecutor = require('@modules/agent/executors/LogisticsReor
 const ScheduleExecutor = require('@modules/agent/executors/ScheduleExecutor');
 const WebExecutor = require('@modules/agent/executors/WebExecutor');
 const MemoryExecutor = require('@modules/agent/executors/MemoryExecutor');
+const ReviewPolicy = require('@modules/agent/agents/cskh/services/ReviewPolicy');
 
 const MAX_ITERATIONS = 2;
 const SECRET_SAVE_INTENT_REGEX = /(?:^|[\s,.;:!?])(?:nhớ|nho|lưu|luu|ghi\s*nhớ|ghi\s*nho|save|remember|store)(?=$|[\s,.;:!?])/i;
@@ -113,6 +114,12 @@ class AgentLoop {
       return { text: confirmReply, tokensIn: 0, tokensOut: 0, runId: this.#tracer.runId };
     }
 
+    const policyReply = ReviewPolicy.policyReply(latestPrompt);
+    if (policyReply !== null) {
+      await this.#tracer.complete('success', policyReply, 0, 0);
+      return { text: policyReply, tokensIn: 0, tokensOut: 0, runId: this.#tracer.runId };
+    }
+
     let current = [...messages];
     let totalIn = 0;
     let totalOut = 0;
@@ -125,6 +132,23 @@ class AgentLoop {
     );
     const mutatingTools = this.#capabilityRouter.getMutatingTools();
     if (context?.boundAgentId === AgentId.OPS) mutatingTools.push(AiToolName.OPS_ORDER_ANALYZE);
+
+    const exactFeedbackId = ReviewPolicy.feedbackId(latestPrompt);
+    if (
+      exactFeedbackId
+      && Array.isArray(allowedToolNames)
+      && allowedToolNames.includes(AiToolName.COMPANY_OPERATIONS)
+    ) {
+      const toolName = AiToolName.COMPANY_OPERATIONS;
+      const args = { section: 'reviews', feedbackId: exactFeedbackId };
+      const started = Date.now();
+      const content = await this.#dispatcher.execute(toolName, args, enrichedContext);
+      await this.#tracer.recordStep({ toolName, toolInput: args, toolOutput: content, durationMs: Date.now() - started });
+      const reply = this.#dispatcher.formatCompleted([{ name: toolName, content }], [toolName]);
+      const text = PiiRedactor.redactText(reply || localization.t('cskh_review.incomplete', { id: exactFeedbackId }));
+      await this.#tracer.complete('success', text, 0, 0);
+      return { text, tokensIn: 0, tokensOut: 0, runId: this.#tracer.runId };
+    }
 
     for (let iter = 0; iter < MAX_ITERATIONS; iter++) {
       const isRestricted = Array.isArray(allowedToolNames);
