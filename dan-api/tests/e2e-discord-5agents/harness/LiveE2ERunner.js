@@ -353,10 +353,12 @@ class LiveE2ERunner {
 }
 
 if (require.main === module) {
-  new LiveE2ERunner().run().catch((err) => {
-    console.error('[LiveE2ERunner] Fatal:', err);
-    process.exit(1);
-  });
+  new LiveE2ERunner().run()
+    .then(() => process.exit(0))
+    .catch((err) => {
+      console.error('[LiveE2ERunner] Fatal:', err);
+      process.exit(1);
+    });
 }
 
 module.exports = LiveE2ERunner;
