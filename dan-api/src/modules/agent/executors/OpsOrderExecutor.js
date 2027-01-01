@@ -17,7 +17,7 @@ class OpsOrderExecutor extends ActionExecutor {
   async execute(_toolName, args, context) {
     const allowed = Array.isArray(context?.allowedAgentIds) ? context.allowedAgentIds : [];
     if (context?.boundAgentId !== AgentId.OPS
-      || (!context.isCeo && !allowed.includes('*') && !allowed.includes(AgentId.OPS))) {
+      || !(context.isCeo || allowed.includes('*') || allowed.includes(AgentId.OPS))) {
       return JSON.stringify({ ok: false, code: 'permission_denied' });
     }
     if (typeof args?.orderId !== 'string' || !/^[1-9]\d{0,18}$/.test(args.orderId)) {
